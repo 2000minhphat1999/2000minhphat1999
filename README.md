@@ -2,83 +2,131 @@
 
 # Tran Viet Minh Phat
 
-### Python Application Engineer · ERP/WMS · Backend Applications
+### Python Backend Developer · Applied AI · Computer Vision
 
-I build Python applications around operational workflows: requirements, business logic, database-backed features, debugging and validation. My primary direction is Python application engineering for ERP/WMS and operational systems. Computer Vision and OCR are supporting experience from a fixed-term contract and intermittent freelance projects.
+Building Python applications, backend workflows and practical AI-assisted solutions.
 
-[**Live Portfolio**](https://2000minhphat1999-portfolio.vercel.app/) · [**Portfolio Source**](https://github.com/2000minhphat1999/2000minhphat1999/tree/main/portfolio) · [LinkedIn](https://www.linkedin.com/in/minhphat-ai/) · [Email](mailto:tranvietminhphat@gmail.com)
+[**Portfolio Website**](https://2000minhphat1999-portfolio.vercel.app/) · [**Portfolio Source**](https://github.com/2000minhphat1999/2000minhphat1999/tree/main/portfolio) · [LinkedIn](https://www.linkedin.com/in/minhphat-ai/) · [Email](mailto:tranvietminhphat@gmail.com)
 
 </div>
 
 ---
 
-## Professional Direction
+## About
 
-- **Core:** Python, application logic, SQL, debugging and testing
-- **Application stack:** Flask, FastAPI, SQLAlchemy, PostgreSQL
-- **Operational context:** WMS workflows, FEMS data processing and dashboards
-- **Supporting project work:** YOLOv5, DeepSORT, OCR and image processing
+I am a Python developer with experience contributing to enterprise software workflows and building project-based Computer Vision and OCR solutions.
 
-## Selected Work
+My primary engineering direction is **Python Backend Development**: implementing application logic, working with relational databases, translating operational requirements into software features, debugging and testing.
 
-### RackFlow — Mini ERP/WMS
+I also have applied project experience with **Computer Vision, object tracking and OCR**. I am interested in connecting these capabilities to backend applications when they solve a concrete business problem.
 
-**Status: In development · Personal portfolio project**
+## Technical Focus
 
-A warehouse operations application focused on inbound receiving, inventory lookup, order lookup, stock reservation and event history.
+| Area | Technologies and experience |
+|---|---|
+| Programming | Python, SQL, JavaScript |
+| Backend applications | Flask, FastAPI, REST APIs |
+| Data and persistence | PostgreSQL, SQLAlchemy, data validation |
+| Applied AI / Computer Vision | YOLOv5, DeepSORT, OCR, image processing |
+| Frontend | React, HTML, CSS, HTMX |
+| Engineering workflow | Linux, Git, debugging, feature testing |
 
-- Stack: Python, FastAPI, Flask, SQLAlchemy and PostgreSQL.
-- Current limitation: outbound workflows and AI-assisted operations remain under development.
-- Not presented as a deployed customer or production warehouse system.
+**Experience context:** Flask, SQL and PostgreSQL were used in work/project contexts. FastAPI and SQLAlchemy are used in RackFlow, a personal project in development. YOLOv5, DeepSORT and OCR are described within their specific project scope; no unverified accuracy or production-performance metrics are claimed.
 
-[View the RackFlow case study](https://2000minhphat1999-portfolio.vercel.app/#project/rackflow)
+## Selected Projects
 
-### Supermarket Delivery Monitoring
+### 1. RackFlow — Mini ERP / WMS
 
-**Status: Past project-based freelance work**
+**Python Backend · Personal project · In development**
 
-A video-based Computer Vision workflow using YOLOv5 for object detection and DeepSORT for object tracking. No unverified accuracy, FPS or time-saving metrics are claimed.
+A portfolio application modelling warehouse workflows and operational records.
 
-[View the case study](https://2000minhphat1999-portfolio.vercel.app/#project/supermarket)
+- Backend services built with Python and FastAPI.
+- Flask-based application interface.
+- SQLAlchemy and PostgreSQL for persistence.
+- Focus on business rules, inventory workflows, data consistency and explicit state changes.
 
-### OCR-assisted Data Entry
+[Open RackFlow case study](https://2000minhphat1999-portfolio.vercel.app/#project/rackflow)
 
-**Status: Past project-based freelance work**
+### 2. Supermarket Delivery Monitoring
 
-A workflow that used image processing and OCR to extract information from vehicle-inspection records and automate data entry into the Da Nang Port website. Document-level accuracy and time savings are not asserted without evidence.
+**Applied AI · Computer Vision · Past project**
 
-[View the case study](https://2000minhphat1999-portfolio.vercel.app/#project/ocr)
+A video-based workflow for monitoring supermarket delivery activity.
 
-### Planned direction: Fabric Defect Inspection
+- Used YOLOv5 for object detection.
+- Used DeepSORT for object tracking.
+- Focused on connecting frame-level detections into track-level activity.
 
-A proposed Computer Vision experiment focused on dataset quality, defect categories, baseline evaluation and reproducible results. This is a planning-stage concept, not a completed model or factory deployment.
+[Open project case study](https://2000minhphat1999-portfolio.vercel.app/#project/supermarket)
 
-[View the planned direction](https://2000minhphat1999-portfolio.vercel.app/#project/fabric)
+### 3. OCR-assisted Data Entry
 
-## Experience Snapshot
+**OCR · Image Processing · Automation · Past project**
 
-- **Sumida:** 1 year 10 months in software development, focused on WMS workflows and FEMS data/dashboard functions.
-- **Halovi:** five-month Computer Vision contract.
-- **Freelance:** project-based engagements from 09/2022 to 12/2024, with gaps between projects; not continuous full-time employment.
-- **Earlier experience:** research/education work at The University of Technology and Education — The University of Danang, and an engineering internship at Premo Vietnam.
+A document-processing workflow for vehicle-inspection records.
+
+- Applied image processing and OCR to extract information from paper records.
+- Used Selenium to automate data entry into the Da Nang Port website.
+- No field-level accuracy or time-saving figures are claimed without a verified evaluation set.
+
+[Open project case study](https://2000minhphat1999-portfolio.vercel.app/#project/ocr)
+
+### 4. Fabric Defect Inspection
+
+**Computer Vision · Proposed experiment**
+
+A proposed direction for investigating visual inspection of fabric defects. Dataset selection, implementation, model training and evaluation are not yet claimed as completed in the public portfolio.
+
+[Open project page](https://2000minhphat1999-portfolio.vercel.app/#project/fabric)
+
+## Professional Experience
+
+### Sumida — Python / Enterprise Software Development
+
+**1 year 10 months**
+
+Contributed to WMS and FEMS software work.
+
+- Analysed operational requirements and warehouse workflows.
+- Implemented application logic and software features.
+- Tested functions, investigated defects and supported trial deployment.
+- Contributed to FEMS data-processing functions, an electricity-monitoring dashboard and electricity-cost calculations.
+
+### Halovi — Computer Vision Contract
+
+**Five-month contract**
+
+Worked on Computer Vision components within the scope of a fixed-term engagement.
+
+### Freelance Software Projects
+
+**09/2022 – 12/2024 · Project-based, intermittent engagements**
+
+Completed two main projects in separate engagements: supermarket delivery monitoring using Computer Vision, and OCR-assisted extraction of vehicle-inspection records.
 
 ## Education
 
 **B.Eng. in Mechatronics Engineering Technology**  
-The University of Technology and Education — The University of Danang · 09/2018–06/2023 · Degree classification: Good
+The University of Technology and Education — The University of Danang
 
-Co-author of “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, pp. 193–198.
+Co-author of *Building An IoT-Based Waste Management System for Hazardous Waste*, REC-ECIT 2023, pp. 193–198.
 
-## Portfolio Implementation
+## Career Interests
 
-The portfolio is built with React 19 and Vite 7. Its source and deployment configuration are in the portfolio directory. The Vercel project Root Directory should remain portfolio; Vite builds to portfolio/dist.
+- Python Backend Developer
+- Backend Engineer — business applications and workflow systems
+- Applied AI / Computer Vision Developer
+- Python Developer working on AI-integrated applications
 
-Run locally:
+I am especially interested in roles where reliable backend engineering, structured data and applied AI can be combined to solve practical business or manufacturing problems.
 
-    cd portfolio
-    npm install
-    npm run dev
+---
 
-Validate the production build:
+## Portfolio
 
-    npm run check
+Explore the bilingual portfolio for project details, scope, implementation notes, evidence and limitations:
+
+**[2000minhphat1999-portfolio.vercel.app](https://2000minhphat1999-portfolio.vercel.app/)**
+
+The portfolio website is built with React 19 and Vite 7. Its source code is maintained in the `portfolio/` directory of this repository.
