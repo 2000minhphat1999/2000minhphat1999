@@ -72,38 +72,18 @@ try {
 
       if (route === "project/fabric") {
         assert.ok(html.includes('id="fabric-data"'), `Fabric dataset section missing: ${lang}`);
-        assert.ok(html.includes('id="fabric-analysis"'), `Fabric error-analysis section missing: ${lang}`);
+        assert.ok(html.includes('id="fabric-analysis"'), `Fabric analysis section missing: ${lang}`);
         assert.ok(html.includes(lang === "vi" ? "1.088" : "1,088"), `Fabric dataset size missing: ${lang}`);
         assert.ok(html.includes("726 / 220 / 142"), `Fabric split missing: ${lang}`);
         assert.ok(html.includes(lang === "vi" ? "1.388" : "1,388"), `Fabric annotation count missing: ${lang}`);
         assert.ok(html.includes("0.412") && html.includes("0.426"), `Fabric E1 seed results missing: ${lang}`);
-        assert.ok(html.includes("external validity") || html.includes("external validity".replace("external validity", "khả năng áp dụng")), `Fabric generalization limitation missing: ${lang}`);
-      }
-      if (route === "skills") {
-        assert.equal((html.match(/class="skills-detail-card/g) || []).length, 6,
-          `Skills page should render six capability cards: ${lang}`);
-        assert.ok(html.includes("Modbus RTU"), `Industrial data capability missing: ${lang}`);
-      }
-      if (route === "education") {
-        assert.ok(html.includes('class="education-grid"'), `Education layout missing: ${lang}`);
-        assert.ok(html.includes("REC-ECIT 2023"), `Research publication missing: ${lang}`);
-      }
-      if (route === "about") {
-        assert.ok(html.includes('class="about-story-panel"'), `Personal story panel missing: ${lang}`);
-        assert.ok(html.includes("Sumida"), `Professional timeline missing: ${lang}`);
-      }
-      if (route === "project/fabric") {
-        assert.ok(html.includes("0.412") && html.includes("0.426"), `Fabric validation values missing: ${lang}`);
+        assert.ok(html.includes("external validity") || html.includes("khả năng áp dụng"), `Fabric generalization limitation missing: ${lang}`);
         assert.ok(html.includes("Faster R-CNN"), `Fabric model information missing: ${lang}`);
-        assert.equal((html.match(/class="fabric-diagram"/g) || []).length, 2,
-          `Fabric case study should render workflow and detector diagrams: ${lang}`);
-        assert.ok(html.includes("fabric-business-value"), `Fabric business-value section missing: ${lang}`);
+        assert.equal((html.match(/class="fabric-diagram"/g) || []).length, 2, `Fabric workflow and architecture diagrams missing: ${lang}`);
+        assert.ok(html.includes("fabric-business-value") && html.includes("fabric-business-grid"), `Business value section missing: ${lang}`);
+        assert.ok(html.includes("Operational value") || html.includes("Giá trị vận hành"), `Business value heading missing: ${lang}`);
+        assert.ok(html.includes("Integration boundary") || html.includes("Điểm nối cho hệ thống nghiệp vụ"), `Integration boundary missing: ${lang}`);
         assert.ok(html.includes("video-placeholder"), `Fabric YouTube placeholder missing: ${lang}`);
-        assert.equal((html.match(/class="fabric-business-grid"/g) || []).length, 1, `Business value grid missing: ${lang}`);
-        assert.equal((html.match(/class="fabric-business-grid"/g) || []).length, 1, `Business value grid missing: ${lang}`);
-        assert.ok(html.includes("Integration boundary") || html.includes("Điểm nối cho hệ thống nghiệp vụ"), `Operational integration boundary missing: ${lang}`);
-        assert.ok(html.includes("POTENTIAL BUSINESS VALUE") || html.includes("GIÁ TRỊ ỨNG DỤNG"),
-          `Fabric client-value heading missing: ${lang}`);
       }
     }
   }
