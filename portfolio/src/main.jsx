@@ -638,74 +638,95 @@ function scrollToPortfolioAnchor(event,route,anchor) {
 
 
 function FabricPipelineDiagram({ lang, variant="workflow" }) {
-  const [active,setActive]=useState(0);
   const isVi=lang==="vi";
-  const diagrams={
-    workflow: isVi ? [
-      ["Ảnh vải","JPG · PNG · WebP","Ảnh đầu vào của quy trình kiểm tra."],
-      ["Tiền xử lý","Validate · RGB · Resize","Kiểm tra định dạng, chuẩn hóa ảnh và kích thước đầu vào."],
-      ["Suy luận AI","Faster R-CNN","Mô hình dự đoán vùng lỗi, nhãn và tọa độ bounding box."],
-      ["Hậu xử lý","Filter · Map · Format","Lọc kết quả và chuẩn hóa dữ liệu dự đoán."],
-      ["Kết quả","Boxes · Labels · JSON","Hiển thị vùng lỗi và cung cấp dữ liệu có cấu trúc."]
-    ] : [
-      ["Fabric image","JPG · PNG · WebP","The input image enters the inspection workflow."],
-      ["Preprocessing","Validate · RGB · Resize","Validate the file, normalize the image and control input dimensions."],
-      ["AI inference","Faster R-CNN","The detector predicts candidate regions, labels and bounding boxes."],
-      ["Post-processing","Filter · Map · Format","Filter detections and normalize the prediction payload."],
-      ["Inspection result","Boxes · Labels · JSON","Visualize candidate defects and expose structured output."]
-    ],
-    model: isVi ? [
-      ["Ảnh đầu vào","RGB tensor","Ảnh được chuyển thành tensor để đưa vào mô hình."],
-      ["MobileNetV3","Backbone","Trích xuất đặc trưng hình ảnh."],
-      ["FPN","Multi-scale features","Kết hợp đặc trưng ở nhiều tỷ lệ."],
-      ["RPN","Region proposals","Đề xuất các vùng có khả năng chứa đối tượng."],
-      ["RoI Heads","Class + box","Phân loại vùng đề xuất và tinh chỉnh bounding box."],
-      ["Predictions","9 classes + boxes","Trả về nhãn lỗi và tọa độ vùng dự đoán."]
-    ] : [
-      ["Input image","RGB tensor","The image is converted into a tensor for the detector."],
-      ["MobileNetV3","Backbone","Extract visual features from the input image."],
-      ["FPN","Multi-scale features","Combine feature maps at multiple spatial scales."],
-      ["RPN","Region proposals","Generate candidate regions that may contain defects."],
-      ["RoI Heads","Class + box","Classify candidate regions and refine bounding boxes."],
-      ["Predictions","9 classes + boxes","Return predicted defect labels and box coordinates."]
-    ]
-  };
-  const nodes=diagrams[variant]||diagrams.workflow;
-  useEffect(()=>{
-    if(typeof window!=="undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const timer=window.setInterval(()=>setActive(current=>(current+1)%nodes.length),3200);
-    return ()=>window.clearInterval(timer);
-  },[nodes.length]);
-  const width=nodes.length===6?148:178;
-  const gap=nodes.length===6?26:28;
-  const total=nodes.length*width+(nodes.length-1)*gap;
-  const start=(1080-total)/2;
-  const title=isVi?(variant==="model"?"LUỒNG BÊN TRONG MÔ HÌNH":"LUỒNG XỬ LÝ ẢNH"):(variant==="model"?"INSIDE THE DETECTOR":"IMAGE INSPECTION WORKFLOW");
-  return <div className="fabric-diagram" data-diagram={variant}>
-    <div className="fabric-diagram-top"><span>{title}</span><span>{isVi?"Chọn một bước để xem chi tiết":"Select a stage to inspect the flow"}</span></div>
-    <div className="fabric-diagram-scroll">
-      <svg viewBox="0 0 1080 230" role="img" aria-label={title}>
-        <defs><marker id={"fabric-arrow-"+variant} markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#9aab9e" strokeWidth="1.2"/></marker></defs>
-        {nodes.slice(0,-1).map((node,index)=>{
-          const x=start+index*(width+gap);
-          return <path key={index} className={"fabric-diagram-edge"+(active===index||active===index+1?" is-lit":"")} markerEnd={"url(#fabric-arrow-"+variant+")"} d={"M"+(x+width+5)+" 112 H"+(x+width+gap-8)}/>;
-        })}
-        {nodes.map((node,index)=>{
-          const x=start+index*(width+gap);
-          return <g key={node[0]} className={"fabric-diagram-node"+(active===index?" is-active":"")} transform={"translate("+x+" 60)"} aria-label={node[0]}>
-            <rect width={width} height="104" rx="5"/>
-            <text x={width/2} y="39" className="fabric-diagram-node-title">{node[0]}</text>
-            <text x={width/2} y="65" className="fabric-diagram-node-sub">{node[1]}</text>
-            <text x={width/2} y="88" className="fabric-diagram-node-index">0{index+1}</text>
-          </g>;
-        })}
-      </svg>
-    </div>
-    <div className="fabric-diagram-controls" role="group" aria-label={title}>
-      {nodes.map((node,index)=><button key={node[0]} type="button" className={active===index?"is-active":""} aria-pressed={active===index} onClick={()=>setActive(index)}>{String(index+1).padStart(2,"0")} · {node[0]}</button>)}
-    </div>
-    <div className="fabric-diagram-note" aria-live="polite"><strong>{nodes[active][0]}</strong><span>{nodes[active][2]}</span></div>
-  </div>;
+  const isModel=variant==="model";
+  const title=isModel
+    ? (isVi?"KIẾN TRÚC DETECTOR · FASTER R-CNN":"DETECTOR ARCHITECTURE · FASTER R-CNN")
+    : (isVi?"KIẾN TRÚC LUỒNG KIỂM TRA ẢNH":"IMAGE INSPECTION SYSTEM FLOW");
+  const caption=isModel
+    ? (isVi?"Các feature map được chia sẻ giữa nhánh đề xuất vùng và nhánh phân loại / hồi quy hộp.":"Feature maps are shared by the proposal branch and the region classification / box-regression branch.")
+    : (isVi?"Phạm vi thể hiện: một yêu cầu ảnh đi qua ứng dụng Flask và detector, sau đó trả kết quả để người dùng rà soát.":"Scope shown: one image request passes through the Flask application and detector, then returns results for human review.");
+  const Box=({x,y,w,h,kicker,head,sub,tone="neutral"})=><g className={"fab-arch-box fab-arch-"+tone} transform={"translate("+x+" "+y+")"}>
+    <rect width={w} height={h} rx="4"/>
+    <text x="14" y="19" className="fab-arch-kicker">{kicker}</text>
+    <text x="14" y="43" className="fab-arch-head">{head}</text>
+    {sub&&<text x="14" y="63" className="fab-arch-sub">{sub}</text>}
+  </g>;
+  const Path=({d,label,x,y})=><g className="fab-arch-connector">
+    <path d={d} markerEnd="url(#fab-arrow)"/>
+    {label&&<text x={x} y={y} className="fab-arch-edge-label">{label}</text>}
+  </g>;
+  const modelSvg=<svg viewBox="0 0 1440 650" role="img" aria-label={title} focusable="false">
+    <defs><marker id="fab-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor" strokeWidth="1.2"/></marker></defs>
+    <text x="34" y="34" className="fab-arch-overline">INPUT / SHARED REPRESENTATION</text>
+    <Box x={34} y={64} w={180} h={94} kicker="01 · INPUT" head="Image tensor" sub="RGB · normalized" tone="input"/>
+    <Box x={270} y={64} w={245} h={94} kicker="02 · BACKBONE" head="MobileNetV3-Large" sub="Convolutional feature extraction" tone="core"/>
+    <Box x={570} y={64} w={245} h={94} kicker="03 · FEATURE PYRAMID" head="Feature Pyramid Network" sub="Multi-scale feature maps" tone="core"/>
+    <Path d="M214 111 H270"/><Path d="M515 111 H570"/>
+    <path className="fab-arch-bus" d="M692 158 V204 H395 V248 M692 204 H1035 V248"/>
+    <circle cx="692" cy="204" r="4" className="fab-arch-junction"/>
+    <text x="34" y="232" className="fab-arch-overline">STAGE A / REGION PROPOSAL NETWORK</text>
+    <rect x="34" y="248" width="660" height="245" rx="5" className="fab-arch-stage"/>
+    <text x="52" y="275" className="fab-arch-stage-label">CLASS-AGNOSTIC PROPOSAL GENERATION</text>
+    <Box x={62} y={306} w={170} h={100} kicker="RPN SHARED CONV" head="3 × 3 conv" sub="Sliding-window features"/>
+    <Path d="M232 356 H276"/>
+    <Box x={276} y={306} w={166} h={100} kicker="OBJECTNESS" head="Object / background" sub="Per-anchor logits" tone="accent"/>
+    <Box x={276} y={420} w={166} h={56} kicker="BOX DELTAS" head="Δx · Δy · Δw · Δh" tone="accent"/>
+    <Path d="M232 356 H254 V448 H276"/>
+    <Path d="M442 356 H480 V390 H505"/>
+    <Path d="M442 448 H480 V414 H505"/>
+    <Box x={505} y={348} w={160} h={92} kicker="PROPOSAL FILTER" head="Decode + NMS" sub="Rank · clip · top-K" tone="output"/>
+    <text x="52" y="474" className="fab-arch-footnote">Anchors → objectness scores + box regression → candidate regions</text>
+    <text x="756" y="232" className="fab-arch-overline">STAGE B / REGION-BASED DETECTION</text>
+    <rect x="756" y="248" width="650" height="245" rx="5" className="fab-arch-stage"/>
+    <text x="774" y="275" className="fab-arch-stage-label">MULTI-SCALE REGION FEATURES AND CLASS-SPECIFIC REFINEMENT</text>
+    <Box x={786} y={306} w={180} h={100} kicker="REGION ALIGNMENT" head="MultiScaleRoIAlign" sub="FPN maps + proposals"/>
+    <Path d="M1035 248 V286 H876 V306"/>
+    <Path d="M665 394 H744 V356 H786" label="proposals" x={704} y={380}/>
+    <Path d="M966 356 H1008"/>
+    <Box x={1008} y={306} w={170} h={100} kicker="ROI HEAD" head="Two-layer MLP" sub="Region representation" tone="core"/>
+    <Path d="M1178 356 H1212 V330 H1240"/>
+    <Path d="M1212 356 V430 H1240"/>
+    <Box x={1240} y={294} w={145} h={72} kicker="CLASSIFIER" head="Class logits" sub="9 defect classes" tone="accent"/>
+    <Box x={1240} y={394} w={145} h={72} kicker="REGRESSOR" head="Box refinement" sub="Class-specific deltas" tone="accent"/>
+    <text x="774" y="474" className="fab-arch-footnote">Each proposal receives a class prediction and refined bounding box</text>
+    <path className="fab-arch-output-line" d="M1312 493 V535 H720"/>
+    <Box x={525} y={548} w={390} h={76} kicker="FINAL DETECTIONS" head="Score filtering · class-wise NMS · boxes + labels" sub="Coordinates mapped back to the original image" tone="output"/>
+    <path className="fab-arch-output-line" d="M720 535 V548"/>
+  </svg>;
+  const workflowSvg=<svg viewBox="0 0 1440 510" role="img" aria-label={title} focusable="false">
+    <defs><marker id="fab-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor" strokeWidth="1.2"/></marker></defs>
+    <text x="34" y="35" className="fab-arch-overline">01 / REQUEST</text>
+    <rect x="34" y="56" width="1372" height="108" rx="4" className="fab-arch-lane"/>
+    <Box x={58} y={75} w={220} h={72} kicker="CLIENT INPUT" head="Fabric image upload" sub="JPG · JPEG · PNG · WebP" tone="input"/>
+    <Path d="M278 111 H350"/>
+    <Box x={350} y={75} w={260} h={72} kicker="FLASK APPLICATION" head="Request + file validation" sub="Extension · payload · readable image" tone="core"/>
+    <Path d="M610 111 H690"/>
+    <Box x={690} y={75} w={260} h={72} kicker="IMAGE PREPARATION" head="Decode + transform" sub="RGB tensor · model transforms" tone="core"/>
+    <Path d="M950 111 H1030"/>
+    <Box x={1030} y={75} w={340} h={72} kicker="INFERENCE ENTRY" head="Faster R-CNN detector" sub="MobileNetV3-Large FPN backbone" tone="accent"/>
+    <text x="34" y="207" className="fab-arch-overline">02 / MODEL EXECUTION</text>
+    <rect x="34" y="228" width="1372" height="118" rx="4" className="fab-arch-lane fab-arch-lane-dark"/>
+    <Box x={58} y={249} w={280} h={76} kicker="SHARED FEATURES" head="Backbone + FPN" sub="Multi-scale visual representation" tone="core"/>
+    <Path d="M338 287 H418"/>
+    <Box x={418} y={249} w={265} h={76} kicker="PROPOSAL BRANCH" head="RPN → candidate regions" sub="Objectness + box deltas" tone="accent"/>
+    <Path d="M683 287 H763"/>
+    <Box x={763} y={249} w={265} h={76} kicker="DETECTION BRANCH" head="RoI Heads" sub="Classify + refine each proposal" tone="accent"/>
+    <Path d="M1028 287 H1108"/>
+    <Box x={1108} y={249} w={262} h={76} kicker="DETECTOR OUTPUT" head="Boxes · labels · scores" sub="Predictions in transformed image space" tone="output"/>
+    <text x="34" y="390" className="fab-arch-overline">03 / RESPONSE</text>
+    <rect x="34" y="410" width="1372" height="82" rx="4" className="fab-arch-lane"/>
+    <Box x={58} y={420} w={310} h={62} kicker="POST-PROCESSING" head="Map coordinates + filter" sub="Restore original image dimensions"/>
+    <Path d="M368 451 H480"/>
+    <Box x={480} y={420} w={350} h={62} kicker="APPLICATION RESPONSE" head="Annotated image + JSON" sub="Bounding boxes · defect class · raw score" tone="output"/>
+    <Path d="M830 451 H942"/>
+    <Box x={942} y={420} w={428} h={62} kicker="HUMAN REVIEW" head="Inspect · confirm · reject" sub="Decision remains with the quality operator" tone="input"/>
+  </svg>;
+  return <figure className={"fabric-diagram fabric-diagram-pro "+(isModel?"is-model":"is-workflow")}>
+    <div className="fabric-diagram-top"><span>{title}</span><span>{isVi?"ENGINEERING VIEW · NOT TO SCALE":"ENGINEERING VIEW · NOT TO SCALE"}</span></div>
+    <div className="fabric-diagram-scroll">{isModel?modelSvg:workflowSvg}</div>
+    <figcaption className="fabric-diagram-caption"><span>{isVi?"HÌNH · "+(isModel?"CẤU TRÚC MÔ HÌNH":"LUỒNG ỨNG DỤNG"):"FIGURE · "+(isModel?"MODEL ARCHITECTURE":"APPLICATION FLOW")}</span><p>{caption}</p></figcaption>
+  </figure>;
 }
 
 function FabricBusinessValue({ lang }) {
