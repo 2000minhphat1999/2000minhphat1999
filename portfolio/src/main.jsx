@@ -692,7 +692,7 @@ function FabricPipelineDiagram({ lang, variant="workflow" }) {
         })}
         {nodes.map((node,index)=>{
           const x=start+index*(width+gap);
-          return <g key={node[0]} className={"fabric-diagram-node"+(active===index?" is-active":"")} transform={"translate("+x+" 60)"} onClick={()=>setActive(index)} role="button" tabIndex="0" aria-label={node[0]}>
+          return <g key={node[0]} className={"fabric-diagram-node"+(active===index?" is-active":"")} transform={"translate("+x+" 60)"} aria-label={node[0]}>
             <rect width={width} height="104" rx="5"/>
             <text x={width/2} y="39" className="fabric-diagram-node-title">{node[0]}</text>
             <text x={width/2} y="65" className="fabric-diagram-node-sub">{node[1]}</text>
