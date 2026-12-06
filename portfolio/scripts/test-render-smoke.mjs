@@ -99,6 +99,9 @@ try {
           `Fabric case study should render workflow and detector diagrams: ${lang}`);
         assert.ok(html.includes("fabric-business-value"), `Fabric business-value section missing: ${lang}`);
         assert.ok(html.includes("video-placeholder"), `Fabric YouTube placeholder missing: ${lang}`);
+        assert.equal((html.match(/class="fabric-business-grid"/g) || []).length, 1, `Business value grid missing: ${lang}`);
+        assert.equal((html.match(/class="fabric-business-grid"/g) || []).length, 1, `Business value grid missing: ${lang}`);
+        assert.ok(html.includes("Integration boundary") || html.includes("Điểm nối cho hệ thống nghiệp vụ"), `Operational integration boundary missing: ${lang}`);
         assert.ok(html.includes("POTENTIAL BUSINESS VALUE") || html.includes("GIÁ TRỊ ỨNG DỤNG"),
           `Fabric client-value heading missing: ${lang}`);
       }
