@@ -1,6 +1,6 @@
 # Minh Phat — React Portfolio
 
-A bilingual (English/Vietnamese) React portfolio for Python application engineering, ERP/WMS workflows and applied AI project work.
+A bilingual (English/Vietnamese) React portfolio focused on Python backend development, ERP/WMS workflows and supporting Computer Vision/OCR projects.
 
 ## Structure
 
@@ -12,10 +12,10 @@ A bilingual (English/Vietnamese) React portfolio for Python application engineer
 
 ## Project navigation
 
-Projects is the parent section with two branches:
+Projects are grouped by engineering domain:
 
 - Backend — RackFlow Mini ERP/WMS, a personal project in development.
-- AI — past freelance Computer Vision and OCR work, plus a separately labelled planned fabric-inspection experiment.
+- Computer Vision & OCR — past project work and a fabric-defect detection prototype under evaluation.
 
 Project detail pages describe the problem, individual role, scope, implementation, evidence, limitations and next steps.
 
@@ -46,6 +46,6 @@ Keep the Vercel project Root Directory set to portfolio. The vercel.json in this
 - Halovi is a five-month Computer Vision contract.
 - Freelance work from 09/2022 to 12/2024 is intermittent and limited to two main projects.
 - RackFlow is a personal project in development, not a deployed customer system.
-- Fabric Defect Inspection is a proposal only. No dataset, trained model, measured result or factory integration is claimed.
-- No unverified KPI, production metric or industrial OT/IT hands-on experience is claimed.
+- Fabric Defect Inspection is an experimental prototype using Faster R-CNN with MobileNetV3-FPN. Reported metrics are dataset-level evaluation results, not production-line performance.
+- No unverified KPI, production metric or professional PLC/SCADA deployment experience is claimed. Modbus RTU is limited to the Premo internship.
 - Contact actions use direct email, LinkedIn and GitHub links. There is no fake form submission.

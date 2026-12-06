@@ -4,26 +4,26 @@ import "./styles.css";
 
 const text = {
   en: {
-    home:"Home", projects:"Projects", all:"All projects", ai:"AI", backend:"Backend", experience:"Experience", about:"About", contact:"Contact",
+    home:"Home", projects:"Projects", all:"All projects", ai:"Computer Vision & OCR", backend:"Backend", experience:"Experience", about:"About", contact:"Contact",
     projectsPageIntro:"Browse the work by engineering domain, then open an individual case study for scope and evidence.",
     experiencePageIntro:"Employment, a fixed-term contract, intermittent freelance engagements and earlier engineering experience — kept separate by type and duration.",
     skillsPageIntro:"A practical view of the tools and domains used in the work described in this portfolio. No percentage ratings or unsupported proficiency claims.",
     educationPageIntro:"Formal engineering education and documented research activity.",
     aboutPageIntro:"My professional mindset combines systems thinking, solution design and continuous improvement.",
-    contactPageIntro:"For Python business applications, ERP/WMS, backend engineering and AI-integrated workflow opportunities.",
+    contactPageIntro:"For Python backend development, ERP/WMS applications, business workflows and data-processing systems.",
     homeFocusTitle:"Design for operational efficiency.",
-    homeFocusText:"Explore how my Python and business-systems foundation connects to my goal of building AI-integrated software for real business workflows.",
-    availability:"Open to relevant opportunities", eyebrow:"PYTHON · AI-INTEGRATED BUSINESS SOFTWARE",
-    headlineA:"Business software designed", headlineB:"to work smarter with AI.",
-    intro:"My direction is to design Python-based business software that integrates AI into real operational workflows—reducing repetitive work, supporting decisions and helping companies use their workforce more effectively. My current foundation is Python applications and ERP/WMS; Computer Vision and OCR come from separate project experience.",
+    homeFocusText:"Explore my experience in Python application development, business workflows and backend systems, alongside project work in Computer Vision and OCR.",
+    availability:"Open to relevant opportunities", eyebrow:"PYTHON BACKEND · BUSINESS APPLICATIONS",
+    headlineA:"Python backend development", headlineB:"for business applications.",
+    intro:"I focus on Python application development for business workflows. At Sumida, my work involved WMS and FEMS features, from requirements analysis and workflow modelling to application logic, testing and defect resolution. I am applying this foundation to RackFlow, a personal ERP/WMS project in development. Computer Vision and OCR are additional experience from separate contracts and project engagements.",
     explore:"Explore projects", getInTouch:"Get in touch", snapshot:"PROFESSIONAL SNAPSHOT", sumida:"at Sumida", halovi:"contract at Halovi", freelance:"main freelance projects",
     selected:"SELECTED WORK", featuredTitle:"Projects with a clear problem, scope and status.",
     featuredIntro:"Professional experience, past project engagements and work still in development are clearly separated.",
     seeCase:"View case study", viewAll:"View all projects", inProgress:"In development", past:"Past project", planned:"Planned experiment",
-    domains:"PROJECT AREAS", domainsTitle:"One primary direction. Two supporting domains.",
-    domainsIntro:"Projects is the parent section; AI and Backend are its two branches.",
+    domains:"PROJECT AREAS", domainsTitle:"Backend development as the primary direction.",
+    domainsIntro:"Projects are grouped into Python backend applications and supporting Computer Vision/OCR work.",
     backendDesc:"Python services, business rules, persistence and warehouse workflows. RackFlow is a personal project in development.",
-    aiDesc:"Past work in video-based detection and tracking, OCR-assisted document entry, and a separately labelled future experiment.",
+    aiDesc:"Project work in video-based object detection and tracking, OCR document extraction and a fabric-defect detection prototype. Each project is labelled by its implementation status.",
     experienceTitle:"Experience grounded in actual scope.",
     experienceIntro:"Employment, fixed-term contract, intermittent freelance work, research/education and internship are listed separately.",
     employment:"EMPLOYMENT & CONTRACT", earlier:"PROJECT-BASED & EARLIER EXPERIENCE",
@@ -32,21 +32,21 @@ const text = {
     core:"CORE", data:"DATA & WORKFLOWS", supporting:"SUPPORTING EXPERIENCE",
     education:"EDUCATION", educationTitle:"Engineering foundation.",
     contactTitle:"Have an operational workflow to improve?",
-    contactText:"Interested in Python business applications, ERP/WMS and backend roles that can grow toward AI-integrated workflows and measurable operational improvements. Computer Vision remains a supporting project domain.",
+    contactText:"Interested in Python backend and business-application roles involving API development, relational databases, ERP/WMS workflows and application support. Computer Vision and OCR are supporting project experience; AI integration is a development interest rather than a claim of production expertise.",
     email:"Email", linkedin:"LinkedIn", github:"GitHub profile", footer:"Practical systems. Clear scope. Verifiable work.",
     problem:"Problem & objective", role:"My role", approach:"Solution & implementation", scope:"Scope",
     evidence:"Evidence & limitations", next:"Next step", technologies:"TECHNOLOGIES", back:"Back to projects",
-    noOt:"Industrial OT/IT technologies such as Siemens S7, SCADA, MQTT and OPC UA are not presented as hands-on professional experience.",
-    sumidaRole:"Software Development Technical Team Lead",
-    sumidaWms:"WMS: clarified requirements with warehouse users, analysed workflows, implemented application logic, tested features, fixed defects and supported trial deployment.",
-    sumidaFems:"FEMS: contributed to data-processing functions, an electricity-monitoring dashboard and electricity-cost calculations.",
-    haloviRole:"Computer Vision Engineer",
-    haloviText:"Worked on Computer Vision components during a five-month contract. The scope is limited to the confirmed contract and field; unverified production responsibilities are not added.",
+    noOt:"Modbus RTU is listed only as internship experience. No professional PLC, SCADA, Siemens S7, MQTT or OPC UA deployment experience is claimed.",
+    sumidaRole:"Software Development Technical Lead",
+    sumidaWms:"WMS: worked with warehouse users to clarify requirements, model operational workflows and translate process steps into application logic. Implemented and modified features, tested expected behaviour, investigated defects and supported trial activities.",
+    sumidaFems:"FEMS: contributed to energy-data processing, an electricity-monitoring dashboard and electricity-cost calculation functions.",
+    haloviRole:"Computer Vision Engineer (Contract)",
+    haloviText:"Contributed to a train passenger-counting project during a five-month contract. YOLOv5 was used for person detection and DeepSORT for multi-object tracking to maintain tracking IDs across video frames. No unverified production deployment or model-performance metrics are claimed.",
     freelanceText:"Two main engagements carried out in separate project periods, with gaps between them; this was not continuous full-time employment.",
     uniRole:"Research Engineer",
     uniText:"Developed educational websites, designed and assembled STEAM robot systems, and contributed to project-based learning activities.",
     premoRole:"Kaizen Engineer Intern",
-    premoText:"Supported assembly-process analysis and continuous-improvement activities during an engineering internship. This is not presented as professional OT/IT systems engineering.",
+    premoText:"Used Python to retrieve performance data from industrial sensors over Modbus RTU and participated in assembly-process analysis. This was internship experience, not professional PLC/SCADA system deployment.",
     freelanceType:"Intermittent freelance engagements", research:"Research / education", internship:"Internship",
     degree:"B.Eng. in Mechatronics Engineering Technology",
     publication:"Co-author of “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, pp. 193–198.",
@@ -54,25 +54,25 @@ const text = {
     rackSummary:"A warehouse operations application focused on inbound receiving, inventory lookup, order lookup, stock reservation and traceable state changes.",
     cvSummary:"A project-based freelance Computer Vision workflow using video to detect and track activity related to supermarket deliveries.",
     ocrSummary:"A project-based workflow for extracting information from vehicle-inspection documents and entering data into a website.",
-    fabricSummary:"A proposed Computer Vision experiment for fabric inspection. No dataset, implementation, trained model or evaluation result is claimed.",
+    fabricSummary:"A Computer Vision prototype for fabric-defect inspection using object detection. The portfolio reports the model and evaluation scope without presenting it as a production inspection system.",
     rackProblem:"Warehouse workflows need consistent stock information and clear records of operational actions. RackFlow models these flows in a small ERP/WMS portfolio application.",
     rackRole:"Personal project. I define the scope and implement the application incrementally; this is not a deployed customer system or production warehouse platform.",
     rackScope:"Inbound receiving and inventory lookup; order lookup and stock reservation; event history for operational traceability.",
     rackApproach:"Python services using FastAPI and Flask, SQLAlchemy and PostgreSQL. The project focuses on business rules, data persistence, workflow behaviour and explicit state changes.",
-    rackEvidence:"The listed features define the current portfolio scope. Outbound workflows and AI-assisted operations remain under development; no production deployment or business KPI is claimed.",
-    rackNext:"Complete and verify manual outbound first, then add AI-assisted operations with validation, human confirmation and traceable events.",
+    rackEvidence:"The listed features define the current personal-project scope. The application is under development and is not deployed for a customer or production warehouse. No production KPI is claimed.",
+    rackNext:"Complete and test the remaining outbound workflow, then evaluate AI-assisted operations with input validation, explicit operator confirmation and traceable events.",
     cvProblem:"Support delivery monitoring by identifying and following relevant objects through video.",
-    cvRole:"Implemented a Computer Vision workflow using YOLOv5 for object detection and DeepSORT for object tracking.",
+    cvRole:"Developed a video-processing workflow for supermarket delivery monitoring. YOLOv5 performed object detection, while DeepSORT associated detections across frames to maintain object tracks.",
     cvEvidence:"Past freelance project delivered in a project-based engagement. No verified accuracy, throughput or time-saving metrics are claimed.",
     cvNext:"For a reproducible demo, report detector precision/recall and representative failure cases; for tracking, document identity switches and occlusion behaviour.",
     ocrProblem:"Reduce repetitive manual entry from paper vehicle-inspection records into the Da Nang Port website.",
-    ocrRole:"Used image processing and OCR in a workflow that extracted document information and automated website data entry.",
+    ocrRole:"Applied image preprocessing and PaddleOCR to extract Vietnamese text from vehicle-registration documents. A field-splitting step organized the extracted information; Selenium and PyAutoGUI were used to automate data entry on the Da Nang Port website.",
     ocrEvidence:"Past project-based freelance work. Document samples, field-level accuracy and time-saved measurements are not published as verified evidence here.",
     ocrNext:"For a reproducible demo, measure field-level exact match, correction rate and failure handling on labelled documents.",
-    fabricProblem:"Fabric defects can affect material quality in sofa manufacturing. The proposed goal is to test whether visible defects can be detected consistently before considering factory integration.",
-    fabricApproach:"Inspect the dataset and annotations first; then select a reproducible baseline suited to the label format. Choose detection, segmentation or classical image processing only after examining the data.",
-    fabricEvidence:"Planning-stage proposal only. No dataset has been selected, and no implementation, training, model evaluation or factory integration has been completed or verified.",
-    fabricNext:"Confirm dataset licensing and inspect sample images before choosing a model or claiming results.",
+    fabricProblem:"Fabric surface defects can affect material quality. The project evaluates object-detection methods for identifying labelled defect classes in fabric images; it is a model prototype, not a factory-integrated inspection system.",
+    fabricApproach:"Implemented an object-detection pipeline using Faster R-CNN with a MobileNetV3-FPN backbone. The application accepts fabric images and returns detected regions, predicted defect classes, confidence scores and structured JSON output.",
+    fabricEvidence:"Prototype evaluation on the BDFD9 dataset covers nine Vietnamese defect classes. The best recorded run achieved mAP@0.5 of 0.831 and mAP@0.5:0.95 of 0.412. These are experimental model results, not evidence of production-line performance; results should be interpreted within the evaluated dataset and run configuration.",
+    fabricNext:"Extend evaluation across controlled seeds and held-out samples, inspect per-class errors and document failure cases before considering deployment in an inspection workflow.",
     flow:"WORKFLOW MODEL · ILLUSTRATIVE", receive:"Receive stock", inventory:"Check inventory", reserve:"Reserve stock", trace:"Trace changes",
     video:"Video frames", detection:"YOLOv5 detection", tracking:"DeepSORT tracking", tracks:"Track output",
     document:"Document image", ocr:"Image processing / OCR", fields:"Extracted fields", entry:"Web entry",
@@ -83,7 +83,7 @@ const text = {
     projectAiNav:"Computer Vision · OCR", projectBackendNav:"Python · ERP / WMS",
     sumidaDuration:"1 yr 10 mo", haloviDuration:"5 months", homeFocusKicker:"PROFILE / OVERVIEW", heroProfile:"01 / 04 — PROFILE",
     heroArtLabel:"Illustration of an operational software workflow", artTopLeft:"ENGINEERING / 01", artTopRight:"BUSINESS APPLICATIONS",
-    artTitle1:"Software with", artTitle2:"business impact.", artSubtitle:"AI-enabled business solutions",
+    artTitle1:"Software with", artTitle2:"business impact.", artSubtitle:"Backend & business workflows",
     artNeed:"NEED", artNeedText:"Business challenge", artSolution:"SOLUTION", artSolutionText:"Applied software", artImpact:"IMPACT", artImpactText:"Useful outcomes",
     artFootLeft:"BUILT FOR PRACTICAL VALUE", artFootRight:"MP / SYSTEMS",
     aboutWho:"WHO I AM", aboutJourney:"02 / MY JOURNEY", aboutMindset:"03 / PROFESSIONAL MINDSET", aboutBring:"04 / WHAT I BRING", aboutDirection:"05 / CAREER DIRECTION",
@@ -93,26 +93,26 @@ const text = {
     footerStack:"PYTHON APPLICATIONS · ERP / WMS", githubLabel:"GITHUB"
   },
   vi: {
-    home:"Trang chủ", projects:"Dự án", all:"Tất cả dự án", ai:"AI", backend:"Backend", experience:"Kinh nghiệm", about:"Giới thiệu", contact:"Liên hệ",
+    home:"Trang chủ", projects:"Dự án", all:"Tất cả dự án", ai:"Thị giác máy tính & OCR", backend:"Backend", experience:"Kinh nghiệm", about:"Giới thiệu", contact:"Liên hệ",
     projectsPageIntro:"Xem các dự án theo lĩnh vực kỹ thuật, sau đó mở trang chi tiết để tìm hiểu phạm vi thực hiện và bằng chứng.",
     experiencePageIntro:"Công việc chính thức, hợp đồng có thời hạn, các dự án tự do thực hiện theo từng đợt và trải nghiệm kỹ thuật trước đó được phân loại riêng.",
     skillsPageIntro:"Tổng quan về công nghệ và lĩnh vực đã được sử dụng trong công việc, hợp đồng và dự án. Không dùng thang điểm phần trăm hoặc tự nhận mức độ thành thạo khi chưa có căn cứ.",
     educationPageIntro:"Quá trình đào tạo kỹ thuật và hoạt động nghiên cứu có thông tin xác nhận.",
     aboutPageIntro:"Tư duy nghề nghiệp của tôi kết hợp góc nhìn hệ thống, thiết kế giải pháp và cải tiến liên tục.",
-    contactPageIntro:"Trao đổi cơ hội về phát triển ứng dụng Python, hệ thống ERP/WMS, phần mềm phía máy chủ và các giải pháp doanh nghiệp tích hợp AI.",
+    contactPageIntro:"Trao đổi cơ hội về phát triển Python Backend, ứng dụng ERP/WMS, API, cơ sở dữ liệu quan hệ và hệ thống xử lý quy trình nghiệp vụ.",
     homeFocusTitle:"Thiết kế để nâng cao hiệu suất vận hành.",
-    homeFocusText:"Từ nền tảng Python và hệ thống nghiệp vụ, tôi hướng đến phần mềm tích hợp AI để cải thiện quy trình và sử dụng nguồn lực doanh nghiệp hiệu quả hơn.",
-    availability:"Sẵn sàng trao đổi cơ hội phù hợp", eyebrow:"PYTHON · PHẦN MỀM DOANH NGHIỆP TÍCH HỢP AI",
-    headlineA:"Thiết kế phần mềm doanh nghiệp", headlineB:"tích hợp AI để vận hành hiệu quả hơn.",
-    intro:"Tôi định hướng thiết kế phần mềm doanh nghiệp, đưa AI vào quy trình vận hành thực tế để giảm thao tác lặp lại, hỗ trợ ra quyết định và sử dụng nguồn lực nhân sự hiệu quả hơn. Nền tảng hiện tại của tôi là phát triển ứng dụng Python và hệ thống ERP/WMS; thị giác máy tính (Computer Vision) và OCR đến từ những dự án riêng biệt.",
+    homeFocusText:"Tập trung vào phát triển ứng dụng Python, logic nghiệp vụ, xử lý dữ liệu và các quy trình backend phục vụ hoạt động doanh nghiệp.",
+    availability:"Sẵn sàng trao đổi cơ hội phù hợp", eyebrow:"PYTHON BACKEND · ỨNG DỤNG DOANH NGHIỆP",
+    headlineA:"Phát triển Python Backend", headlineB:"cho ứng dụng nghiệp vụ.",
+    intro:"Tôi tập trung phát triển ứng dụng Python cho quy trình nghiệp vụ. Tại Sumida, công việc của tôi liên quan đến các chức năng WMS và FEMS, từ làm rõ yêu cầu, mô hình hóa quy trình đến triển khai logic ứng dụng, kiểm thử và xử lý lỗi. Hiện tôi vận dụng nền tảng này trong RackFlow, dự án ERP/WMS cá nhân đang phát triển. Computer Vision và OCR là kinh nghiệm bổ trợ từ các hợp đồng và dự án riêng.",
     explore:"Khám phá dự án", getInTouch:"Liên hệ", snapshot:"TÓM TẮT KINH NGHIỆM", sumida:"tại Sumida", halovi:"hợp đồng tại Halovi", freelance:"dự án tự do chính",
     selected:"DỰ ÁN TIÊU BIỂU", featuredTitle:"Dự án có bài toán, phạm vi và trạng thái rõ ràng.",
     featuredIntro:"Hồ sơ năng lực phân biệt kinh nghiệm công việc, dự án đã thực hiện theo từng đợt và phần đang phát triển.",
     seeCase:"Xem chi tiết dự án", viewAll:"Xem tất cả dự án", inProgress:"Đang phát triển", past:"Dự án đã thực hiện", planned:"Dự kiến thử nghiệm",
-    domains:"NHÓM DỰ ÁN", domainsTitle:"Một hướng chính, hai nhánh chuyên môn.",
-    domainsIntro:"Dự án là danh mục chính, gồm hai nhánh chuyên môn: AI và Backend.",
+    domains:"NHÓM DỰ ÁN", domainsTitle:"Backend là hướng phát triển chính.",
+    domainsIntro:"Danh mục dự án gồm phát triển ứng dụng Python Backend và các dự án bổ trợ về thị giác máy tính, OCR.",
     backendDesc:"Dịch vụ Python, quy tắc nghiệp vụ, lưu trữ dữ liệu và quy trình kho. RackFlow là dự án cá nhân đang phát triển.",
-    aiDesc:"Các dự án đã thực hiện về phát hiện và theo dõi đối tượng qua video, OCR hỗ trợ nhập liệu tài liệu, cùng một thử nghiệm dự kiến được ghi rõ trạng thái.",
+    aiDesc:"Các dự án về phát hiện và theo dõi đối tượng qua video, trích xuất dữ liệu tài liệu bằng OCR và nguyên mẫu phát hiện lỗi bề mặt vải. Trạng thái triển khai và phạm vi đánh giá được ghi rõ ở từng dự án.",
     experienceTitle:"Kinh nghiệm với phạm vi thực tế được phân định.",
     experienceIntro:"Công việc chính thức, hợp đồng có thời hạn, dự án tự do không liên tục, hoạt động nghiên cứu – giáo dục và kỳ thực tập được trình bày riêng.",
     employment:"CÔNG VIỆC & HỢP ĐỒNG", earlier:"DỰ ÁN TỰ DO & KINH NGHIỆM TRƯỚC ĐÓ",
@@ -121,21 +121,21 @@ const text = {
     core:"NỀN TẢNG CHÍNH", data:"DỮ LIỆU & QUY TRÌNH", supporting:"KINH NGHIỆM BỔ TRỢ",
     education:"HỌC VẤN", educationTitle:"Nền tảng kỹ thuật.",
     contactTitle:"Bạn có quy trình vận hành cần cải thiện?",
-    contactText:"Tôi quan tâm đến các vị trí Python, ERP/WMS và phát triển hệ thống phía máy chủ, có cơ hội mở rộng sang tích hợp AI vào quy trình nghiệp vụ và cải thiện hiệu quả vận hành. Thị giác máy tính là lĩnh vực dự án bổ trợ.",
+    contactText:"Tôi quan tâm đến các vị trí Python Backend và phát triển ứng dụng nghiệp vụ, tập trung vào API, cơ sở dữ liệu quan hệ, quy trình ERP/WMS và hỗ trợ hệ thống. Computer Vision và OCR là kinh nghiệm dự án bổ trợ; tích hợp AI là hướng phát triển, không phải tuyên bố về chuyên môn production.",
     email:"Email", linkedin:"LinkedIn", github:"GitHub cá nhân", footer:"Hệ thống thực tế. Phạm vi rõ ràng. Công việc có thể kiểm chứng.",
     problem:"Bài toán & mục tiêu", role:"Vai trò cá nhân", approach:"Giải pháp & triển khai", scope:"Phạm vi",
     evidence:"Bằng chứng & giới hạn", next:"Bước tiếp theo", technologies:"CÔNG NGHỆ SỬ DỤNG", back:"Quay lại danh mục dự án",
     noOt:"Các công nghệ OT/IT công nghiệp như Siemens S7, SCADA, MQTT và OPC UA không được trình bày như kinh nghiệm thực chiến chuyên nghiệp.",
     sumidaRole:"Trưởng nhóm kỹ thuật phát triển phần mềm",
-    sumidaWms:"WMS: làm rõ yêu cầu với người dùng kho, phân tích quy trình, triển khai logic ứng dụng, kiểm thử chức năng, sửa lỗi và hỗ trợ chạy thử.",
-    sumidaFems:"FEMS: tham gia phát triển chức năng xử lý dữ liệu, bảng điều khiển giám sát điện năng và tính toán chi phí điện.",
-    haloviRole:"Kỹ sư thị giác máy tính",
-    haloviText:"Tham gia phát triển các thành phần thị giác máy tính trong hợp đồng 5 tháng. Mô tả chỉ giới hạn ở lĩnh vực và thời hạn đã xác nhận; không bổ sung trách nhiệm triển khai thực tế khi chưa có căn cứ.",
+    sumidaWms:"WMS: trao đổi với bộ phận kho để làm rõ yêu cầu, mô hình hóa quy trình và chuyển các bước nghiệp vụ thành logic ứng dụng. Tham gia lập trình, chỉnh sửa chức năng, kiểm thử kết quả, phân tích lỗi và hỗ trợ chạy thử.",
+    sumidaFems:"FEMS: tham gia phát triển chức năng xử lý dữ liệu, dashboard theo dõi điện năng và chức năng tính toán chi phí điện.",
+    haloviRole:"Kỹ sư thị giác máy tính (hợp đồng)",
+    haloviText:"Tham gia dự án đếm hành khách trên tàu trong hợp đồng 5 tháng. YOLOv5 được sử dụng để phát hiện người; DeepSORT theo dõi nhiều đối tượng và duy trì ID qua các khung hình video. Không đưa ra tuyên bố về triển khai production hoặc chỉ số mô hình chưa được xác minh.",
     freelanceText:"Hai dự án chính được thực hiện ở các giai đoạn riêng biệt, có khoảng thời gian gián đoạn giữa các đợt; không phải công việc toàn thời gian liên tục.",
     uniRole:"Kỹ sư nghiên cứu",
     uniText:"Phát triển trang web giáo dục, thiết kế và lắp ráp hệ thống robot STEAM, tham gia hoạt động học tập theo dự án.",
     premoRole:"Thực tập sinh kỹ thuật Kaizen",
-    premoText:"Hỗ trợ phân tích quy trình lắp ráp và hoạt động cải tiến liên tục trong kỳ thực tập kỹ thuật. Không trình bày đây là kinh nghiệm kỹ sư OT/IT chuyên nghiệp.",
+    premoText:"Sử dụng Python để thu thập dữ liệu hiệu suất từ cảm biến công nghiệp qua Modbus RTU; đồng thời tham gia phân tích quy trình lắp ráp. Đây là kinh nghiệm trong kỳ thực tập, không phải kinh nghiệm triển khai hệ thống PLC/SCADA chuyên nghiệp.",
     freelanceType:"Dự án tự do theo từng đợt", research:"Nghiên cứu / giáo dục", internship:"Thực tập",
     degree:"Kỹ sư Công nghệ Kỹ thuật Cơ điện tử",
     publication:"Đồng tác giả bài báo “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, trang 193–198.",
@@ -143,25 +143,25 @@ const text = {
     rackSummary:"Ứng dụng vận hành kho tập trung vào nhập kho, tra cứu tồn, tra cứu đơn, giữ tồn và lịch sử thay đổi có thể truy vết.",
     cvSummary:"Quy trình thị giác máy tính thực hiện theo dự án, sử dụng video để phát hiện và theo dõi hoạt động giao nhận tại siêu thị.",
     ocrSummary:"Quy trình thực hiện theo dự án, trích xuất thông tin từ hồ sơ kiểm định phương tiện và nhập dữ liệu vào trang web.",
-    fabricSummary:"Đề xuất thử nghiệm thị giác máy tính để kiểm tra bề mặt vải. Chưa chọn tập dữ liệu, chưa triển khai mã nguồn, huấn luyện mô hình hoặc có kết quả đánh giá được xác minh.",
+    fabricSummary:"Nguyên mẫu thị giác máy tính phát hiện lỗi bề mặt vải bằng mô hình object detection. Dự án có kết quả đánh giá trên tập dữ liệu, nhưng chưa phải hệ thống kiểm tra chất lượng triển khai tại nhà máy.",
     rackProblem:"Quy trình kho cần dữ liệu tồn nhất quán và lịch sử rõ ràng cho từng thao tác. RackFlow mô hình hóa các luồng này trong một ứng dụng ERP/WMS thuộc hồ sơ năng lực cá nhân.",
     rackRole:"Dự án cá nhân. Tôi xác định phạm vi và triển khai ứng dụng theo từng bước; đây chưa phải hệ thống bàn giao cho khách hàng hoặc nền tảng đang được sử dụng tại nhà kho thực tế.",
     rackScope:"Nhập kho và tra cứu tồn; tra cứu đơn và giữ tồn; lịch sử sự kiện phục vụ truy vết vận hành.",
     rackApproach:"Các dịch vụ Python sử dụng FastAPI, Flask, SQLAlchemy và PostgreSQL. Trọng tâm là quy tắc nghiệp vụ, lưu trữ dữ liệu, hành vi quy trình và thay đổi trạng thái rõ ràng.",
-    rackEvidence:"Các tính năng được liệt kê xác định phạm vi hiện tại của dự án. Quy trình xuất kho và chức năng hỗ trợ vận hành bằng AI vẫn đang phát triển; chưa có tuyên bố về triển khai thực tế hoặc chỉ số hiệu quả nghiệp vụ.",
-    rackNext:"Hoàn thiện và kiểm thử quy trình xuất kho thủ công trước, sau đó mới bổ sung AI cùng các bước kiểm tra dữ liệu, xác nhận của người vận hành và ghi nhận lịch sử có thể truy vết.",
+    rackEvidence:"Các tính năng được liệt kê xác định phạm vi hiện tại của dự án cá nhân. Ứng dụng vẫn đang phát triển, chưa triển khai cho khách hàng hoặc vận hành tại kho thực tế; không đưa ra KPI production.",
+    rackNext:"Hoàn thiện và kiểm thử quy trình xuất kho còn lại; sau đó đánh giá chức năng hỗ trợ bằng AI với bước kiểm tra dữ liệu đầu vào, xác nhận rõ ràng của người vận hành và lịch sử thao tác có thể truy vết.",
     cvProblem:"Hỗ trợ giám sát hoạt động giao nhận bằng cách nhận diện và theo dõi các đối tượng liên quan trong video.",
-    cvRole:"Triển khai quy trình thị giác máy tính sử dụng YOLOv5 để phát hiện đối tượng và DeepSORT để theo dõi đối tượng.",
+    cvRole:"Phát triển quy trình xử lý video phục vụ giám sát giao nhận tại siêu thị. YOLOv5 thực hiện phát hiện đối tượng; DeepSORT liên kết các kết quả phát hiện qua nhiều khung hình để duy trì quỹ đạo theo dõi.",
     cvEvidence:"Dự án tự do được thực hiện theo từng đợt. Chưa có bằng chứng xác minh về độ chính xác, tốc độ xử lý hoặc thời gian tiết kiệm nên không đưa ra các chỉ số này.",
     cvNext:"Để có bản minh họa có thể tái lập, cần báo cáo độ chính xác (precision), độ bao phủ (recall) và các trường hợp lỗi; với theo dõi đối tượng, cần ghi nhận lỗi đổi định danh và hành vi khi đối tượng bị che khuất.",
     ocrProblem:"Giảm thao tác nhập liệu lặp lại từ hồ sơ kiểm định phương tiện dạng giấy vào trang web Cảng Đà Nẵng.",
-    ocrRole:"Sử dụng xử lý ảnh và OCR để trích xuất thông tin tài liệu, sau đó tự động nhập dữ liệu lên trang web.",
+    ocrRole:"Tiền xử lý ảnh và sử dụng PaddleOCR để trích xuất văn bản tiếng Việt từ sổ đăng kiểm. Thuật toán tách trường tổ chức dữ liệu trích xuất; Selenium và PyAutoGUI hỗ trợ tự động nhập dữ liệu lên website Cảng Đà Nẵng.",
     ocrEvidence:"Dự án tự do được thực hiện theo từng đợt. Chưa có bộ tài liệu mẫu, độ chính xác trích xuất theo từng trường hoặc số liệu thời gian tiết kiệm đã được xác minh để công bố.",
     ocrNext:"Để có bản minh họa có thể tái lập, cần đo tỷ lệ trích xuất khớp hoàn toàn ở từng trường, tỷ lệ phải sửa và khả năng xử lý lỗi trên bộ tài liệu đã được gán nhãn.",
-    fabricProblem:"Lỗi bề mặt vải có thể ảnh hưởng chất lượng vật liệu trong sản xuất sofa. Mục tiêu đề xuất là kiểm tra khả năng phát hiện lỗi ổn định trước khi cân nhắc tích hợp vào quy trình nhà máy.",
-    fabricApproach:"Kiểm tra tập dữ liệu và nhãn chú thích trước; sau đó chọn mô hình nền có thể tái lập, phù hợp với định dạng nhãn. Chỉ quyết định dùng phương pháp phát hiện, phân đoạn hay xử lý ảnh truyền thống sau khi đã xem dữ liệu.",
-    fabricEvidence:"Mới ở giai đoạn đề xuất. Chưa chọn tập dữ liệu, chưa triển khai mã nguồn, huấn luyện, đánh giá mô hình hay xác minh việc tích hợp vào nhà máy.",
-    fabricNext:"Xác nhận giấy phép sử dụng tập dữ liệu và kiểm tra ảnh mẫu trước khi chọn mô hình hoặc công bố kết quả.",
+    fabricProblem:"Lỗi bề mặt vải ảnh hưởng đến chất lượng vật liệu. Dự án đánh giá phương pháp object detection để nhận diện các lớp lỗi đã gán nhãn trên ảnh vải; hiện ở mức nguyên mẫu mô hình, chưa tích hợp vào dây chuyền nhà máy.",
+    fabricApproach:"Triển khai pipeline phát hiện đối tượng sử dụng Faster R-CNN với backbone MobileNetV3-FPN. Ứng dụng nhận ảnh vải và trả về vùng phát hiện, lớp lỗi dự đoán, confidence score và dữ liệu JSON có cấu trúc.",
+    fabricEvidence:"Nguyên mẫu được đánh giá trên tập dữ liệu BDFD9 với 9 lớp lỗi tiếng Việt. Lần chạy có kết quả tốt nhất ghi nhận mAP@0.5 = 0.831 và mAP@0.5:0.95 = 0.412. Đây là kết quả thực nghiệm trên tập dữ liệu và cấu hình đánh giá đã sử dụng, không đại diện cho hiệu năng kiểm tra trên dây chuyền sản xuất.",
+    fabricNext:"Mở rộng đánh giá qua các seed và tập mẫu giữ lại, phân tích lỗi theo từng lớp và ghi nhận các trường hợp mô hình thất bại trước khi xem xét tích hợp vào quy trình kiểm tra chất lượng.",
     flow:"MÔ HÌNH QUY TRÌNH · MINH HỌA", receive:"Nhập kho", inventory:"Kiểm tra tồn", reserve:"Giữ tồn", trace:"Truy vết",
     video:"Khung hình video", detection:"YOLOv5 phát hiện", tracking:"Theo dõi đối tượng bằng DeepSORT", tracks:"Kết quả theo dõi",
     document:"Ảnh tài liệu", ocr:"Xử lý ảnh / OCR", fields:"Trường thông tin", entry:"Nhập dữ liệu lên trang web",
@@ -172,7 +172,7 @@ const text = {
     projectAiNav:"Thị giác máy tính · OCR", projectBackendNav:"Python · ERP / WMS",
     sumidaDuration:"1 năm 10 tháng", haloviDuration:"5 tháng", homeFocusKicker:"HỒ SƠ / TỔNG QUAN", heroProfile:"01 / 04 — HỒ SƠ",
     heroArtLabel:"Minh họa quy trình vận hành phần mềm", artTopLeft:"KỸ THUẬT / 01", artTopRight:"ỨNG DỤNG NGHIỆP VỤ",
-    artTitle1:"Phần mềm tạo", artTitle2:"giá trị thực tiễn.", artSubtitle:"Giải pháp doanh nghiệp tích hợp AI",
+    artTitle1:"Phần mềm tạo", artTitle2:"giá trị thực tiễn.", artSubtitle:"Backend & quy trình nghiệp vụ",
     artNeed:"NHU CẦU", artNeedText:"Bài toán nghiệp vụ", artSolution:"GIẢI PHÁP", artSolutionText:"Ứng dụng phần mềm", artImpact:"KẾT QUẢ", artImpactText:"Giá trị sử dụng",
     artFootLeft:"ƯU TIÊN GIÁ TRỊ THỰC TẾ", artFootRight:"MP / HỆ THỐNG",
     aboutWho:"GIỚI THIỆU BẢN THÂN", aboutJourney:"02 / HÀNH TRÌNH CHUYÊN MÔN", aboutMindset:"03 / TƯ DUY NGHỀ NGHIỆP", aboutBring:"04 / GIÁ TRỊ TÔI MANG LẠI", aboutDirection:"05 / ĐỊNH HƯỚNG NGHỀ NGHIỆP",
@@ -186,8 +186,8 @@ const text = {
 const projects = [
   { slug:"rackflow", category:"backend", number:"01", title:"RackFlow — Mini ERP / WMS", status:"progress", tags:["Python","FastAPI","Flask","SQLAlchemy","PostgreSQL"], summaryKey:"rackSummary", fields:[["problem","rackProblem"],["role","rackRole"],["scope","rackScope"],["approach","rackApproach"],["evidence","rackEvidence"],["next","rackNext"]], flow:["receive","inventory","reserve","trace"] },
   { slug:"supermarket", category:"ai", number:"02", title:"Supermarket Delivery Monitoring", status:"past", tags:["Python","YOLOv5","DeepSORT","Video tracking"], summaryKey:"cvSummary", fields:[["problem","cvProblem"],["role","cvRole"],["evidence","cvEvidence"],["next","cvNext"]], flow:["video","detection","tracking","tracks"] },
-  { slug:"ocr", category:"ai", number:"03", title:"OCR-assisted Data Entry", status:"past", tags:["Python","OCR","Image processing","Automation"], summaryKey:"ocrSummary", fields:[["problem","ocrProblem"],["role","ocrRole"],["evidence","ocrEvidence"],["next","ocrNext"]], flow:["document","ocr","fields","entry"] },
-  { slug:"fabric", category:"ai", number:"04", title:"Fabric Defect Inspection", status:"planned", tags:["Computer Vision","Dataset design","Model evaluation"], summaryKey:"fabricSummary", fields:[["problem","fabricProblem"],["approach","fabricApproach"],["evidence","fabricEvidence"],["next","fabricNext"]], flow:["dataset","baseline","evaluation"] }
+  { slug:"ocr", category:"ai", number:"03", title:"OCR-assisted Vehicle Inspection Data Entry", status:"past", tags:["Python","PaddleOCR","Image processing","Selenium","PyAutoGUI"], summaryKey:"ocrSummary", fields:[["problem","ocrProblem"],["role","ocrRole"],["evidence","ocrEvidence"],["next","ocrNext"]], flow:["document","ocr","fields","entry"] },
+  { slug:"fabric", category:"ai", number:"04", title:"Fabric Defect Inspection", status:"progress", tags:["Faster R-CNN","MobileNetV3-FPN","Object detection","BDFD9"], summaryKey:"fabricSummary", fields:[["problem","fabricProblem"],["approach","fabricApproach"],["evidence","fabricEvidence"],["next","fabricNext"]], flow:["dataset","baseline","evaluation"] }
 ];
 
 function Icon({ name, size=18 }) {
@@ -271,7 +271,7 @@ function displayProjectTitle(project,lang) {
   if(lang!=="vi") return project.title;
   const titles={
     supermarket:"Giám sát giao nhận tại siêu thị",
-    ocr:"Nhập liệu tài liệu bằng OCR",
+    ocr:"Trích xuất dữ liệu sổ đăng kiểm bằng OCR",
     fabric:"Kiểm tra lỗi bề mặt vải"
   };
   return titles[project.slug]||project.title;
@@ -279,7 +279,7 @@ function displayProjectTitle(project,lang) {
 
 function displayTag(tag,lang) {
   if(lang!=="vi") return tag;
-  const labels={"Video tracking":"Theo dõi video","Image processing":"Xử lý ảnh","Automation":"Tự động hóa","REST APIs":"API dịch vụ","Dataset design":"Thiết kế tập dữ liệu","Model evaluation":"Đánh giá mô hình","Computer Vision":"Thị giác máy tính","Workflow analysis":"Phân tích quy trình","Business logic":"Logic nghiệp vụ","Data validation":"Kiểm tra dữ liệu","Mechatronics":"Cơ điện tử","STEAM robotics":"Robot STEAM","Slave ID discovery":"Dò địa chỉ Slave","Register mapping":"Xác định thanh ghi"};
+  const labels={"Video tracking":"Theo dõi video","Image processing":"Xử lý ảnh","Automation":"Tự động hóa","REST APIs":"API dịch vụ","Dataset design":"Thiết kế tập dữ liệu","Model evaluation":"Đánh giá mô hình","Computer Vision":"Thị giác máy tính","Workflow analysis":"Phân tích quy trình","Business logic":"Logic nghiệp vụ","Data validation":"Kiểm tra dữ liệu","Mechatronics":"Cơ điện tử","STEAM robotics":"Robot STEAM"};
   return labels[tag]||tag;
 }
 
@@ -418,12 +418,12 @@ function ExperiencePreview({ lang }) {
       evidence:vi?"Thực tập & đào tạo":"Internship & education",
       title:vi?"Cơ điện tử & giao tiếp thiết bị công nghiệp":"Mechatronics & industrial device communication",
       desc:vi
-        ?"Nền tảng Cơ điện tử, lập trình C, IoT và robot STEAM giúp tôi hiểu bối cảnh thiết bị và sản xuất. Trong kỳ thực tập tại Premo, tôi sử dụng Python thu thập dữ liệu cảm biến qua Modbus RTU. Tôi có thể khảo sát thiết bị Modbus RTU trên RS-485, dò địa chỉ thiết bị (Slave ID), xác định địa chỉ thanh ghi (Register) và đọc/đối chiếu giá trị dữ liệu."
-        :"My Mechatronics background, C programming, IoT and STEAM robotics provide context for equipment and manufacturing. During my Premo internship, I used Python to collect sensor data over Modbus RTU. I can also investigate Modbus RTU devices over RS-485 by discovering device addresses (slave IDs), identifying register addresses and reading/checking register values.",
+        ?"Nền tảng Cơ điện tử, lập trình C, IoT và robot STEAM giúp tôi hiểu bối cảnh thiết bị và sản xuất. Trong kỳ thực tập tại Premo, tôi sử dụng Python để thu thập dữ liệu hiệu suất từ cảm biến công nghiệp qua Modbus RTU. Đây là trải nghiệm thực tập, không phải kinh nghiệm triển khai PLC/SCADA."
+        :"My Mechatronics background, C programming, IoT and STEAM robotics provide context for equipment and manufacturing. During my Premo internship, I used Python to retrieve performance data from industrial sensors over Modbus RTU. This was internship experience, not professional PLC/SCADA deployment.",
       proof:vi
-        ?"Bằng chứng: kỳ thực tập Premo 05/2022–07/2022 có sử dụng Python thu thập dữ liệu qua Modbus RTU; kỹ năng khảo sát địa chỉ và thanh ghi được nêu ở phạm vi thiết bị, không phải triển khai PLC/SCADA."
-        :"Evidence: the Premo internship (05/2022–07/2022) included Python-based sensor data acquisition over Modbus RTU. Device-address discovery and register identification are presented as technical capabilities, not as PLC/SCADA deployment experience.",
-      tags:["Mechatronics","C","IoT","Modbus RTU","RS-485","Slave ID discovery","Register mapping"]
+        ?"Bằng chứng: kỳ thực tập tại Premo (05/2022–07/2022) có sử dụng Python để thu thập dữ liệu cảm biến qua Modbus RTU."
+        :"Evidence: the Premo internship (05/2022–07/2022) included Python-based industrial sensor data acquisition over Modbus RTU.",
+      tags:["Mechatronics","C","IoT","Modbus RTU"]
     },
     {
       n:"06",kind:vi?"CÁCH THỨC TRIỂN KHAI":"DELIVERY PRACTICE",
@@ -450,8 +450,8 @@ function ExperiencePreview({ lang }) {
     ["04","Test and refine","Validate the main workflow, resolve defects and confirm behaviour before supporting trial use."]
   ];
   const boundaries=vi
-    ?"Không tự nhận chuyên môn sâu về AI/Computer Vision production hoặc triển khai PLC/SCADA. YOLOv5, DeepSORT và OCR được ghi nhận theo phạm vi dự án/hợp đồng; Modbus RTU chỉ thuộc kỳ thực tập tại Premo. RackFlow là dự án cá nhân đang phát triển, không phải hệ thống kho đã triển khai cho khách hàng."
-    :"I do not claim production-level AI/Computer Vision expertise or PLC/SCADA deployment experience. YOLOv5, DeepSORT and OCR are described within their project/contract scope; Modbus RTU is limited to the Premo internship. RackFlow is a personal project in development, not a warehouse system deployed for a customer.";
+    ?"Computer Vision và OCR được mô tả theo phạm vi dự án/hợp đồng, không tự nhận chuyên môn triển khai AI production. Modbus RTU chỉ thuộc kỳ thực tập tại Premo; không tuyên bố kinh nghiệm triển khai PLC/SCADA. RackFlow là dự án cá nhân đang phát triển, chưa triển khai cho khách hàng."
+    :"Computer Vision and OCR are described within their project/contract scope; no production AI expertise or PLC/SCADA deployment experience is claimed. Modbus RTU is limited to the Premo internship. RackFlow is a personal project in development, not a warehouse system deployed for a customer.";
   return <main id="main-content" className="inner-page page-section-page skills-page"><div className="container">
     <PageHeading index="01" kicker={t.skills} title={t.skillsTitle} intro={vi
       ?"Năng lực được hình thành từ phát triển ứng dụng Python, hệ thống nghiệp vụ doanh nghiệp và các dự án kỹ thuật. Mỗi nhóm dưới đây đều gắn với bối cảnh đã sử dụng hoặc đã thực hiện, thay vì chỉ liệt kê tên công nghệ."
@@ -493,7 +493,7 @@ function ExperiencePreview({ lang }) {
         <div><strong>{vi?"Ứng dụng & API":"Applications & APIs"}</strong><p>Python · Flask · FastAPI · REST APIs</p><small>{vi?"Flask trong công việc/dự án; FastAPI trong RackFlow.":"Flask in work/project contexts; FastAPI in RackFlow."}</small></div>
         <div><strong>{vi?"Dữ liệu & cơ sở dữ liệu":"Data & databases"}</strong><p>SQL · PostgreSQL · SQLAlchemy</p><small>{vi?"SQL/PostgreSQL trong ứng dụng; SQLAlchemy trong RackFlow.":"SQL/PostgreSQL in applications; SQLAlchemy in RackFlow."}</small></div>
         <div><strong>{vi?"Thị giác máy tính & tài liệu":"Computer Vision & documents"}</strong><p>YOLOv5 · DeepSORT · OCR · Image Processing</p><small>{vi?"Các dự án theo đợt và hợp đồng Computer Vision 5 tháng.":"Project engagements and a five-month Computer Vision contract."}</small></div>
-        <div><strong>{vi?"Kỹ thuật & dữ liệu thiết bị":"Engineering & equipment data"}</strong><p>C · IoT · Modbus RTU · STEAM Robotics</p><small>{vi?"Nền tảng đào tạo và kỳ thực tập tại Premo; không phải triển khai PLC/SCADA.":"Education and the Premo internship; not PLC/SCADA deployment."}</small></div>
+        <div><strong>{vi?"Kỹ thuật & dữ liệu thiết bị":"Engineering & equipment data"}</strong><p>C · IoT · Modbus RTU · STEAM Robotics</p><small>{vi?"Modbus RTU được sử dụng trong kỳ thực tập tại Premo; không phải triển khai PLC/SCADA.":"Modbus RTU was used during the Premo internship; this was not PLC/SCADA deployment."}</small></div>
       </div>
     </section>
     <p className="scope-note skills-boundary"><Icon name="check" size={17}/>{boundaries}</p>
@@ -551,16 +551,16 @@ function AboutPage({ lang }) {
   const vi=lang==="vi";
   const journey=vi?[
     ["09/2018 – 06/2023","HỌC VẤN · XẾP LOẠI KHÁ","Kỹ sư Công nghệ Kỹ thuật Cơ điện tử","Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng. Chương trình đào tạo liên ngành là nền tảng để tôi tiếp cận lập trình C, IoT và các hệ thống kết hợp phần cứng với phần mềm."],
-    ["05/2022 – 07/2022","THỰC TẬP TRONG MÔI TRƯỜNG CÔNG NGHIỆP","Thực tập sinh kỹ thuật Kaizen | Premo Vietnam","Sử dụng Python để trích xuất dữ liệu hiệu suất từ cảm biến công nghiệp qua Modbus RTU; đồng thời tham gia phân tích cụm lắp ráp cơ khí và kết cấu máy. Đây là trải nghiệm kết nối kiến thức cơ điện tử với việc thu thập, xử lý dữ liệu bằng phần mềm."],
+    ["05/2022 – 07/2022","THỰC TẬP TRONG MÔI TRƯỜNG CÔNG NGHIỆP","Thực tập sinh kỹ thuật Kaizen | Premo Vietnam","Sử dụng Python để thu thập dữ liệu hiệu suất từ cảm biến công nghiệp qua Modbus RTU; đồng thời tham gia phân tích quy trình lắp ráp. Đây là kinh nghiệm thực tập, không phải triển khai hệ thống PLC/SCADA chuyên nghiệp."],
     ["09/2022 – 12/2024","PHÁT TRIỂN PHẦN MỀM THEO DỰ ÁN","Thị giác máy tính và OCR","Thực hiện hai dự án tự do chính theo từng đợt, có khoảng trống giữa các lần làm việc: ứng dụng thị giác máy tính theo dõi giao nhận tại siêu thị và công cụ OCR trích xuất dữ liệu sổ đăng kiểm để nhập lên trang web Cảng Đà Nẵng. Halovi là hợp đồng thị giác máy tính riêng biệt kéo dài 5 tháng."],
     ["03/2024 – 08/2024","PHÁT TRIỂN ỨNG DỤNG","Kỹ sư nghiên cứu | Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng","Phát triển trang web giáo dục, thiết kế và lắp ráp robot STEAM, tham gia xây dựng hoạt động học tập theo dự án."],
     ["02/2025 – 11/2026","PHẦN MỀM DOANH NGHIỆP","Trưởng nhóm kỹ thuật phát triển phần mềm | Sumida","Tham gia phát triển WMS và FEMS. Công việc tập trung vào yêu cầu nghiệp vụ, mô hình hóa quy trình, logic ứng dụng, phát triển chức năng, kiểm thử, sửa lỗi và hỗ trợ chạy thử."]
   ]:[
     ["09/2018 – 06/2023","EDUCATION · GOOD CLASSIFICATION","B.Eng. in Mechatronics Engineering Technology","The University of Technology and Education – The University of Danang. The interdisciplinary programme introduced me to C programming, IoT and systems combining hardware and software."],
-    ["05/2022 – 07/2022","INDUSTRIAL EXPOSURE","Kaizen Engineer Intern | Premo Vietnam","Used Python to extract performance data from industrial sensors through Modbus RTU, and took part in analysing mechanical assemblies and machine structures. This internship connected my Mechatronics background with software-based data collection and processing."],
+    ["05/2022 – 07/2022","INDUSTRIAL EXPOSURE","Kaizen Engineer Intern | Premo Vietnam","Used Python to retrieve performance data from industrial sensors over Modbus RTU and participated in assembly-process analysis. This was internship experience, not professional PLC/SCADA deployment."],
     ["09/2022 – 12/2024","PROJECT-BASED SOFTWARE DEVELOPMENT","Computer Vision and OCR","Completed two main freelance projects in separate engagements with gaps between them: a Computer Vision application for supermarket delivery monitoring and an OCR tool to extract vehicle-registration data for the Da Nang Port website. The Halovi engagement was a separate five-month Computer Vision contract."],
     ["03/2024 – 08/2024","APPLICATION DEVELOPMENT","Research Engineer | University of Technology and Education – The University of Danang","Developed educational websites, designed and assembled STEAM robots, and contributed to project-based learning activities."],
-    ["02/2025 – 11/2026","ENTERPRISE SOFTWARE","Software Development Technical Team Lead | Sumida","Contributed to WMS and FEMS development. The work covered business requirements, workflow modelling, application logic, feature development, testing, defect resolution and trial deployment support."]
+    ["02/2025 – 11/2026","ENTERPRISE SOFTWARE","Software Development Technical Lead | Sumida","Contributed to WMS and FEMS development. The work covered business requirements, workflow modelling, application logic, feature development, testing, defect resolution and trial deployment support."]
   ];
   const mindset=vi?[
     ["01","Phân tích quy trình và yêu cầu","Làm rõ yêu cầu với người dùng kho; phân tích các bước nghiệp vụ, dữ liệu đầu vào/đầu ra và điều kiện xử lý trước khi triển khai chức năng."],
@@ -573,19 +573,19 @@ function AboutPage({ lang }) {
   ];
   const contributions=vi?[
     [t.areaMechatronics,"Nền tảng kỹ thuật liên ngành","Kiến thức nền về hệ thống cơ khí - điện tử, lập trình C, IoT và robot STEAM. Có trải nghiệm phân tích cụm lắp ráp, kết cấu máy trong kỳ thực tập; không trình bày đây là kinh nghiệm thiết kế hoặc vận hành dây chuyền tự động hóa."],
-    [t.areaIndustrialData,"Thu thập dữ liệu thiết bị","Trong kỳ thực tập tại Premo, sử dụng Python đọc dữ liệu hiệu suất từ cảm biến công nghiệp qua Modbus RTU. Đây là trải nghiệm thực tập, không phải kinh nghiệm triển khai hệ thống SCADA/PLC."],
+    [t.areaIndustrialData,"Thu thập dữ liệu cảm biến công nghiệp","Trong kỳ thực tập tại Premo, sử dụng Python để thu thập dữ liệu hiệu suất từ cảm biến công nghiệp qua Modbus RTU. Phạm vi này không bao gồm triển khai PLC/SCADA."],
     [t.areaWmsFems,"Ứng dụng doanh nghiệp tại Sumida","Tham gia phát triển chức năng WMS và FEMS; với WMS là phân tích quy trình kho, logic xử lý và kiểm thử; với FEMS là xử lý dữ liệu, bảng điều khiển điện năng và tính toán chi phí điện."],
     [t.areaPython,"Phát triển ứng dụng và hệ thống phía máy chủ","Python là ngôn ngữ phát triển chính. Công việc và dự án đã sử dụng Python, Flask, SQL và PostgreSQL. FastAPI và SQLAlchemy được sử dụng trong RackFlow, dự án cá nhân đang phát triển."],
     [t.areaVision,"Thị giác máy tính và xử lý tài liệu","Kinh nghiệm đến từ hợp đồng 5 tháng tại Halovi và các dự án riêng: YOLOv5/DeepSORT để phát hiện, theo dõi hoạt động giao nhận qua video; OCR để trích xuất dữ liệu tài liệu và tự động nhập lên trang web."]
   ]:[
     [t.areaMechatronics,"Interdisciplinary engineering foundation","Foundation in mechanical/electrical systems, C programming, IoT and STEAM robotics. I also analysed mechanical assemblies and machine structures during my internship; this is not presented as hands-on production-line automation engineering."],
-    [t.areaIndustrialData,"Equipment data acquisition","During my internship at Premo, I used Python to read performance data from industrial sensors through Modbus RTU. This was internship experience, not SCADA/PLC system deployment."],
+    [t.areaIndustrialData,"Industrial sensor data acquisition","During my Premo internship, I used Python to retrieve performance data from industrial sensors over Modbus RTU. This did not involve PLC/SCADA deployment."],
     [t.areaWmsFems,"Enterprise applications at Sumida","Contributed to WMS and FEMS features. WMS work involved warehouse workflows, application logic and testing; FEMS work involved data processing, an electricity dashboard and cost calculations."],
     [t.areaPython,"Application and backend development","Python is my primary programming language. Work and project experience includes Python, Flask, SQL and PostgreSQL. FastAPI and SQLAlchemy are used in RackFlow, a portfolio project in development."],
     [t.areaVision,"Visual recognition and document processing","Experience from a five-month Computer Vision contract at Halovi and separate projects: YOLOv5/DeepSORT for video-based delivery tracking, and OCR for document extraction and website data entry."]
   ];
   return <main id="main-content" className="inner-page about-page"><div className="container">
-    <PageHeading index="01" kicker={t.aboutWho} title={vi?"Từ Cơ điện tử đến kỹ sư phần mềm Python cho hệ thống doanh nghiệp.":"From Mechatronics to Python software engineering for business systems."} intro={vi?"Nền tảng Cơ điện tử giúp tôi tiếp cận thiết bị, cảm biến và quy trình sản xuất. Tôi bắt đầu kết nối nền tảng đó với phần mềm qua lập trình C, IoT và việc dùng Python thu thập dữ liệu cảm biến công nghiệp trong kỳ thực tập. Sau đó, tôi chuyển trọng tâm sang phát triển ứng dụng: thị giác máy tính, OCR, rồi các hệ thống nghiệp vụ WMS và FEMS. Hiện tại, chuyên môn chính của tôi là phát triển phần mềm Python và ứng dụng doanh nghiệp; không phải kỹ sư điều khiển PLC/SCADA.": "My Mechatronics background introduced me to equipment, sensors and production processes. I began connecting that foundation with software through C programming, IoT and Python-based industrial sensor data extraction during my internship. I then moved toward application development: Computer Vision, OCR and enterprise systems such as WMS and FEMS. My current focus is Python software and business applications, rather than PLC/SCADA control engineering."}/>
+    <PageHeading index="01" kicker={t.aboutWho} title={vi?"Từ Cơ điện tử đến phát triển Python Backend cho hệ thống nghiệp vụ.":"From Mechatronics to Python backend development for business systems."} intro={vi?"Nền tảng Cơ điện tử giúp tôi tiếp cận thiết bị, cảm biến và quy trình sản xuất. Tôi bắt đầu kết nối nền tảng đó với phần mềm qua lập trình C, IoT và việc dùng Python thu thập dữ liệu cảm biến công nghiệp trong kỳ thực tập. Sau đó, tôi chuyển trọng tâm sang phát triển ứng dụng: thị giác máy tính, OCR, rồi các hệ thống nghiệp vụ WMS và FEMS. Hiện tại, chuyên môn chính của tôi là phát triển phần mềm Python và ứng dụng doanh nghiệp; không phải kỹ sư điều khiển PLC/SCADA.": "My Mechatronics background introduced me to equipment, sensors and production processes. I began connecting that foundation with software through C programming, IoT and Python-based industrial sensor data extraction during my internship. I then moved toward application development: Computer Vision, OCR and enterprise systems such as WMS and FEMS. My current focus is Python software and business applications, rather than PLC/SCADA control engineering."}/>
 
     <section className="about-block about-journey">
       <div className="about-block-heading"><span>{t.aboutJourney}</span><h2>{vi?"Mạch chuyên môn: từ hệ thống cơ điện tử đến hệ thống phần mềm":"The progression: from mechatronic systems to software systems"}</h2><p>{vi?"Quá trình chuyển hướng diễn ra qua những trải nghiệm cụ thể với cảm biến, dữ liệu, ứng dụng và phần mềm phục vụ vận hành.":"The transition took shape through practical exposure to sensors, data, applications and software used in operations."}</p></div>
@@ -605,15 +605,15 @@ function AboutPage({ lang }) {
     <section className="about-block about-direction">
       <div className="about-block-heading"><span>{t.aboutDirection}</span><h2>{vi?"Kỹ sư phần mềm doanh nghiệp, có hiểu biết về môi trường sản xuất":"Enterprise software engineer with an understanding of manufacturing environments"}</h2></div>
       <div className="about-direction-content">
-        <p className="about-direction-lead">{vi?"Tôi muốn phát triển theo hướng kỹ sư phần mềm chuyên về ứng dụng doanh nghiệp và hệ thống phục vụ vận hành sản xuất. Điểm khác biệt tôi muốn xây dựng là kết hợp nền tảng Cơ điện tử - hiểu thiết bị, dữ liệu và quy trình nhà máy - với năng lực phát triển hệ thống phía máy chủ bằng Python và tích hợp hệ thống.":"I aim to develop as a software engineer specialising in enterprise applications and systems that support manufacturing operations. I want to combine my Mechatronics foundation—understanding equipment, data and factory workflows—with stronger Python backend and system-integration skills."}</p>
+        <p className="about-direction-lead">{vi?"Tôi định hướng phát triển Python Backend cho ứng dụng doanh nghiệp và hệ thống phục vụ vận hành. Mục tiêu là kết hợp nền tảng Cơ điện tử — hiểu thiết bị, dữ liệu và quy trình nhà máy — với năng lực phát triển API, cơ sở dữ liệu quan hệ, kiểm thử và tích hợp hệ thống.":"My career direction is Python backend development for enterprise applications and operational systems. I aim to combine my Mechatronics foundation—equipment, data and factory workflows—with stronger skills in API development, relational databases, testing and system integration."}</p>
         <div className="about-direction-stages">
           <div><span>{vi?"TRỌNG TÂM KỸ THUẬT":"TECHNICAL FOCUS"}</span><p>{vi?"Phát triển hệ thống phía máy chủ bằng Python, thiết kế API, cơ sở dữ liệu quan hệ, xử lý giao dịch, kiểm thử tự động và tích hợp hệ thống.":"Python backend engineering, API design, relational databases, transaction handling, automated testing and system integration."}</p></div>
           <div><span>{vi?"PHẠM VI PHÁT TRIỂN":"SCOPE TO GROW INTO"}</span><p>{vi?"Thiết kế và phát triển các mô-đun nghiệp vụ có tính liên kết; cải thiện tính nhất quán dữ liệu, khả năng truy vết và độ tin cậy của ứng dụng.":"Design and develop interconnected business modules, improving data consistency, traceability and application reliability."}</p></div>
-          <div><span>{vi?"ĐỊNH HƯỚNG DÀI HẠN":"LONG-TERM DIRECTION"}</span><p>{vi?"Tích hợp AI và thị giác máy tính vào hệ thống doanh nghiệp khi phù hợp với bài toán, chẳng hạn trích xuất chứng từ, kiểm tra dữ liệu và hỗ trợ quy trình sản xuất - kho vận.":"Integrate AI and Computer Vision into enterprise systems where they fit the problem, such as document extraction, data validation and support for manufacturing and warehouse workflows."}</p></div>
+          <div><span>{vi?"ĐỊNH HƯỚNG DÀI HẠN":"LONG-TERM DIRECTION"}</span><p>{vi?"Phát triển sâu hơn về tích hợp hệ thống và backend; tìm hiểu cách ứng dụng AI hoặc thị giác máy tính vào xử lý chứng từ, kiểm tra dữ liệu và quy trình sản xuất - kho vận khi bài toán thực tế phù hợp.":"Develop stronger backend and system-integration capabilities, while evaluating AI and Computer Vision for document extraction, data validation and manufacturing or warehouse workflows when justified by the use case."}</p></div>
         </div>
       </div>
     </section>
-    <p className="scope-note"><Icon name="check" size={17}/>{vi?"Kinh nghiệm Modbus RTU chỉ giới hạn ở kỳ thực tập tại Premo. Tôi không trình bày PLC, SCADA hoặc hệ thống điều khiển công nghiệp như kinh nghiệm triển khai chuyên nghiệp.":"Modbus RTU experience is limited to my internship at Premo. I do not present PLC, SCADA or industrial control systems as professional deployment experience."}</p>
+    <p className="scope-note"><Icon name="check" size={17}/>{vi?"Modbus RTU chỉ được sử dụng trong kỳ thực tập tại Premo. Tôi không trình bày PLC, SCADA hoặc hệ thống điều khiển công nghiệp như kinh nghiệm triển khai chuyên nghiệp.":"Modbus RTU was used during my internship at Premo. I do not present PLC, SCADA or industrial control systems as professional deployment experience."}</p>
   </div></main>;
 }
 
@@ -682,7 +682,7 @@ function App() {
     const selected=projects.find(p=>p.slug===slug);
     const sectionTitles={
       projects:lang==="vi"?"Dự án | Minh Phat":"Projects | Minh Phat",
-      "projects/ai":lang==="vi"?"Dự án AI | Minh Phat":"AI Projects | Minh Phat",
+      "projects/ai":lang==="vi"?"Dự án thị giác máy tính | Minh Phat":"Computer Vision Projects | Minh Phat",
       "projects/backend":lang==="vi"?"Dự án Backend | Minh Phat":"Backend Projects | Minh Phat",
       experience:lang==="vi"?"Kinh nghiệm | Minh Phat":"Experience | Minh Phat",
       skills:lang==="vi"?"Kỹ năng | Minh Phat":"Skills | Minh Phat",
