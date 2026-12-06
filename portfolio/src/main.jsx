@@ -711,16 +711,18 @@ function FabricPipelineDiagram({ lang, variant="workflow" }) {
 function FabricBusinessValue({ lang }) {
   const isVi=lang==="vi";
   const items=isVi?[
-    ["Định vị vùng lỗi","Người kiểm tra có thể tập trung vào khu vực mô hình đánh dấu thay vì chỉ nhận một nhãn tổng thể."],
-    ["Dữ liệu có cấu trúc","Bounding box, nhãn và JSON tạo điểm bắt đầu cho việc lưu trữ hoặc kết nối phần mềm QC."],
-    ["Hỗ trợ quy trình rà soát","Đầu ra có thể hỗ trợ người kiểm tra xem lại ảnh; chưa thay thế quyết định chất lượng của con người."]
+    ["Định vị điểm cần kiểm tra","Bounding box khoanh vùng dự đoán trên ảnh, giúp người kiểm tra biết mô hình đang chú ý đến vị trí nào. Giá trị thực tế cần được đo bằng thời gian rà soát trên cùng một quy trình."],
+    ["Chuẩn hóa bằng chứng QC","Nhãn lỗi, tọa độ và raw score tạo cấu trúc dữ liệu có thể đối chiếu giữa các lần kiểm tra. Muốn có truy xuất lịch sử cần bổ sung lưu trữ, mã lô, thời gian và danh tính người xác nhận."],
+    ["Human-in-the-loop","Mô hình đưa ra vùng nghi vấn; nhân viên QC xác nhận hoặc bác bỏ. Không nên tự động loại sản phẩm chỉ dựa trên raw score khi chưa hiệu chuẩn và chưa xác định chi phí false negative."],
+    ["Điểm nối cho hệ thống nghiệp vụ","JSON là điểm bắt đầu cho adapter/API kết nối phần mềm QC hoặc MES. Hiện chưa có tích hợp, đồng bộ dữ liệu hay xác nhận tương thích với hệ thống nhà máy."]
   ]:[
-    ["Defect localization","Give inspectors a visible region to review instead of returning only an image-level label."],
-    ["Structured inspection data","Bounding boxes, labels and JSON provide a starting point for QC records or software integration."],
-    ["Human-review workflow","Predictions can support an inspector's review; they do not replace human quality decisions."]
+    ["Defect localization","Predicted boxes show inspectors where the detector is focusing. The operational value must be measured as review time against the existing inspection process."],
+    ["Structured QC evidence","Defect labels, coordinates and raw scores create a consistent record shape. Traceable history would still require persistence, lot identifiers, timestamps and reviewer identity."],
+    ["Human-in-the-loop review","The model flags candidate regions; a QC operator confirms or rejects them. Product rejection should not be automated from raw scores before calibration and an agreed false-negative cost."],
+    ["Integration boundary","JSON provides a starting point for an adapter/API to a QC or MES application. No integration, synchronization or factory-system compatibility has been implemented or validated."]
   ];
   return <section className="fabric-business-value">
-    <div className="fabric-business-heading"><span>{isVi?"GIÁ TRỊ ỨNG DỤNG":"POTENTIAL BUSINESS VALUE"}</span><h2>{isVi?"Năng lực kỹ thuật chuyển thành giá trị vận hành":"Turning model capability into an operational workflow"}</h2></div>
+    <div className="fabric-business-heading"><span>{isVi?"GIÁ TRỊ ỨNG DỤNG":"POTENTIAL BUSINESS VALUE"}</span><h2>{isVi?"Giá trị vận hành có thể đo lường từ đầu ra kiểm tra":"Operational value that can be measured from inspection outputs"}</h2></div>
     <div className="fabric-business-grid">{items.map((item,index)=><article key={item[0]}><span>0{index+1}</span><h3>{item[0]}</h3><p>{item[1]}</p></article>)}</div>
     <p className="fabric-business-caveat">{isVi?"Đây là giá trị tiềm năng từ các chức năng đã triển khai. Chưa có thử nghiệm tại nhà máy, số liệu tiết kiệm nhân công/chi phí hoặc xác nhận tích hợp ERP/MES.":"These are potential benefits of the implemented capabilities. No factory pilot, labor/cost savings or ERP/MES integration has been validated."}</p>
   </section>;
