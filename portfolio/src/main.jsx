@@ -347,44 +347,6 @@ function HomePage({ lang }) {
     </section>
   </main>;
 }
-function ExperienceModels({ lang }) {
-  const vi=lang==="vi";
-  const wmsNodes=vi
-    ? ["Người dùng kho","HTML + HTMX","Nginx","Python / Flask","Xử lý nghiệp vụ kho","PostgreSQL"]
-    : ["Warehouse users","HTML + HTMX","Nginx","Python / Flask","Warehouse logic","PostgreSQL"];
-  const femsNodes=vi
-    ? ["Thiết bị hiện trường","RS-485","Mạng nội bộ","Xử lý dữ liệu điện năng"]
-    : ["Field devices","RS-485","Local network","Energy-data processing"];
-  return <section className="experience-models" aria-label={vi?"Mô hình chức năng WMS và FEMS":"WMS and FEMS functional models"}>
-    <div className="experience-models-heading">
-      <span>{vi?"MÔ HÌNH HÓA HỆ THỐNG":"SYSTEM MODELLING"}</span>
-      <p>{vi?"Mô hình chức năng minh họa dựa trên phạm vi công việc đã thực hiện.":"Illustrative functional models based on the work scope described above."}</p>
-    </div>
-    <article className="experience-model">
-      <div className="experience-model-title"><strong>WMS</strong><span>{vi?"Quy trình ứng dụng kho":"Warehouse application flow"}</span></div>
-      <div className="model-flow">{wmsNodes.map((node,i)=><React.Fragment key={node}><div className="model-node">{node}</div>{i<wmsNodes.length-1&&<span className="model-arrow" aria-hidden="true">→</span>}</React.Fragment>)}</div>
-      <div className="model-support">
-        <span>{vi?"Xác thực & phân quyền":"Authentication & authorization"}</span>
-        <span>{vi?"Thuật toán giảm thiểu deadlock":"Deadlock-mitigation algorithm"}</span>
-        <span>{vi?"Phân tích bất thường HST":"HST anomaly analysis"}</span>
-        <span>{vi?"Kiểm thử tự động / mô phỏng":"Automated tests / simulation"}</span>
-        <span>{vi?"Phân tích rủi ro bảo mật":"Security risk analysis"}</span>
-      </div>
-      <p className="model-caption">{vi?"Sơ đồ khái quát các thành phần và hoạt động đã được xác nhận; không biểu thị đầy đủ topology triển khai.":"A high-level view of confirmed components and activities; it does not represent the complete deployment topology."}</p>
-    </article>
-    <article className="experience-model">
-      <div className="experience-model-title"><strong>FEMS</strong><span>{vi?"Thu thập và khai thác dữ liệu điện năng":"Energy-data collection and use"}</span></div>
-      <div className="model-flow model-flow-fems">{femsNodes.map((node,i)=><React.Fragment key={node}><div className="model-node">{node}</div>{i<femsNodes.length-1&&<span className="model-arrow" aria-hidden="true">→</span>}</React.Fragment>)}</div>
-      <div className="model-outputs">
-        <div className="model-output"><span>{vi?"Dashboard giám sát điện năng":"Electricity monitoring dashboard"}</span></div>
-        <div className="model-output"><span>{vi?"Tính toán chi phí điện":"Electricity-cost calculation"}</span></div>
-      </div>
-      <div className="model-support"><span>{vi?"Phân tích rủi ro bảo mật":"Security risk analysis"}</span></div>
-      <p className="model-caption">{vi?"Sơ đồ chỉ thể hiện các bước đã xác nhận; không giả định giao thức truyền thông phía trên RS-485 hoặc kiến trúc lưu trữ.":"Only confirmed steps are shown; no protocol above RS-485 or storage architecture is assumed."}</p>
-    </article>
-  </section>;
-}
-
 function ExperiencePreview({ lang }) {
   const t=text[lang];
   const entries=[
@@ -397,7 +359,7 @@ function ExperiencePreview({ lang }) {
     <div className="timeline">
       {entries.map(entry=><article className="timeline-entry" key={entry.company}>
         <div className="timeline-date"><time>{entry.date}</time><span>{entry.kind}</span></div>
-        <div className="timeline-body"><h3>{entry.role}</h3><div className="timeline-company">{entry.company}</div><ul>{entry.bullets.map((line,i)=><li key={i}>{line}</li>)}</ul>{entry.company==="Sumida"&&<ExperienceModels lang={lang}/>}</div>
+        <div className="timeline-body"><h3>{entry.role}</h3><div className="timeline-company">{entry.company}</div><ul>{entry.bullets.map((line,i)=><li key={i}>{line}</li>)}</ul></div>
       </article>)}
     </div>
     <div className="experience-block-label earlier-label">{t.earlier}</div>
