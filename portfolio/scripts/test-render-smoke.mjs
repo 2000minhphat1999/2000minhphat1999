@@ -69,6 +69,17 @@ try {
         assert.ok(!html.includes(phrase), `Self-undervaluing copy found on ${lang} / ${route}: ${phrase}`);
       }
 
+
+      if (route === "project/fabric") {
+        for (const marker of ["fabric-data", "fabric-analysis", "1,088", "1.088", "1,388", "1.388", "external validity", "external validity"]) {
+          if (marker === "external validity" && lang === "vi") continue;
+          if (marker === "external validity" && lang === "en") assert.ok(html.toLowerCase().includes(marker), "Fabric limitations must explain external validity");
+          else assert.ok(html.includes(marker), `Fabric engineering evidence missing: ${lang} / ${marker}`);
+        }
+        assert.ok(html.includes("726 / 220 / 142"), `Fabric dataset split missing: ${lang}`);
+        assert.ok(html.includes("0.412") && html.includes("0.426"), `Fabric seed results missing: ${lang}`);
+      }
+
       if (route === "skills") {
         assert.equal((html.match(/class="skills-detail-card/g) || []).length, 6,
           `Skills page should render six capability cards: ${lang}`);
