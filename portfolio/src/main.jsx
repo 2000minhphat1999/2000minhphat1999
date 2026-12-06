@@ -94,38 +94,38 @@ const text = {
     fabricEvidence:"E1 validation mAP50–95 across three seeds: 0.412, 0.412 and 0.426. The interface returns a raw model score; score calibration and evaluation on independent fabric sources are the next steps.",
     fabricNext:"Evaluate the model on independent fabric images, review precision and recall by defect class, and assess score calibration.",
     fabricBlogKicker:"ENGINEERING NOTES · COMPUTER VISION",
-    fabricBlogLead:"How I approached fabric-defect detection with Faster R-CNN, checked the model across repeatable validation runs, and built an interface for inspecting image predictions.",
+    fabricBlogLead:"Hồ sơ kỹ thuật về hệ thống phát hiện lỗi bề mặt vải: xác định bài toán, lựa chọn kiến trúc, cấu trúc dữ liệu, bằng chứng thực nghiệm, giao diện suy luận, phân tích lỗi và ranh giới giữa prototype hoạt động với hệ thống kiểm tra vận hành.",
     fabricImageAlt:"Illustration of textile surfaces with different weave textures and example fabric irregularities.",
     fabricImageCaption:"A visual introduction to the fabric-inspection problem.",
     fabricBlogToc:"IN THIS ARTICLE",
-    fabricBlogChallengeTitle:"Starting with the inspection problem",
-    fabricBlogChallengeP1:"Fabric defects can affect the appearance and quality of material used in sofa manufacturing. For this project, I wanted the model to do more than classify an image: it needed to locate a visible defect and assign it to a category.",
-    fabricBlogChallengeP2:"That made object detection a natural fit. The interface presents the model output in a way that a person can inspect, including the predicted location and defect label.",
-    fabricBlogModelTitle:"Choosing a model that fits the constraints",
-    fabricBlogModelP1:"I chose Faster R-CNN with a MobileNetV3-FPN backbone. The project constraints led me away from the Ultralytics/YOLO11n route and toward a detector that I could train and evaluate in the available environment.",
-    fabricBlogModelP2:"The implementation follows a familiar detection workflow: prepare labelled images, train the detector, review its validation behaviour and make predictions available through a small inference interface.",
-    fabricBlogSetupTitle:"Setting up repeatable experiments",
-    fabricBlogSetupP1:"I trained and evaluated the model on Google Colab with a T4 GPU. For E1, I ran the validation experiment with three random seeds so I could compare results across runs.",
-    fabricBlogSetupP2:"The three validation mAP50–95 results were 0.412, 0.412 and 0.426. The similar values give a useful view of repeatability within this experiment.",
-    fabricBlogInterfaceTitle:"Turning predictions into something people can inspect",
-    fabricBlogInterfaceP1:"The demo flow is deliberately straightforward: upload a fabric image, run inference, inspect the predicted boxes and labels, and access the structured JSON output.",
-    fabricBlogInterfaceP2:"Each prediction includes one of nine Vietnamese defect labels and a raw model score between 0 and 1. The score is shown as the model output, separate from a calibrated probability.",
-    fabricBlogLimitsTitle:"Validation and further evaluation",
-    fabricBlogLimitsP1:"The E1 figures come from the validation split used during development. The next evaluation step is to test on independent fabric sources, lighting conditions and cameras.",
-    fabricBlogLimitsP2:"A closer review of per-class precision, recall and missed defects will help show where the model performs well and where the dataset or model needs more work.",
-    fabricBlogNextTitle:"What I would test next",
-    fabricBlogNextP1:"I plan to evaluate the detector on independent fabric images and inspect representative false positives and missed defects for each category.",
-    fabricBlogNextP2:"I will also assess score calibration before introducing confidence thresholds into a human-review workflow.",
-    fabricBlogMetricsLabel:"VALIDATION · E1 · THREE SEEDS",
+    fabricBlogChallengeTitle:"Xác định bài toán và yêu cầu kiểm tra",
+    fabricBlogChallengeP1:"Mục tiêu không phải phân loại toàn bộ ảnh thành một nhãn duy nhất. Một kết quả kiểm tra có ích cần trả lời ba câu hỏi: có phát hiện được lỗi hay không, lỗi nằm ở đâu và vùng đó thuộc nhóm lỗi nào. Vì vậy, object detection phù hợp hơn image classification trong phạm vi bài toán này. Đầu ra được thiết kế để hỗ trợ con người rà soát, không tự đưa ra quyết định chất lượng.",
+    fabricBlogChallengeP2:"Mục tiêu kỹ thuật là xây dựng luồng từ ảnh vải đầu vào đến kết quả có thể kiểm tra: xác thực tệp, chạy detector, chuyển đầu ra mô hình thành tọa độ ảnh và nhãn lớp, sau đó hiển thị bằng bounding box và JSON. Phạm vi đã thể hiện là suy luận từng ảnh; kiểm tra liên tục trên dây chuyền, tích hợp camera và năng lực xử lý production chưa được chứng minh.",
+    fabricBlogModelTitle:"Lựa chọn kiến trúc và cơ sở thiết kế",
+    fabricBlogModelP1:"Mô hình sử dụng Faster R-CNN với backbone MobileNetV3-Large FPN. MobileNetV3 trích xuất đặc trưng; Feature Pyramid Network kết hợp feature map ở nhiều tỷ lệ; Region Proposal Network tạo vùng ứng viên; RoI heads phân loại vùng đề xuất và tinh chỉnh bounding box. Đặc trưng đa tỷ lệ có ý nghĩa vì vùng lỗi quan sát được có thể có kích thước khác nhau.",
+    fabricBlogModelP2:"Đây là lựa chọn detector hai giai đoạn, không phải khẳng định nó luôn tốt hơn mô hình một giai đoạn. Implementation của Torchvision có thể được huấn luyện và quan sát trong môi trường Colab/T4 hiện có. Muốn so sánh công bằng với YOLO hoặc detector khác phải giữ cùng data split, độ phân giải, augmentation, ngân sách huấn luyện, phần cứng và giao thức đánh giá; dự án chưa tuyên bố đã hoàn thành benchmark như vậy.",
+    fabricBlogSetupTitle:"Cấu trúc dữ liệu và giao thức thực nghiệm",
+    fabricBlogSetupP1:"Dataset đang sử dụng có 1.088 ảnh: 726 train, 220 validation và 142 test. Bộ annotation gồm 1.388 bounding box thuộc chín lớp lỗi. Các con số mô tả quy mô dữ liệu, nhưng chưa đủ để kết luận phân bố lớp cân bằng, mỗi lớp có đủ mẫu hay các tập độc lập theo cuộn vải, lô sản xuất hoặc phiên chụp.",
+    fabricBlogSetupP2:"Huấn luyện và validation được thực hiện trên Google Colab với GPU T4. Thử nghiệm E1 được ghi nhận qua ba random seed, với mAP50–95 lần lượt là 0.412, 0.412 và 0.426. Độ dao động hẹp là tín hiệu ổn định nội bộ, không chứng minh khả năng tổng quát hóa sang nhà cung cấp, nhà máy, camera hay điều kiện ánh sáng khác. Portfolio không công bố đầy đủ run manifest, checkpoint và chi tiết môi trường, vì vậy không tuyên bố đã tái lập độc lập kết quả.",
+    fabricBlogInterfaceTitle:"Giao diện suy luận và ranh giới ứng dụng",
+    fabricBlogInterfaceP1:"Demo Flask cung cấp lớp giao diện để con người kiểm tra kết quả suy luận ảnh. Người dùng tải ảnh thuộc định dạng hỗ trợ; ứng dụng xác thực tệp, chạy detector và trả về ảnh đã vẽ bounding box, một trong chín nhãn lỗi tiếng Việt, raw confidence score và JSON. Kết quả có thể quan sát thay vì bị che sau một nhãn đạt/không đạt.",
+    fabricBlogInterfaceP2:"Giao diện chứng minh luồng inference, không chứng minh đã hoàn thành tích hợp nhà máy. Chưa có bằng chứng xác minh về số người dùng đồng thời, request/phút ổn định, latency dưới tải production, cô lập model-serving, xác thực/phân quyền, lưu vết audit, tiếp nhận camera hoặc tích hợp ERP/MES/QMS. Đây là các yêu cầu kỹ thuật riêng, không tự phát sinh chỉ vì demo chạy được.",
+    fabricBlogLimitsTitle:"Giới hạn, rủi ro vận hành và chất lượng bằng chứng",
+    fabricBlogLimitsP1:"Giới hạn lớn nhất là external validity — khả năng áp dụng ra ngoài dữ liệu phát triển. Dữ liệu validation hiện thuộc dataset dùng trong quá trình xây dựng; hiệu năng trên nhà cung cấp mới, cấu trúc vải khác, tỷ lệ lỗi thực tế, quang học camera, motion blur và ánh sáng chưa được xác định. mAP tổng hợp cần bổ sung precision/recall từng lớp, dạng nhầm lẫn, phân tích theo kích thước đối tượng và ví dụ false positive/false negative.",
+    fabricBlogLimitsP2:"Các giá trị E1 được ghi nhận từ kết quả thực nghiệm hiện có của dự án; checkpoint, snapshot cấu hình và run log đầy đủ không nằm trong portfolio công khai. Vì vậy, đây là bằng chứng thực nghiệm được báo cáo, không phải benchmark đã được tái lập độc lập. Prototype chưa trải qua factory pilot, production acceptance test hoặc nghiên cứu đo chi phí/năng suất.",
+    fabricBlogNextTitle:"Kế hoạch xác nhận trước khi đưa vào vận hành",
+    fabricBlogNextP1:"Thực nghiệm tiếp theo cần cố định dataset manifest và quy tắc chia tập, kiểm tra leakage theo nguồn ảnh, công bố số mẫu từng lớp và so sánh mô hình trong cùng ngân sách tính toán. Đánh giá nên gồm mAP tại các IoU threshold xác định, precision/recall từng lớp, recall tại false-positive rate đã thống nhất và phân tích lỗi theo kích thước defect cũng như điều kiện ảnh.",
+    fabricBlogNextP2:"Nếu triển khai pilot, cần acceptance protocol riêng: ảnh đại diện từ dây chuyền mục tiêu, tập tham chiếu do người gán nhãn, mức false negative cho phép được thống nhất trước, mục tiêu latency/throughput, giám sát input drift, model artifact có version, quyết định rà soát có thể truy vết và phương án rollback. Chỉ sau khi vượt qua các cổng này mới nên xem xét tích hợp vào quy trình chất lượng sản xuất.",
+    fabricBlogMetricsLabel:"TỔNG QUAN DATASET & VALIDATION E1",
     fabricBlogMetricName:"mAP50–95",
-    fabricBlogMetricNote:"E1 validation split · three random seeds",
+    fabricBlogMetricNote:"Tập validation · ba lần chạy random seed được ghi nhận",
     fabricBlogTechTitle:"Experiment setup",
     fabricBlogTechModel:"Detector",
     fabricBlogTechBackbone:"Backbone",
     fabricBlogTechRuntime:"Training environment",
     fabricBlogTechTask:"Task",
     fabricBlogTaskValue:"Object detection · bounding boxes",
-    fabricBlogClosing:"This project brings together model development, repeatable evaluation and an image-inference interface. The next stage is broader testing on independent fabric data.",
+    fabricBlogClosing:"Kết quả hiện tại là prototype Computer Vision có giao diện suy luận ảnh và độ nhất quán nội bộ đáng chú ý trên validation. Đây chưa phải bằng chứng về độ chính xác production, mức độ sẵn sàng tại nhà máy hay hiệu quả tài chính đã đo lường.",
     flow:"WORKFLOW MODEL · ILLUSTRATIVE", receive:"Receive stock", inventory:"Check inventory", reserve:"Reserve stock", trace:"Trace changes",
     video:"Video frames", detection:"YOLOv5 detection", tracking:"DeepSORT tracking", tracks:"Track output",
     document:"Document image", ocr:"Image processing / OCR", fields:"Extracted fields", entry:"Web entry",
@@ -729,15 +729,17 @@ function FabricBusinessValue({ lang }) {
 function FabricBlog({ project,lang }) {
   const t=text[lang];
   const stageLabels=lang==="vi"
-    ? ["BỐI CẢNH","QUYẾT ĐỊNH MÔ HÌNH","THỰC NGHIỆM","ỨNG DỤNG","ĐÁNH GIÁ","BƯỚC TIẾP THEO"]
-    : ["CONTEXT","MODEL DECISION","EXPERIMENT","APPLICATION","EVALUATION","NEXT STEPS"];
+    ? ["BÀI TOÁN","KIẾN TRÚC","THỰC NGHIỆM","DATASET","PHÂN TÍCH LỖI","ỨNG DỤNG","GIỚI HẠN","KẾ HOẠCH XÁC NHẬN"]
+    : ["PROBLEM","ARCHITECTURE","EXPERIMENT","DATASET","ERROR ANALYSIS","APPLICATION","LIMITATIONS","VALIDATION PLAN"];
   const sections=[
     ["challenge","01",t.fabricBlogChallengeTitle,[t.fabricBlogChallengeP1,t.fabricBlogChallengeP2]],
     ["model","02",t.fabricBlogModelTitle,[t.fabricBlogModelP1,t.fabricBlogModelP2]],
     ["setup","03",t.fabricBlogSetupTitle,[t.fabricBlogSetupP1,t.fabricBlogSetupP2]],
-    ["interface","04",t.fabricBlogInterfaceTitle,[t.fabricBlogInterfaceP1,t.fabricBlogInterfaceP2]],
-    ["limits","05",t.fabricBlogLimitsTitle,[t.fabricBlogLimitsP1,t.fabricBlogLimitsP2]],
-    ["next","06",t.fabricBlogNextTitle,[t.fabricBlogNextP1,t.fabricBlogNextP2]]
+    ["data","04",lang==="vi"?"Dataset cho phép kết luận điều gì?":"What the dataset can—and cannot—tell us",[lang==="vi"?"Dataset hỗ trợ một thực nghiệm có giới hạn trên ảnh vải đã gán nhãn. Tổng số ảnh và box không cho biết phân bố theo lớp, kích thước defect, mức đồng xuất hiện hoặc độ đa dạng nguồn ảnh.":"The dataset supports a bounded experiment on annotated fabric images. Aggregate image and box counts do not reveal class distribution, defect size, co-occurrence or source diversity.",lang==="vi"?"Cần kiểm tra leakage theo cuộn vải, lô sản xuất, chuỗi camera và ảnh gần trùng lặp trước khi xem validation score là ước lượng triển khai. Các phân tích đó hiện chưa có kết quả công khai được xác minh.":"Source-level leakage across fabric rolls, production batches, camera sequences and near-duplicate images must be audited before treating validation scores as deployment estimates. Those analyses are not currently available as verified public results." ]],
+    ["analysis","05",lang==="vi"?"Diễn giải metric, threshold và failure mode":"Interpreting metrics, thresholds and failure modes",[lang==="vi"?"mAP50–95 tổng hợp hiệu năng qua nhiều IoU threshold nhưng không chỉ ra lớp hiếm bị bỏ sót, lỗi nhỏ định vị kém hay false alarm tập trung ở kết cấu vải nào. Cần precision/recall từng lớp và rà soát lỗi mẫu.":"mAP50–95 aggregates performance across IoU thresholds, but does not reveal missed rare classes, poor localization of small defects or texture-specific false alarms. Per-class precision/recall and reviewed error examples are required.",lang==="vi"?"Raw detector score không phải xác suất đã hiệu chuẩn. Tăng confidence threshold có thể giảm false positive nhưng cũng làm tăng false negative. Chưa có ngưỡng production hoặc tỷ lệ bỏ lọt lỗi được chấp nhận.":"The raw detector score is not a calibrated probability. Raising the confidence threshold may reduce false positives while increasing false negatives. No production threshold or acceptable defect escape rate has been established."]],
+    ["interface","06",t.fabricBlogInterfaceTitle,[t.fabricBlogInterfaceP1,t.fabricBlogInterfaceP2]],
+    ["limits","07",t.fabricBlogLimitsTitle,[t.fabricBlogLimitsP1,t.fabricBlogLimitsP2]],
+    ["next","08",t.fabricBlogNextTitle,[t.fabricBlogNextP1,t.fabricBlogNextP2]]
   ];
   return <main id="main-content" className="inner-page fabric-blog-page"><div className="container">
     <a href="#projects/ai" className="back-link">← {t.back}</a>
@@ -768,13 +770,15 @@ function FabricBlog({ project,lang }) {
           <FabricPipelineDiagram lang={lang} variant="model"/>
         </section>
         <section className="fabric-blog-section" id="fabric-setup"><div className="fabric-blog-section-kicker">03 / {stageLabels[2]}</div><h2>{sections[2][2]}</h2>{sections[2][3].map((p,i)=><p key={i}>{p}</p>)}</section>
-        <section className="fabric-blog-section" id="fabric-interface"><div className="fabric-blog-section-kicker">04 / {stageLabels[3]}</div><h2>{sections[3][2]}</h2>{sections[3][3].map((p,i)=><p key={i}>{p}</p>)}
+        <section className="fabric-blog-section" id="fabric-data"><div className="fabric-blog-section-kicker">04 / {stageLabels[3]}</div><h2>{sections[3][2]}</h2>{sections[3][3].map((p,i)=><p key={i}>{p}</p>)}<div className="fabric-data-grid">{(lang==="vi"?[["1.088","Ảnh dataset"],["726 / 220 / 142","Train / validation / test"],["1.388","Bounding box"],["09","Lớp lỗi"]]:[["1,088","Dataset images"],["726 / 220 / 142","Train / validation / test"],["1,388","Annotated boxes"],["09","Defect classes"]]).map(([value,label])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></section>
+        <section className="fabric-blog-section" id="fabric-analysis"><div className="fabric-blog-section-kicker">05 / {stageLabels[4]}</div><h2>{sections[4][2]}</h2>{sections[4][3].map((p,i)=><p key={i}>{p}</p>)}<div className="fabric-seed-table"><div className="fabric-seed-table-title">{lang==="vi"?"KẾT QUẢ VALIDATION E1":"E1 VALIDATION RESULTS"}</div>{[["Seed 1","0.412"],["Seed 2","0.412"],["Seed 3","0.426"]].map(([name,value])=><div className="fabric-seed-table-row" key={name}><span>{name}</span><strong>{value}</strong></div>)}<p>{lang==="vi"?"Giá trị được ghi nhận từ notebook thực nghiệm; không đại diện cho đánh giá độc lập trên nguồn dữ liệu bên ngoài.":"Values are reported from the experiment notebook; they are not an independent evaluation on external data sources."}</p></div></section>
+        <section className="fabric-blog-section" id="fabric-interface"><div className="fabric-blog-section-kicker">06 / {stageLabels[5]}</div><h2>{sections[5][2]}</h2>{sections[5][3].map((p,i)=><p key={i}>{p}</p>)}
           <div className="fabric-blog-pipeline">{(lang==="vi"?["Ảnh đầu vào","Faster R-CNN","Bounding box + 9 nhãn","JSON đầu ra"]:["Input image","Faster R-CNN","Boxes + 9 labels","JSON output"]).map((item,i)=><React.Fragment key={item}><div><span>0{i+1}</span><strong>{item}</strong></div>{i<3&&<b>→</b>}</React.Fragment>)}</div>
         </section>
         <YouTubeShowcase url={project.youtubeUrl} lang={lang}/>
         <FabricBusinessValue lang={lang}/>
-        <section className="fabric-blog-section" id="fabric-limits"><div className="fabric-blog-section-kicker">05 / {stageLabels[4]}</div><h2>{sections[4][2]}</h2>{sections[4][3].map((p,i)=><p key={i}>{p}</p>)}</section>
-        <section className="fabric-blog-section fabric-blog-next" id="fabric-next"><div className="fabric-blog-section-kicker">06 / {stageLabels[5]}</div><h2>{sections[5][2]}</h2>{sections[5][3].map((p,i)=><p key={i}>{p}</p>)}</section>
+        <section className="fabric-blog-section" id="fabric-limits"><div className="fabric-blog-section-kicker">07 / {stageLabels[6]}</div><h2>{sections[6][2]}</h2>{sections[6][3].map((p,i)=><p key={i}>{p}</p>)}</section>
+        <section className="fabric-blog-section fabric-blog-next" id="fabric-next"><div className="fabric-blog-section-kicker">08 / {stageLabels[7]}</div><h2>{sections[7][2]}</h2>{sections[7][3].map((p,i)=><p key={i}>{p}</p>)}</section>
         <p className="fabric-blog-closing">{t.fabricBlogClosing}</p>
         <div className="fabric-blog-footer"><div><span>{t.technologies}</span><div className="tag-list">{project.tags.map(tag=><span key={tag}>{displayTag(tag,lang)}</span>)}</div></div><a className="text-link" href="#projects/ai">{t.back}<Icon name="arrow" size={16}/></a></div>
       </article>
