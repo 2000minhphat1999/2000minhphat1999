@@ -85,6 +85,20 @@ try {
         assert.ok(html.includes("Integration boundary") || html.includes("Điểm nối cho hệ thống nghiệp vụ"), `Integration boundary missing: ${lang}`);
         assert.ok(html.includes("video-placeholder"), `Fabric YouTube placeholder missing: ${lang}`);
       }
+
+      if (route === "skills") {
+        assert.equal((html.match(/class="skills-detail-card/g) || []).length, 6,
+          `Skills page should render six capability cards: ${lang}`);
+        assert.ok(html.includes("Modbus RTU"), `Industrial data capability missing: ${lang}`);
+      }
+      if (route === "education") {
+        assert.ok(html.includes('class="education-grid"'), `Education layout missing: ${lang}`);
+        assert.ok(html.includes("REC-ECIT 2023"), `Research publication missing: ${lang}`);
+      }
+      if (route === "about") {
+        assert.ok(html.includes('class="about-story-panel"'), `Personal story panel missing: ${lang}`);
+        assert.ok(html.includes("Sumida"), `Professional timeline missing: ${lang}`);
+      }
     }
   }
 
