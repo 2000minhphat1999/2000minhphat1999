@@ -212,27 +212,3 @@
  .skills-detail-card{padding:20px}
  .skills-detail-card h3{font-size:20px}
 }
-
-/* Experience page — illustrative WMS and FEMS functional models */
-.experience-models{display:grid;gap:13px;margin-top:23px;padding-top:18px;border-top:1px solid #e6eae3}
-.experience-models-heading>span{color:#9b715b;font:9px var(--font-mono);letter-spacing:.1em}
-.experience-models-heading>p{margin:6px 0 0;color:#7b887e;font-size:10px;line-height:1.65}
-.experience-model{min-width:0;padding:15px;border:1px solid #e0e6de;border-radius:8px;background:#fbfcf8}
-.experience-model-title{display:flex;align-items:baseline;gap:10px;margin-bottom:13px}
-.experience-model-title strong{color:#b36a4c;font:700 12px var(--font-mono);letter-spacing:.08em}
-.experience-model-title span{color:var(--dark);font-size:11px;font-weight:700}
-.model-flow{display:flex;align-items:stretch;gap:6px;min-width:0}
-.model-node{display:flex;flex:1 1 0;align-items:center;justify-content:center;min-width:0;min-height:53px;padding:8px 6px;border:1px solid #dce4d9;border-radius:6px;background:#fff;color:#526357;text-align:center;font-size:10px;line-height:1.45}
-.model-arrow{display:flex;align-items:center;flex:0 0 auto;color:#a5b0a5;font-size:13px}
-.model-support{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.model-support span{padding:5px 8px;border:1px solid #e5e9e2;border-radius:4px;background:#fff;color:#718075;font-size:9px;line-height:1.4}
-.model-caption{margin:10px 0 0;color:#879187;font-size:9px;line-height:1.6}
-.model-outputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.model-output{position:relative;padding:10px;border:1px solid #dce4d9;border-radius:6px;background:#fff;color:#526357;text-align:center;font-size:10px;line-height:1.45}
-.model-output:before{display:block;width:1px;height:10px;margin:-20px auto 10px;background:#a5b0a5;content:""}
-@media(max-width:760px){
-  .experience-model{padding:12px}
-  .model-flow{flex-wrap:wrap;gap:5px}
-  .model-node{flex:1 1 28%;min-height:48px}
-  .model-arrow{display:none}
-}
