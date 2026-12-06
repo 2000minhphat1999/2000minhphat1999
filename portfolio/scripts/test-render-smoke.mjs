@@ -79,7 +79,13 @@ try {
         assert.ok(html.includes("0.412") && html.includes("0.426"), `Fabric E1 seed results missing: ${lang}`);
         assert.ok(html.includes("external validity") || html.includes("khả năng áp dụng"), `Fabric generalization limitation missing: ${lang}`);
         assert.ok(html.includes("Faster R-CNN"), `Fabric model information missing: ${lang}`);
-        assert.equal((html.match(/class="fabric-diagram"/g) || []).length, 2, `Fabric workflow and architecture diagrams missing: ${lang}`);
+        assert.ok(html.includes("MobileNetV3-Large") && html.includes("Feature Pyramid Network"), `Model architecture detail missing: ${lang}`);
+        assert.ok(html.includes("Region Proposal Network") || html.includes("REGION PROPOSAL NETWORK"), `RPN branch missing: ${lang}`);
+        assert.ok(html.includes("MultiScaleRoIAlign") && html.includes("RoI Heads"), `RoI detection path missing: ${lang}`);
+        assert.ok(html.includes("Human review") || html.includes("HUMAN REVIEW"), `Human review boundary missing: ${lang}`);
+        assert.ok(!html.includes("fabric-diagram-controls"), `Old animated diagram controls remain: ${lang}`);
+
+        assert.ok(html.includes('class="fabric-diagram fabric-diagram-pro is-workflow"') && html.includes('class="fabric-diagram fabric-diagram-pro is-model"'), `Fabric workflow and architecture diagrams missing: ${lang}`);
         assert.ok(html.includes("fabric-business-value") && html.includes("fabric-business-grid"), `Business value section missing: ${lang}`);
         assert.ok(html.includes("Operational value") || html.includes("Giá trị vận hành"), `Business value heading missing: ${lang}`);
         assert.ok(html.includes("Integration boundary") || html.includes("Điểm nối cho hệ thống nghiệp vụ"), `Integration boundary missing: ${lang}`);
