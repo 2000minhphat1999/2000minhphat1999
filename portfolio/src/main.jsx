@@ -636,6 +636,96 @@ function scrollToPortfolioAnchor(event,route,anchor) {
   document.getElementById(anchor)?.scrollIntoView({behavior:"auto",block:"start"});
 }
 
+
+function FabricPipelineDiagram({ lang, variant="workflow" }) {
+  const [active,setActive]=useState(0);
+  const isVi=lang==="vi";
+  const diagrams={
+    workflow: isVi ? [
+      ["Ảnh vải","JPG · PNG · WebP","Ảnh đầu vào của quy trình kiểm tra."],
+      ["Tiền xử lý","Validate · RGB · Resize","Kiểm tra định dạng, chuẩn hóa ảnh và kích thước đầu vào."],
+      ["Suy luận AI","Faster R-CNN","Mô hình dự đoán vùng lỗi, nhãn và tọa độ bounding box."],
+      ["Hậu xử lý","Filter · Map · Format","Lọc kết quả và chuẩn hóa dữ liệu dự đoán."],
+      ["Kết quả","Boxes · Labels · JSON","Hiển thị vùng lỗi và cung cấp dữ liệu có cấu trúc."]
+    ] : [
+      ["Fabric image","JPG · PNG · WebP","The input image enters the inspection workflow."],
+      ["Preprocessing","Validate · RGB · Resize","Validate the file, normalize the image and control input dimensions."],
+      ["AI inference","Faster R-CNN","The detector predicts candidate regions, labels and bounding boxes."],
+      ["Post-processing","Filter · Map · Format","Filter detections and normalize the prediction payload."],
+      ["Inspection result","Boxes · Labels · JSON","Visualize candidate defects and expose structured output."]
+    ],
+    model: isVi ? [
+      ["Ảnh đầu vào","RGB tensor","Ảnh được chuyển thành tensor để đưa vào mô hình."],
+      ["MobileNetV3","Backbone","Trích xuất đặc trưng hình ảnh."],
+      ["FPN","Multi-scale features","Kết hợp đặc trưng ở nhiều tỷ lệ."],
+      ["RPN","Region proposals","Đề xuất các vùng có khả năng chứa đối tượng."],
+      ["RoI Heads","Class + box","Phân loại vùng đề xuất và tinh chỉnh bounding box."],
+      ["Predictions","9 classes + boxes","Trả về nhãn lỗi và tọa độ vùng dự đoán."]
+    ] : [
+      ["Input image","RGB tensor","The image is converted into a tensor for the detector."],
+      ["MobileNetV3","Backbone","Extract visual features from the input image."],
+      ["FPN","Multi-scale features","Combine feature maps at multiple spatial scales."],
+      ["RPN","Region proposals","Generate candidate regions that may contain defects."],
+      ["RoI Heads","Class + box","Classify candidate regions and refine bounding boxes."],
+      ["Predictions","9 classes + boxes","Return predicted defect labels and box coordinates."]
+    ]
+  };
+  const nodes=diagrams[variant]||diagrams.workflow;
+  useEffect(()=>{
+    if(typeof window!=="undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const timer=window.setInterval(()=>setActive(current=>(current+1)%nodes.length),3200);
+    return ()=>window.clearInterval(timer);
+  },[nodes.length]);
+  const width=nodes.length===6?148:178;
+  const gap=nodes.length===6?26:28;
+  const total=nodes.length*width+(nodes.length-1)*gap;
+  const start=(1080-total)/2;
+  const title=isVi?(variant==="model"?"LUỒNG BÊN TRONG MÔ HÌNH":"LUỒNG XỬ LÝ ẢNH"):(variant==="model"?"INSIDE THE DETECTOR":"IMAGE INSPECTION WORKFLOW");
+  return <div className="fabric-diagram" data-diagram={variant}>
+    <div className="fabric-diagram-top"><span>{title}</span><span>{isVi?"Chọn một bước để xem chi tiết":"Select a stage to inspect the flow"}</span></div>
+    <div className="fabric-diagram-scroll">
+      <svg viewBox="0 0 1080 230" role="img" aria-label={title}>
+        <defs><marker id={"fabric-arrow-"+variant} markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#9aab9e" strokeWidth="1.2"/></marker></defs>
+        {nodes.slice(0,-1).map((node,index)=>{
+          const x=start+index*(width+gap);
+          return <path key={index} className={"fabric-diagram-edge"+(active===index||active===index+1?" is-lit":"")} markerEnd={"url(#fabric-arrow-"+variant+")"} d={"M"+(x+width+5)+" 112 H"+(x+width+gap-8)}/>;
+        })}
+        {nodes.map((node,index)=>{
+          const x=start+index*(width+gap);
+          return <g key={node[0]} className={"fabric-diagram-node"+(active===index?" is-active":"")} transform={"translate("+x+" 60)"} onClick={()=>setActive(index)} role="button" tabIndex="0" aria-label={node[0]}>
+            <rect width={width} height="104" rx="5"/>
+            <text x={width/2} y="39" className="fabric-diagram-node-title">{node[0]}</text>
+            <text x={width/2} y="65" className="fabric-diagram-node-sub">{node[1]}</text>
+            <text x={width/2} y="88" className="fabric-diagram-node-index">0{index+1}</text>
+          </g>;
+        })}
+      </svg>
+    </div>
+    <div className="fabric-diagram-controls" role="group" aria-label={title}>
+      {nodes.map((node,index)=><button key={node[0]} type="button" className={active===index?"is-active":""} aria-pressed={active===index} onClick={()=>setActive(index)}>{String(index+1).padStart(2,"0")} · {node[0]}</button>)}
+    </div>
+    <div className="fabric-diagram-note" aria-live="polite"><strong>{nodes[active][0]}</strong><span>{nodes[active][2]}</span></div>
+  </div>;
+}
+
+function FabricBusinessValue({ lang }) {
+  const isVi=lang==="vi";
+  const items=isVi?[
+    ["Định vị vùng lỗi","Người kiểm tra có thể tập trung vào khu vực mô hình đánh dấu thay vì chỉ nhận một nhãn tổng thể."],
+    ["Dữ liệu có cấu trúc","Bounding box, nhãn và JSON tạo điểm bắt đầu cho việc lưu trữ hoặc kết nối phần mềm QC."],
+    ["Hỗ trợ quy trình rà soát","Đầu ra có thể hỗ trợ người kiểm tra xem lại ảnh; chưa thay thế quyết định chất lượng của con người."]
+  ]:[
+    ["Defect localization","Give inspectors a visible region to review instead of returning only an image-level label."],
+    ["Structured inspection data","Bounding boxes, labels and JSON provide a starting point for QC records or software integration."],
+    ["Human-review workflow","Predictions can support an inspector's review; they do not replace human quality decisions."]
+  ];
+  return <section className="fabric-business-value">
+    <div className="fabric-business-heading"><span>{isVi?"GIÁ TRỊ ỨNG DỤNG":"POTENTIAL BUSINESS VALUE"}</span><h2>{isVi?"Năng lực kỹ thuật chuyển thành giá trị vận hành":"Turning model capability into an operational workflow"}</h2></div>
+    <div className="fabric-business-grid">{items.map((item,index)=><article key={item[0]}><span>0{index+1}</span><h3>{item[0]}</h3><p>{item[1]}</p></article>)}</div>
+    <p className="fabric-business-caveat">{isVi?"Đây là giá trị tiềm năng từ các chức năng đã triển khai. Chưa có thử nghiệm tại nhà máy, số liệu tiết kiệm nhân công/chi phí hoặc xác nhận tích hợp ERP/MES.":"These are potential benefits of the implemented capabilities. No factory pilot, labor/cost savings or ERP/MES integration has been validated."}</p>
+  </section>;
+}
+
 function FabricBlog({ project,lang }) {
   const t=text[lang];
   const stageLabels=lang==="vi"
@@ -672,14 +762,17 @@ function FabricBlog({ project,lang }) {
       <aside className="fabric-blog-toc"><span>{t.fabricBlogToc}</span><nav>{sections.map(([id,num,title])=><a key={id} href={buildPortfolioAnchorHash("project/fabric","fabric-"+id)} onClick={event=>scrollToPortfolioAnchor(event,"project/fabric","fabric-"+id)}><i>{num}</i>{title}</a>)}</nav></aside>
       <article className="fabric-blog-article">
         <section className="fabric-blog-section" id="fabric-challenge"><div className="fabric-blog-section-kicker">01 / {stageLabels[0]}</div><h2>{sections[0][2]}</h2>{sections[0][3].map((p,i)=><p key={i}>{p}</p>)}</section>
+        <FabricPipelineDiagram lang={lang} variant="workflow"/>
         <section className="fabric-blog-section" id="fabric-model"><div className="fabric-blog-section-kicker">02 / {stageLabels[1]}</div><h2>{sections[1][2]}</h2>{sections[1][3].map((p,i)=><p key={i}>{p}</p>)}
           <div className="fabric-blog-specs"><div><span>{t.fabricBlogTechModel}</span><strong>Faster R-CNN</strong></div><div><span>{t.fabricBlogTechBackbone}</span><strong>MobileNetV3-FPN</strong></div><div><span>{t.fabricBlogTechRuntime}</span><strong>Google Colab · T4 GPU</strong></div><div><span>{t.fabricBlogTechTask}</span><strong>{t.fabricBlogTaskValue}</strong></div></div>
+          <FabricPipelineDiagram lang={lang} variant="model"/>
         </section>
         <section className="fabric-blog-section" id="fabric-setup"><div className="fabric-blog-section-kicker">03 / {stageLabels[2]}</div><h2>{sections[2][2]}</h2>{sections[2][3].map((p,i)=><p key={i}>{p}</p>)}</section>
         <section className="fabric-blog-section" id="fabric-interface"><div className="fabric-blog-section-kicker">04 / {stageLabels[3]}</div><h2>{sections[3][2]}</h2>{sections[3][3].map((p,i)=><p key={i}>{p}</p>)}
           <div className="fabric-blog-pipeline">{(lang==="vi"?["Ảnh đầu vào","Faster R-CNN","Bounding box + 9 nhãn","JSON đầu ra"]:["Input image","Faster R-CNN","Boxes + 9 labels","JSON output"]).map((item,i)=><React.Fragment key={item}><div><span>0{i+1}</span><strong>{item}</strong></div>{i<3&&<b>→</b>}</React.Fragment>)}</div>
         </section>
         <YouTubeShowcase url={project.youtubeUrl} lang={lang}/>
+        <FabricBusinessValue lang={lang}/>
         <section className="fabric-blog-section" id="fabric-limits"><div className="fabric-blog-section-kicker">05 / {stageLabels[4]}</div><h2>{sections[4][2]}</h2>{sections[4][3].map((p,i)=><p key={i}>{p}</p>)}</section>
         <section className="fabric-blog-section fabric-blog-next" id="fabric-next"><div className="fabric-blog-section-kicker">06 / {stageLabels[5]}</div><h2>{sections[5][2]}</h2>{sections[5][3].map((p,i)=><p key={i}>{p}</p>)}</section>
         <p className="fabric-blog-closing">{t.fabricBlogClosing}</p>
