@@ -648,3 +648,81 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial
   .project-dropdown.is-open{display:block}
   .language-switch{align-self:flex-start;margin-top:12px}
 }
+
+
+/* Animated, keyboard-operable diagrams for the Fabric Defect Inspection case study. */
+.fabric-diagram{
+  margin:30px 0 38px;padding:20px 18px 17px;
+  border:1px solid #d7ddd2;border-radius:4px;background:#edf0e8;
+  overflow:hidden
+}
+.fabric-diagram-top{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin:0 2px 10px;color:#8d694f;font:8px var(--font-mono);letter-spacing:.13em
+}
+.fabric-diagram-top span:last-child{color:#7c897e;letter-spacing:.04em}
+.fabric-diagram-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.fabric-diagram svg{display:block;width:100%;min-width:760px;height:auto}
+.fabric-diagram-edge{
+  fill:none;stroke:#aab8aa;stroke-width:2;stroke-dasharray:5 6;
+  animation:fabric-flow-dash 1.5s linear infinite;transition:stroke .25s ease,stroke-width .25s ease
+}
+.fabric-diagram-edge.is-lit{stroke:#bd7959;stroke-width:3}
+.fabric-diagram-node rect{
+  fill:#fbfaf5;stroke:#cbd4c9;stroke-width:1.5;
+  transition:fill .25s ease,stroke .25s ease,filter .25s ease
+}
+.fabric-diagram-node.is-active rect{
+  fill:#e4eee5;stroke:#b87555;stroke-width:2.5;
+  filter:drop-shadow(0 5px 8px rgba(29,61,47,.12))
+}
+.fabric-diagram-node-title{fill:#1d3c30;font-size:14px;font-weight:700;text-anchor:middle}
+.fabric-diagram-node-sub{fill:#718075;font-size:10px;text-anchor:middle}
+.fabric-diagram-node-index{fill:#b47758;font:9px var(--font-mono);text-anchor:middle}
+.fabric-diagram-controls{
+  display:flex;gap:7px;overflow-x:auto;padding:9px 1px 5px;
+  scrollbar-width:thin
+}
+.fabric-diagram-controls button{
+  flex:0 0 auto;padding:8px 10px;border:1px solid #d5dbd1;border-radius:3px;
+  background:#fbfaf5;color:#5d6d61;font:9px var(--font-mono);cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease
+}
+.fabric-diagram-controls button:hover,.fabric-diagram-controls button.is-active{
+  background:#1f4939;border-color:#1f4939;color:#fff
+}
+.fabric-diagram-controls button:focus-visible{outline:2px solid #bd7959;outline-offset:2px}
+.fabric-diagram-note{
+  display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;
+  min-height:38px;margin:10px 2px 0;padding-top:10px;border-top:1px solid #d7ddd2;
+  color:#637267;font-size:11px;line-height:1.7
+}
+.fabric-diagram-note strong{color:#1e4938}
+.fabric-business-value{margin:34px 0 38px;padding:26px 24px;background:#e9eee6;border:1px solid #d8dfd4}
+.fabric-business-heading>span{color:#a46e52;font:8px var(--font-mono);letter-spacing:.15em}
+.fabric-business-heading h2{
+  max-width:680px;margin:10px 0 22px;color:#18392f;
+  font:500 clamp(25px,3vw,34px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.035em
+}
+.fabric-business-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fabric-business-grid article{min-height:170px;padding:18px 16px;background:#fbfaf6;border:1px solid #dce1d8}
+.fabric-business-grid article>span{color:#b47758;font:9px var(--font-mono)}
+.fabric-business-grid h3{margin:18px 0 8px;color:#1e4032;font:500 19px/1.2 Georgia,"Times New Roman",serif}
+.fabric-business-grid p{margin:0;color:#68766c;font-size:11px;line-height:1.8}
+.fabric-business-caveat{
+  margin:14px 0 0;padding-top:12px;border-top:1px solid #d1dacf;
+  color:#798378;font-size:10px;line-height:1.8
+}
+@keyframes fabric-flow-dash{to{stroke-dashoffset:-22}}
+@media(max-width:760px){
+  .fabric-diagram{margin:24px 0 30px;padding:16px 12px}
+  .fabric-diagram-top{font-size:7px}
+  .fabric-business-value{padding:21px 16px}
+  .fabric-business-grid{grid-template-columns:1fr}
+  .fabric-business-grid article{min-height:0}
+  .fabric-business-grid h3{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fabric-diagram-edge{animation:none}
+  .fabric-diagram-node rect,.fabric-diagram-controls button{transition:none}
+}
