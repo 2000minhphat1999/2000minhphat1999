@@ -728,3 +728,45 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial
   .fabric-diagram-edge{animation:none}
   .fabric-diagram-node rect,.fabric-diagram-controls button{transition:none}
 }
+
+
+/* Editorial data and evaluation blocks for the expanded Fabric engineering case study. */
+.fabric-data-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+  margin:24px 0 12px
+}
+.fabric-data-grid>div{
+  display:flex;min-height:112px;flex-direction:column;justify-content:space-between;
+  padding:17px 15px;border:1px solid #d9ded5;background:#f2f2eb
+}
+.fabric-data-grid strong{color:#1c4435;font:500 clamp(21px,2.4vw,29px)/1 Georgia,"Times New Roman",serif}
+.fabric-data-grid span{color:#718075;font:9px/1.6 var(--font-mono);letter-spacing:.04em}
+.fabric-seed-table{
+  max-width:560px;margin:24px 0 8px;padding:17px 19px;
+  border:1px solid #d8ded4;background:#f7f7f1
+}
+.fabric-seed-table-title{margin-bottom:9px;color:#9a6c50;font:8px var(--font-mono);letter-spacing:.15em}
+.fabric-seed-table-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 2px;border-top:1px solid #e0e3dc;color:#68766c;font-size:12px
+}
+.fabric-seed-table-row strong{color:#1e4938;font:600 16px var(--font-mono)}
+.fabric-seed-table>p{margin:10px 0 0;padding-top:10px;border-top:1px solid #e0e3dc;color:#7a857b;font-size:10px;line-height:1.75}
+.fabric-blog-toc nav{max-height:calc(100vh - 170px);overflow-y:auto}
+.fabric-blog-section{scroll-margin-top:105px}
+.fabric-blog-section p{max-width:780px}
+@media(max-width:760px){
+ .fabric-data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fabric-data-grid>div{min-height:95px;padding:14px 12px}
+ .fabric-seed-table{padding:15px}
+ .fabric-blog-toc nav{max-height:none;overflow:visible}
+}
+@media(max-width:420px){
+ .fabric-data-grid{gap:7px}
+ .fabric-data-grid strong{font-size:22px}
+ .fabric-data-grid span{font-size:8px}
+}
+
+.fabric-business-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1020px){.fabric-business-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.fabric-business-grid{grid-template-columns:1fr}}
