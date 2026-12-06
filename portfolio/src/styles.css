@@ -770,3 +770,81 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial
 .fabric-business-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1020px){.fabric-business-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.fabric-business-grid{grid-template-columns:1fr}}
+
+
+/* Fabric diagrams: publication-style architecture plates, not animated process cards. */
+.fabric-diagram-pro{
+  margin:34px 0 42px;padding:22px 20px 17px;
+  border:1px solid #cfd7cd;border-radius:2px;background:#f5f6f1;
+  box-shadow:0 8px 24px rgba(24,57,47,.045)
+}
+.fabric-diagram-pro .fabric-diagram-top{
+  margin:0 2px 18px;padding-bottom:12px;border-bottom:1px solid #dce2d9;
+  color:#345444;font:9px var(--font-mono);letter-spacing:.12em
+}
+.fabric-diagram-pro .fabric-diagram-top span:last-child{
+  color:#89958a;font-size:8px;letter-spacing:.08em
+}
+.fabric-diagram-pro .fabric-diagram-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.fabric-diagram-pro svg{display:block;width:100%;height:auto;min-width:940px;overflow:visible}
+.fabric-diagram-pro .fab-arch-overline{
+  fill:#9a7057;font:600 10px var(--font-mono);letter-spacing:1.5px
+}
+.fabric-diagram-pro .fab-arch-lane{
+  fill:#edf0e9;stroke:#d7ded4;stroke-width:1
+}
+.fabric-diagram-pro .fab-arch-lane-dark{fill:#e9eee8}
+.fabric-diagram-pro .fab-arch-box rect{
+  fill:#fbfcf8;stroke:#cbd5ca;stroke-width:1.2
+}
+.fabric-diagram-pro .fab-arch-input rect{fill:#edf3ed;stroke:#9fb4a2}
+.fabric-diagram-pro .fab-arch-core rect{fill:#f9faf6;stroke:#879e8c}
+.fabric-diagram-pro .fab-arch-accent rect{fill:#f4eee7;stroke:#c6a58e}
+.fabric-diagram-pro .fab-arch-output rect{fill:#e8f0eb;stroke:#6f927b}
+.fabric-diagram-pro .fab-arch-kicker{
+  fill:#8b796a;font:600 8px var(--font-mono);letter-spacing:1px
+}
+.fabric-diagram-pro .fab-arch-head{
+  fill:#1e4032;font:600 14px Arial,sans-serif
+}
+.fabric-diagram-pro .fab-arch-sub{
+  fill:#748176;font:10px Arial,sans-serif
+}
+.fabric-diagram-pro .fab-arch-connector path{
+  fill:none;stroke:#718a78;stroke-width:1.7;marker-end:url(#fab-arrow)
+}
+.fabric-diagram-pro .fab-arch-edge-label{
+  fill:#8c705c;font:9px var(--font-mono)
+}
+.fabric-diagram-pro .fab-arch-bus{
+  fill:none;stroke:#829687;stroke-width:1.6;stroke-dasharray:4 4
+}
+.fabric-diagram-pro .fab-arch-junction{fill:#557861}
+.fabric-diagram-pro .fab-arch-stage{
+  fill:#f0f3ed;stroke:#aebcaf;stroke-width:1.2;stroke-dasharray:5 4
+}
+.fabric-diagram-pro .fab-arch-stage-label{
+  fill:#66786b;font:600 9px var(--font-mono);letter-spacing:1px
+}
+.fabric-diagram-pro .fab-arch-footnote{
+  fill:#829084;font:9px Arial,sans-serif
+}
+.fabric-diagram-pro .fab-arch-output-line{
+  fill:none;stroke:#6c8b75;stroke-width:1.8
+}
+.fabric-diagram-caption{
+  display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:start;
+  margin-top:15px;padding-top:13px;border-top:1px solid #dce2d9
+}
+.fabric-diagram-caption>span{
+  color:#9a7057;font:8px var(--font-mono);letter-spacing:.12em
+}
+.fabric-diagram-caption p{
+  margin:0;color:#68776b;font-size:11px;line-height:1.7
+}
+@media(max-width:760px){
+ .fabric-diagram-pro{padding:17px 12px 14px}
+ .fabric-diagram-pro .fabric-diagram-top{font-size:8px}
+ .fabric-diagram-pro svg{min-width:920px}
+ .fabric-diagram-caption{grid-template-columns:1fr;gap:6px}
+}
