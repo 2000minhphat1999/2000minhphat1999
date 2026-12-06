@@ -766,3 +766,7 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial
  .fabric-data-grid strong{font-size:22px}
  .fabric-data-grid span{font-size:8px}
 }
+
+.fabric-business-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1020px){.fabric-business-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.fabric-business-grid{grid-template-columns:1fr}}
