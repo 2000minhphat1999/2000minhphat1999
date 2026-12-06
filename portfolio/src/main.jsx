@@ -38,7 +38,11 @@ const text = {
     evidence:"Evidence & limitations", next:"Next step", technologies:"TECHNOLOGIES", back:"Back to projects",
     noOt:"Modbus RTU is listed only as internship experience. No professional PLC, SCADA, Siemens S7, MQTT or OPC UA deployment experience is claimed.",
     sumidaRole:"Software Development Technical Lead",
-    sumidaWms:"WMS: worked with warehouse users to clarify requirements, model operational workflows and translate process steps into application logic. Implemented and modified features, tested expected behaviour, investigated defects and supported trial activities.",
+    sumidaWms:"WMS: worked with warehouse users to clarify requirements, model operational workflows and translate process steps into application logic.",
+    sumidaWms2:"Developed and modified backend and interface features using Python, Flask, HTML and HTMX; tested expected behaviour, investigated defects and supported trial activities.",
+    sumidaWms3:"Designed a deadlock-mitigation algorithm for WMS processing and developed automated test cases to check algorithm behaviour and failure scenarios.",
+    sumidaWms4:"Used JavaScript to analyse request latency; built Python scripts to call mock APIs and used Selenium/PyAutoGUI to simulate user interactions against operational scenarios.",
+    sumidaWms5:"Configured Nginx for static-file delivery, request routing, load balancing and caching; tuned PostgreSQL memory settings and developed internal database-operation tools.",
     sumidaFems:"FEMS: contributed to energy-data processing, an electricity-monitoring dashboard and electricity-cost calculation functions.",
     haloviRole:"Computer Vision Engineer (Contract)",
     haloviText:"Contributed to a train passenger-counting project during a five-month contract. YOLOv5 was used for person detection and DeepSORT for multi-object tracking to maintain tracking IDs across video frames. No unverified production deployment or model-performance metrics are claimed.",
@@ -127,7 +131,11 @@ const text = {
     evidence:"Bằng chứng & giới hạn", next:"Bước tiếp theo", technologies:"CÔNG NGHỆ SỬ DỤNG", back:"Quay lại danh mục dự án",
     noOt:"Các công nghệ OT/IT công nghiệp như Siemens S7, SCADA, MQTT và OPC UA không được trình bày như kinh nghiệm thực chiến chuyên nghiệp.",
     sumidaRole:"Trưởng nhóm kỹ thuật phát triển phần mềm",
-    sumidaWms:"WMS: trao đổi với bộ phận kho để làm rõ yêu cầu, mô hình hóa quy trình và chuyển các bước nghiệp vụ thành logic ứng dụng. Tham gia lập trình, chỉnh sửa chức năng, kiểm thử kết quả, phân tích lỗi và hỗ trợ chạy thử.",
+    sumidaWms:"WMS: trao đổi với bộ phận kho để làm rõ yêu cầu, mô hình hóa quy trình và chuyển các bước nghiệp vụ thành logic ứng dụng.",
+    sumidaWms2:"Phát triển và chỉnh sửa chức năng backend, giao diện bằng Python, Flask, HTML và HTMX; kiểm thử hành vi, phân tích lỗi và hỗ trợ các hoạt động chạy thử.",
+    sumidaWms3:"Thiết kế thuật toán hạn chế deadlock trong quá trình xử lý WMS; xây dựng các trường hợp kiểm thử tự động để đánh giá hành vi thuật toán và tình huống lỗi.",
+    sumidaWms4:"Sử dụng JavaScript phân tích độ trễ request; viết Python script gọi mock API và sử dụng Selenium/PyAutoGUI mô phỏng thao tác người dùng theo kịch bản nghiệp vụ.",
+    sumidaWms5:"Cấu hình Nginx phục vụ static files, request routing, load balancing và caching; điều chỉnh cấu hình bộ nhớ PostgreSQL và phát triển công cụ nội bộ hỗ trợ thao tác cơ sở dữ liệu.",
     sumidaFems:"FEMS: tham gia phát triển chức năng xử lý dữ liệu, dashboard theo dõi điện năng và chức năng tính toán chi phí điện.",
     haloviRole:"Kỹ sư thị giác máy tính (hợp đồng)",
     haloviText:"Tham gia dự án đếm hành khách trên tàu trong hợp đồng 5 tháng. YOLOv5 được sử dụng để phát hiện người; DeepSORT theo dõi nhiều đối tượng và duy trì ID qua các khung hình video. Không đưa ra tuyên bố về triển khai production hoặc chỉ số mô hình chưa được xác minh.",
@@ -342,7 +350,7 @@ function HomePage({ lang }) {
 function ExperiencePreview({ lang }) {
   const t=text[lang];
   const entries=[
-    {date:"02/2025 – 11/2026",kind:t.jobKind,role:t.sumidaRole,company:"Sumida",bullets:[t.sumidaWms,t.sumidaFems]},
+    {date:"02/2025 – 11/2026",kind:t.jobKind,role:t.sumidaRole,company:"Sumida",bullets:[t.sumidaWms,t.sumidaWms2,t.sumidaWms3,t.sumidaWms4,t.sumidaWms5,t.sumidaFems]},
     {date:"11/2023 – 03/2024",kind:t.haloviKind,role:t.haloviRole,company:"Halovi",bullets:[t.haloviText]}
   ];
   return <main id="main-content" className="inner-page page-section-page experience-page"><div className="container">
@@ -356,7 +364,7 @@ function ExperiencePreview({ lang }) {
     </div>
     <div className="experience-block-label earlier-label">{t.earlier}</div>
     <div className="history-grid">
-      <article className="history-card"><span className="history-date">09/2022 – 12/2024</span><span className="history-type">{t.freelanceType}</span><h3>{lang==="vi"?"Các dự án phần mềm theo từng hợp đồng":"Freelance Software Projects"}</h3><p>{t.freelanceText}</p><ul><li>{lang==="vi"?"Giám sát giao nhận tại siêu thị":"Supermarket Delivery Monitoring"} — YOLOv5 và DeepSORT.</li><li>{lang==="vi"?"Trích xuất dữ liệu hồ sơ kiểm định bằng OCR":"OCR-assisted data entry"} — hồ sơ kiểm định phương tiện và trang web Cảng Đà Nẵng.</li></ul></article>
+      <article className="history-card"><span className="history-date">09/2022 – 12/2024</span><span className="history-type">{t.freelanceType}</span><h3>{lang==="vi"?"Các dự án phần mềm theo từng hợp đồng":"Freelance Software Projects"}</h3><p>{t.freelanceText}</p><ul><li>{lang==="vi"?"Giám sát giao nhận tại siêu thị":"Supermarket Delivery Monitoring"} — YOLOv5 để phát hiện đối tượng và DeepSORT để theo dõi qua video.</li><li>{lang==="vi"?"Tự động hóa nhập liệu hồ sơ đăng kiểm":"Vehicle registration-book OCR automation"} — PaddleOCR trích xuất văn bản tiếng Việt; tách trường dữ liệu và dùng Selenium/PyAutoGUI hỗ trợ nhập liệu trên website Cảng Đà Nẵng.</li></ul></article>
       <article className="history-card"><span className="history-date">03/2024 – 08/2024</span><span className="history-type">{t.research}</span><h3>{t.uniRole}</h3><p className="history-company">{lang==="vi"?"Trường Đại học Sư phạm Kỹ thuật – Đại học Đà Nẵng":"The University of Technology and Education — The University of Danang"}</p><p>{t.uniText}</p></article>
       <article className="history-card"><span className="history-date">05/2022 – 07/2022</span><span className="history-type">{t.internship}</span><h3>{t.premoRole}</h3><p className="history-company">Premo Vietnam</p><p>{t.premoText}</p></article>
     </div>
