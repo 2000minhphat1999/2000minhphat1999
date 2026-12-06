@@ -2,9 +2,9 @@
 
 # Tran Viet Minh Phat
 
-### Python Backend Developer · Applied AI · Computer Vision
+### Python Backend Developer | Flask · FastAPI · PostgreSQL | Computer Vision & OCR
 
-Building Python applications, backend workflows and practical AI-assisted solutions.
+Developing Python applications, backend services and data-processing workflows.
 
 [**Portfolio Website**](https://2000minhphat1999-portfolio.vercel.app/) · [**Portfolio Source**](https://github.com/2000minhphat1999/2000minhphat1999/tree/main/portfolio) · [LinkedIn](https://www.linkedin.com/in/minhphat-ai/) · [Email](mailto:tranvietminhphat@gmail.com)
 
@@ -12,26 +12,27 @@ Building Python applications, backend workflows and practical AI-assisted soluti
 
 ---
 
-## About
+## Professional Profile
 
-I am a Python developer with experience contributing to enterprise software workflows and building project-based Computer Vision and OCR solutions.
+Python developer with experience in enterprise software projects and project-based Computer Vision and OCR development.
 
-My primary engineering direction is **Python Backend Development**: implementing application logic, working with relational databases, translating operational requirements into software features, debugging and testing.
+Primary focus: **Python Backend Development**, including requirements analysis, workflow modelling, business-rule implementation, relational database integration, functional testing and defect investigation.
 
-I also have applied project experience with **Computer Vision, object tracking and OCR**. I am interested in connecting these capabilities to backend applications when they solve a concrete business problem.
+Additional project experience includes object detection, multi-object tracking, image processing and OCR-based data extraction. These capabilities are presented within the scope of the projects in which they were applied.
 
-## Technical Focus
+## Technical Skills
 
-| Area | Technologies and experience |
+| Engineering area | Technologies / scope |
 |---|---|
-| Programming | Python, SQL, JavaScript |
-| Backend applications | Flask, FastAPI, REST APIs |
-| Data and persistence | PostgreSQL, SQLAlchemy, data validation |
-| Applied AI / Computer Vision | YOLOv5, DeepSORT, OCR, image processing |
-| Frontend | React, HTML, CSS, HTMX |
-| Engineering workflow | Linux, Git, debugging, feature testing |
+| Programming languages | Python, SQL, JavaScript |
+| Backend development | Flask, FastAPI, REST API implementation |
+| Database and ORM | PostgreSQL, SQLAlchemy, relational data modelling |
+| Computer Vision | YOLOv5, DeepSORT, object detection, object tracking |
+| Document processing | OCR, image preprocessing, structured data extraction |
+| Frontend integration | HTML, CSS, HTMX, React |
+| Development tools | Linux, Git, debugging, functional testing |
 
-**Experience context:** Flask, SQL and PostgreSQL were used in work/project contexts. FastAPI and SQLAlchemy are used in RackFlow, a personal project in development. YOLOv5, DeepSORT and OCR are described within their specific project scope; no unverified accuracy or production-performance metrics are claimed.
+**Technology context:** Flask, SQL and PostgreSQL were used in work and project contexts. FastAPI and SQLAlchemy are currently used in RackFlow, a personal project under development. YOLOv5, DeepSORT and OCR were applied in specific project engagements. No unverified production metrics or model-performance figures are claimed.
 
 ## Selected Projects
 
@@ -39,71 +40,78 @@ I also have applied project experience with **Computer Vision, object tracking a
 
 **Python Backend · Personal project · In development**
 
-A portfolio application modelling warehouse workflows and operational records.
+A software project for modelling warehouse operations and inventory workflows.
 
-- Backend services built with Python and FastAPI.
-- Flask-based application interface.
-- SQLAlchemy and PostgreSQL for persistence.
-- Focus on business rules, inventory workflows, data consistency and explicit state changes.
+- Implementing backend endpoints and application logic with Python and FastAPI.
+- Integrating SQLAlchemy with PostgreSQL for data persistence.
+- Developing a Flask-based user interface.
+- Structuring inventory operations, business rules and state transitions.
+- Focusing on data consistency and validation across warehouse workflows.
 
-[Open RackFlow case study](https://2000minhphat1999-portfolio.vercel.app/#project/rackflow)
+[View RackFlow case study](https://2000minhphat1999-portfolio.vercel.app/#project/rackflow)
 
 ### 2. Supermarket Delivery Monitoring
 
-**Applied AI · Computer Vision · Past project**
+**Computer Vision · Object Detection and Tracking · Past project**
 
-A video-based workflow for monitoring supermarket delivery activity.
+A video-processing workflow for monitoring delivery-related activities in a supermarket environment.
 
-- Used YOLOv5 for object detection.
-- Used DeepSORT for object tracking.
-- Focused on connecting frame-level detections into track-level activity.
+- Applied YOLOv5 to detect objects in video frames.
+- Applied DeepSORT to associate detections across consecutive frames.
+- Processed frame-level detections into object tracks for activity monitoring.
 
-[Open project case study](https://2000minhphat1999-portfolio.vercel.app/#project/supermarket)
+[View project case study](https://2000minhphat1999-portfolio.vercel.app/#project/supermarket)
 
-### 3. OCR-assisted Data Entry
+### 3. OCR-assisted Vehicle Inspection Data Entry
 
-**OCR · Image Processing · Automation · Past project**
+**OCR · Image Processing · Browser Automation · Past project**
 
-A document-processing workflow for vehicle-inspection records.
+A document-processing workflow for extracting information from vehicle-inspection records and entering the extracted data into a web system.
 
-- Applied image processing and OCR to extract information from paper records.
-- Used Selenium to automate data entry into the Da Nang Port website.
-- No field-level accuracy or time-saving figures are claimed without a verified evaluation set.
+- Applied image preprocessing and OCR to extract text from scanned or photographed paper records.
+- Converted extracted content into text data for subsequent processing.
+- Used Selenium to automate form entry on the Da Nang Port website.
 
-[Open project case study](https://2000minhphat1999-portfolio.vercel.app/#project/ocr)
+No field-level OCR accuracy or time-saving figures are stated because a verified evaluation dataset and measurements are not available.
+
+[View project case study](https://2000minhphat1999-portfolio.vercel.app/#project/ocr)
 
 ### 4. Fabric Defect Inspection
 
 **Computer Vision · Proposed experiment**
 
-A proposed direction for investigating visual inspection of fabric defects. Dataset selection, implementation, model training and evaluation are not yet claimed as completed in the public portfolio.
+A proposed project direction for evaluating image-based fabric defect inspection. Dataset selection, implementation, model training and quantitative evaluation are not represented as completed work.
 
-[Open project page](https://2000minhphat1999-portfolio.vercel.app/#project/fabric)
+[View project page](https://2000minhphat1999-portfolio.vercel.app/#project/fabric)
 
 ## Professional Experience
 
-### Sumida — Python / Enterprise Software Development
+### Sumida — Software Development (WMS / FEMS)
 
 **1 year 10 months**
 
-Contributed to WMS and FEMS software work.
+Contributed to software development activities related to warehouse management and factory energy management systems.
 
-- Analysed operational requirements and warehouse workflows.
-- Implemented application logic and software features.
-- Tested functions, investigated defects and supported trial deployment.
-- Contributed to FEMS data-processing functions, an electricity-monitoring dashboard and electricity-cost calculations.
+- Analysed operational requirements and translated workflow requirements into application functions.
+- Implemented and modified application logic for business workflows.
+- Worked with Python, Flask, SQL and PostgreSQL in application development tasks.
+- Tested application functions and investigated software defects.
+- Contributed to FEMS data-processing functions, an electricity-monitoring dashboard and electricity-cost calculation functions.
 
-### Halovi — Computer Vision Contract
+### Halovi — Computer Vision Developer (Contract)
 
 **Five-month contract**
 
-Worked on Computer Vision components within the scope of a fixed-term engagement.
+Worked on Computer Vision components within the scope of a fixed-term project engagement.
 
 ### Freelance Software Projects
 
-**09/2022 – 12/2024 · Project-based, intermittent engagements**
+**09/2022 – 12/2024 · Project-based engagements**
 
-Completed two main projects in separate engagements: supermarket delivery monitoring using Computer Vision, and OCR-assisted extraction of vehicle-inspection records.
+Completed two main projects across separate engagements:
+
+- Video-based supermarket delivery monitoring using object detection and tracking.
+- OCR-based extraction of vehicle-inspection record data, followed by browser-based form automation.
 
 ## Education
 
@@ -112,20 +120,20 @@ The University of Technology and Education — The University of Danang
 
 Co-author of *Building An IoT-Based Waste Management System for Hazardous Waste*, REC-ECIT 2023, pp. 193–198.
 
-## Career Interests
+## Target Roles
 
 - Python Backend Developer
-- Backend Engineer — business applications and workflow systems
-- Applied AI / Computer Vision Developer
-- Python Developer working on AI-integrated applications
+- Backend Developer — ERP, WMS and business applications
+- Python Developer — data-processing and workflow systems
+- Junior / Associate Computer Vision Developer
 
-I am especially interested in roles where reliable backend engineering, structured data and applied AI can be combined to solve practical business or manufacturing problems.
+Interested in engineering roles involving backend application development, relational data systems, operational workflows and applied Computer Vision.
 
 ---
 
 ## Portfolio
 
-Explore the bilingual portfolio for project details, scope, implementation notes, evidence and limitations:
+The bilingual portfolio contains further project descriptions, implementation details, scope and known limitations:
 
 **[2000minhphat1999-portfolio.vercel.app](https://2000minhphat1999-portfolio.vercel.app/)**
 
