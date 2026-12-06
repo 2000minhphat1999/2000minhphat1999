@@ -56,7 +56,7 @@ const text = {
     publication:"Co-author of “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, pp. 193–198.",
     award:"Student research recognition in 2022–2023, including a second prize at the Da Nang City Student Scientific Research Competition in 2022.",
     rackSummary:"A warehouse operations application focused on inbound receiving, inventory lookup, order lookup, stock reservation and traceable state changes.",
-    cvSummary:"A project-based freelance Computer Vision workflow using video to detect and track activity related to supermarket deliveries.",
+    cvSummary:"A desktop application for detecting delivered boxes in a designated area of a Japanese supermarket and notifying staff.",
     ocrSummary:"A project-based workflow for extracting information from vehicle-inspection documents and entering data into a website.",
     fabricSummary:"A Computer Vision prototype for fabric-defect inspection using object detection. The portfolio reports the model and evaluation scope without presenting it as a production inspection system.",
     rackProblem:"Warehouse workflows need consistent stock information and clear records of operational actions. RackFlow models these flows in a small ERP/WMS portfolio application.",
@@ -65,11 +65,9 @@ const text = {
     rackApproach:"Python services using FastAPI and Flask, SQLAlchemy and PostgreSQL. The project focuses on business rules, data persistence, workflow behaviour and explicit state changes.",
     rackEvidence:"The listed features define the current personal-project scope. The application is under development and is not deployed for a customer or production warehouse. No production KPI is claimed.",
     rackNext:"Complete and test the remaining outbound workflow, then evaluate AI-assisted operations with input validation, explicit operator confirmation and traceable events.",
-    cvProblem:"Support delivery monitoring by identifying and following relevant objects through video.",
-    cvRole:"Developed a video-processing workflow for supermarket delivery monitoring. YOLOv5 performed object detection, while DeepSORT associated detections across frames to maintain object tracks.",
-    cvEvidence:"Past freelance project delivered in a project-based engagement. No verified accuracy, throughput or time-saving metrics are claimed.",
-    cvNext:"For a reproducible demo, report detector precision/recall and representative failure cases; for tracking, document identity switches and occlusion behaviour.",
-    ocrProblem:"Reduce repetitive manual entry from paper vehicle-inspection records into the Da Nang Port website.",
+    cvProblem:"Detect delivered boxes in a designated supermarket area so staff can collect them.",
+    cvRole:["Built a desktop application using Python Kivy.","Trained a YOLOv5 object detection model to recognize delivery boxes.","Detected boxes in a designated area and notified supermarket staff to collect them."],
+        ocrProblem:"Reduce repetitive manual entry from paper vehicle-inspection records into the Da Nang Port website.",
     ocrRole:"Applied image preprocessing and PaddleOCR to extract Vietnamese text from vehicle-registration documents. A field-splitting step organized the extracted information; Selenium and PyAutoGUI were used to automate data entry on the Da Nang Port website.",
     ocrEvidence:"Past project-based freelance work. Document samples, field-level accuracy and time-saved measurements are not published as verified evidence here.",
     ocrNext:"For a reproducible demo, measure field-level exact match, correction rate and failure handling on labelled documents.",
@@ -78,7 +76,7 @@ const text = {
     fabricEvidence:"Prototype evaluation on the BDFD9 dataset covers nine Vietnamese defect classes. The best recorded run achieved mAP@0.5 of 0.831 and mAP@0.5:0.95 of 0.412. These are experimental model results, not evidence of production-line performance; results should be interpreted within the evaluated dataset and run configuration.",
     fabricNext:"Extend evaluation across controlled seeds and held-out samples, inspect per-class errors and document failure cases before considering deployment in an inspection workflow.",
     flow:"WORKFLOW MODEL · ILLUSTRATIVE", receive:"Receive stock", inventory:"Check inventory", reserve:"Reserve stock", trace:"Trace changes",
-    video:"Video frames", detection:"YOLOv5 detection", tracking:"DeepSORT tracking", tracks:"Track output",
+    video:"Video frames", detection:"YOLOv5 detection", tracking:"DeepSORT tracking", tracks:"Track output", area:"Designated area", notify:"Staff notification", collect:"Staff collection",
     document:"Document image", ocr:"Image processing / OCR", fields:"Extracted fields", entry:"Web entry",
     dataset:"Dataset", baseline:"Baseline", evaluation:"Evaluation", notFound:"This portfolio page could not be found.", homeAction:"Back to home",
     backTop:"Back to top", viDegree:"Degree classification: Good",
@@ -149,7 +147,7 @@ const text = {
     publication:"Đồng tác giả bài báo “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, trang 193–198.",
     award:"Thành tích nghiên cứu sinh viên năm 2022–2023, bao gồm giải Nhì Cuộc thi Sinh viên nghiên cứu khoa học TP. Đà Nẵng năm 2022.",
     rackSummary:"Ứng dụng vận hành kho tập trung vào nhập kho, tra cứu tồn, tra cứu đơn, giữ tồn và lịch sử thay đổi có thể truy vết.",
-    cvSummary:"Quy trình thị giác máy tính thực hiện theo dự án, sử dụng video để phát hiện và theo dõi hoạt động giao nhận tại siêu thị.",
+    cvSummary:"Ứng dụng desktop phát hiện thùng hàng được giao đến khu vực quy định của siêu thị Nhật và thông báo nhân viên đến lấy hàng.",
     ocrSummary:"Quy trình thực hiện theo dự án, trích xuất thông tin từ hồ sơ kiểm định phương tiện và nhập dữ liệu vào trang web.",
     fabricSummary:"Nguyên mẫu thị giác máy tính phát hiện lỗi bề mặt vải bằng mô hình object detection. Dự án có kết quả đánh giá trên tập dữ liệu, nhưng chưa phải hệ thống kiểm tra chất lượng triển khai tại nhà máy.",
     rackProblem:"Quy trình kho cần dữ liệu tồn nhất quán và lịch sử rõ ràng cho từng thao tác. RackFlow mô hình hóa các luồng này trong một ứng dụng ERP/WMS thuộc hồ sơ năng lực cá nhân.",
@@ -158,11 +156,9 @@ const text = {
     rackApproach:"Các dịch vụ Python sử dụng FastAPI, Flask, SQLAlchemy và PostgreSQL. Trọng tâm là quy tắc nghiệp vụ, lưu trữ dữ liệu, hành vi quy trình và thay đổi trạng thái rõ ràng.",
     rackEvidence:"Các tính năng được liệt kê xác định phạm vi hiện tại của dự án cá nhân. Ứng dụng vẫn đang phát triển, chưa triển khai cho khách hàng hoặc vận hành tại kho thực tế; không đưa ra KPI production.",
     rackNext:"Hoàn thiện và kiểm thử quy trình xuất kho còn lại; sau đó đánh giá chức năng hỗ trợ bằng AI với bước kiểm tra dữ liệu đầu vào, xác nhận rõ ràng của người vận hành và lịch sử thao tác có thể truy vết.",
-    cvProblem:"Hỗ trợ giám sát hoạt động giao nhận bằng cách nhận diện và theo dõi các đối tượng liên quan trong video.",
-    cvRole:"Phát triển quy trình xử lý video phục vụ giám sát giao nhận tại siêu thị. YOLOv5 thực hiện phát hiện đối tượng; DeepSORT liên kết các kết quả phát hiện qua nhiều khung hình để duy trì quỹ đạo theo dõi.",
-    cvEvidence:"Dự án tự do được thực hiện theo từng đợt. Chưa có bằng chứng xác minh về độ chính xác, tốc độ xử lý hoặc thời gian tiết kiệm nên không đưa ra các chỉ số này.",
-    cvNext:"Để có bản minh họa có thể tái lập, cần báo cáo độ chính xác (precision), độ bao phủ (recall) và các trường hợp lỗi; với theo dõi đối tượng, cần ghi nhận lỗi đổi định danh và hành vi khi đối tượng bị che khuất.",
-    ocrProblem:"Giảm thao tác nhập liệu lặp lại từ hồ sơ kiểm định phương tiện dạng giấy vào trang web Cảng Đà Nẵng.",
+    cvProblem:"Phát hiện thùng hàng được giao đến khu vực quy định để nhân viên siêu thị đến tiếp nhận.",
+    cvRole:["Phát triển ứng dụng desktop bằng Python Kivy.","Huấn luyện mô hình YOLOv5 Object Detection để nhận diện thùng hàng.","Phát hiện thùng hàng trong khu vực quy định và thông báo nhân viên đến lấy hàng."],
+        ocrProblem:"Giảm thao tác nhập liệu lặp lại từ hồ sơ kiểm định phương tiện dạng giấy vào trang web Cảng Đà Nẵng.",
     ocrRole:"Tiền xử lý ảnh và sử dụng PaddleOCR để trích xuất văn bản tiếng Việt từ sổ đăng kiểm. Thuật toán tách trường tổ chức dữ liệu trích xuất; Selenium và PyAutoGUI hỗ trợ tự động nhập dữ liệu lên website Cảng Đà Nẵng.",
     ocrEvidence:"Dự án tự do được thực hiện theo từng đợt. Chưa có bộ tài liệu mẫu, độ chính xác trích xuất theo từng trường hoặc số liệu thời gian tiết kiệm đã được xác minh để công bố.",
     ocrNext:"Để có bản minh họa có thể tái lập, cần đo tỷ lệ trích xuất khớp hoàn toàn ở từng trường, tỷ lệ phải sửa và khả năng xử lý lỗi trên bộ tài liệu đã được gán nhãn.",
@@ -171,7 +167,7 @@ const text = {
     fabricEvidence:"Nguyên mẫu được đánh giá trên tập dữ liệu BDFD9 với 9 lớp lỗi tiếng Việt. Lần chạy có kết quả tốt nhất ghi nhận mAP@0.5 = 0.831 và mAP@0.5:0.95 = 0.412. Đây là kết quả thực nghiệm trên tập dữ liệu và cấu hình đánh giá đã sử dụng, không đại diện cho hiệu năng kiểm tra trên dây chuyền sản xuất.",
     fabricNext:"Mở rộng đánh giá qua các seed và tập mẫu giữ lại, phân tích lỗi theo từng lớp và ghi nhận các trường hợp mô hình thất bại trước khi xem xét tích hợp vào quy trình kiểm tra chất lượng.",
     flow:"MÔ HÌNH QUY TRÌNH · MINH HỌA", receive:"Nhập kho", inventory:"Kiểm tra tồn", reserve:"Giữ tồn", trace:"Truy vết",
-    video:"Khung hình video", detection:"YOLOv5 phát hiện", tracking:"Theo dõi đối tượng bằng DeepSORT", tracks:"Kết quả theo dõi",
+    video:"Khung hình video", detection:"YOLOv5 phát hiện", tracking:"Theo dõi đối tượng bằng DeepSORT", tracks:"Kết quả theo dõi", area:"Khu vực tiếp nhận", notify:"Thông báo nhân viên", collect:"Nhân viên lấy hàng",
     document:"Ảnh tài liệu", ocr:"Xử lý ảnh / OCR", fields:"Trường thông tin", entry:"Nhập dữ liệu lên trang web",
     dataset:"Tập dữ liệu", baseline:"Mô hình cơ sở", evaluation:"Đánh giá", notFound:"Không tìm thấy trang này.", homeAction:"Về trang chủ",
     backTop:"Lên đầu trang", viDegree:"Xếp loại Khá",
@@ -193,7 +189,7 @@ const text = {
 
 const projects = [
   { slug:"rackflow", category:"backend", number:"01", title:"RackFlow — Mini ERP / WMS", status:"progress", tags:["Python","FastAPI","Flask","SQLAlchemy","PostgreSQL"], summaryKey:"rackSummary", fields:[["problem","rackProblem"],["role","rackRole"],["scope","rackScope"],["approach","rackApproach"],["evidence","rackEvidence"],["next","rackNext"]], flow:["receive","inventory","reserve","trace"] },
-  { slug:"supermarket", category:"ai", number:"02", title:"Supermarket Delivery Monitoring", status:"past", tags:["Python","YOLOv5","DeepSORT","Video tracking"], summaryKey:"cvSummary", fields:[["problem","cvProblem"],["role","cvRole"],["evidence","cvEvidence"],["next","cvNext"]], flow:["video","detection","tracking","tracks"] },
+  { slug:"supermarket", category:"ai", number:"02", title:"Japanese Supermarket — Delivery Box Detection", status:"past", tags:["Python","Kivy","YOLOv5","Object Detection"], summaryKey:"cvSummary", fields:[["problem","cvProblem"],["role","cvRole"]], flow:["area","detection","notify","collect"] },
   { slug:"ocr", category:"ai", number:"03", title:"OCR-assisted Vehicle Inspection Data Entry", status:"past", tags:["Python","PaddleOCR","Image processing","Selenium","PyAutoGUI"], summaryKey:"ocrSummary", fields:[["problem","ocrProblem"],["role","ocrRole"],["evidence","ocrEvidence"],["next","ocrNext"]], flow:["document","ocr","fields","entry"] },
   { slug:"fabric", category:"ai", number:"04", title:"Fabric Defect Inspection", status:"progress", tags:["Faster R-CNN","MobileNetV3-FPN","Object detection","BDFD9"], summaryKey:"fabricSummary", fields:[["problem","fabricProblem"],["approach","fabricApproach"],["evidence","fabricEvidence"],["next","fabricNext"]], flow:["dataset","baseline","evaluation"] }
 ];
@@ -278,7 +274,7 @@ function Flow({ project,lang }) {
 function displayProjectTitle(project,lang) {
   if(lang!=="vi") return project.title;
   const titles={
-    supermarket:"Giám sát giao nhận tại siêu thị",
+    supermarket:"Phát hiện thùng hàng tại siêu thị Nhật",
     ocr:"Trích xuất dữ liệu sổ đăng kiểm bằng OCR",
     fabric:"Kiểm tra lỗi bề mặt vải"
   };
@@ -550,7 +546,7 @@ function EducationSection({ lang }) {
       <div className="tag-list">{project.tags.map(tag=><span key={tag}>{displayTag(tag,lang)}</span>)}</div>
     </div>
     <Flow project={project} lang={lang}/>
-    <div className="case-grid">{project.fields.map(([label,key])=><article className={"case-panel case-"+label} key={key}><span>{labels[label]}</span><p>{t[key]}</p></article>)}</div>
+    <div className="case-grid">{project.fields.map(([label,key])=><article className={"case-panel case-"+label} key={key}><span>{labels[label]}</span>{Array.isArray(t[key])?<ul>{t[key].map((item,index)=><li key={index}>{item}</li>)}</ul>:<p>{t[key]}</p>}</article>)}</div>
     <div className="detail-footer"><span>{t.technologies}</span><div className="tag-list">{project.tags.map(tag=><span key={tag}>{displayTag(tag,lang)}</span>)}</div><a className="text-link" href="#projects">{t.viewAll}<Icon name="arrow" size={16}/></a></div>
   </div></main>;
 }
