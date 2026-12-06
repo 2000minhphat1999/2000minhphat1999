@@ -709,6 +709,8 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial
 .fabric-business-grid article>span{color:#b47758;font:9px var(--font-mono)}
 .fabric-business-grid h3{margin:18px 0 8px;color:#1e4032;font:500 19px/1.2 Georgia,"Times New Roman",serif}
 .fabric-business-grid p{margin:0;color:#68766c;font-size:11px;line-height:1.8}
+.case-panel ul{display:grid;gap:9px;margin:14px 0 0;padding-left:18px;color:#69766c;font-size:12px;line-height:1.8}
+.case-panel li{padding-left:2px}
 .fabric-business-caveat{
   margin:14px 0 0;padding-top:12px;border-top:1px solid #d1dacf;
   color:#798378;font-size:10px;line-height:1.8
