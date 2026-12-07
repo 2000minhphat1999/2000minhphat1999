@@ -786,9 +786,11 @@ function FabricBlog({ project,lang }) {
       </div>
       <div className="fabric-blog-metric-foot"><strong>{t.fabricBlogMetricName}</strong><span>{t.fabricBlogMetricNote}</span></div>
     </section>
-    <div className="fabric-blog-layout">
-      <aside className="fabric-blog-toc"><span>{t.fabricBlogToc}</span><nav>{sections.map(([id,num,title])=><a key={id} href={buildPortfolioAnchorHash("project/fabric","fabric-"+id)} onClick={event=>scrollToPortfolioAnchor(event,"project/fabric","fabric-"+id)}><i>{num}</i>{title}</a>)}</nav></aside>
-      <article className="fabric-blog-article">
+    <nav className="fabric-blog-toc" aria-label={t.fabricBlogToc}>
+      <span>{t.fabricBlogToc}</span>
+      <div className="fabric-blog-toc-grid">{sections.map(([id,num,title])=><a key={id} href={buildPortfolioAnchorHash("project/fabric","fabric-"+id)} onClick={event=>scrollToPortfolioAnchor(event,"project/fabric","fabric-"+id)}><i>{num}</i><span>{title}</span></a>)}</div>
+    </nav>
+    <article className="fabric-blog-article">
         <section className="fabric-blog-section" id="fabric-challenge"><div className="fabric-blog-section-kicker">01 / {stageLabels[0]}</div><h2>{sections[0][2]}</h2>{sections[0][3].map((p,i)=><p key={i}>{p}</p>)}</section>
         <FabricPipelineDiagram lang={lang} variant="workflow"/>
         <section className="fabric-blog-section" id="fabric-model"><div className="fabric-blog-section-kicker">02 / {stageLabels[1]}</div><h2>{sections[1][2]}</h2>{sections[1][3].map((p,i)=><p key={i}>{p}</p>)}
@@ -807,8 +809,7 @@ function FabricBlog({ project,lang }) {
         <section className="fabric-blog-section fabric-blog-next" id="fabric-next"><div className="fabric-blog-section-kicker">08 / {stageLabels[7]}</div><h2>{sections[7][2]}</h2>{sections[7][3].map((p,i)=><p key={i}>{p}</p>)}</section>
         <p className="fabric-blog-closing">{t.fabricBlogClosing}</p>
         <div className="fabric-blog-footer"><div><span>{t.technologies}</span><div className="tag-list">{project.tags.map(tag=><span key={tag}>{displayTag(tag,lang)}</span>)}</div></div><a className="text-link" href="#projects/ai">{t.back}<Icon name="arrow" size={16}/></a></div>
-      </article>
-    </div>
+    </article>
   </div></main>;
 }
 
