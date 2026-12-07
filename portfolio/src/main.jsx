@@ -281,7 +281,7 @@ const projects = [
   { slug:"rackflow", category:"backend", number:"01", title:"RackFlow — Mini ERP / WMS", status:"progress", tags:["Python","FastAPI","Flask","SQLAlchemy","PostgreSQL"], summaryKey:"rackSummary", fields:[["problem","rackProblem"],["role","rackRole"],["scope","rackScope"],["approach","rackApproach"],["evidence","rackEvidence"],["next","rackNext"]], flow:["receive","inventory","reserve","trace"] },
   { slug:"supermarket", category:"ai", number:"02", title:"Supermarket Delivery Monitoring", status:"past", tags:["Python","YOLOv5","DeepSORT","Video tracking"], summaryKey:"cvSummary", fields:[["problem","cvProblem"],["role","cvRole"],["evidence","cvEvidence"],["next","cvNext"]], flow:["video","detection","tracking","tracks"] },
   { slug:"ocr", category:"ai", number:"03", title:"OCR-assisted Data Entry", status:"past", tags:["Python","OCR","Image processing","Automation"], summaryKey:"ocrSummary", fields:[["problem","ocrProblem"],["role","ocrRole"],["evidence","ocrEvidence"],["next","ocrNext"]], flow:["document","ocr","fields","entry"] },
-  { slug:"fabric", category:"ai", number:"04", title:"Fabric Defect Inspection", status:"prototype", tags:["PyTorch","Faster R-CNN","MobileNetV3-FPN","Object Detection","Google Colab"], summaryKey:"fabricSummary", youtubeUrl:"https://youtu.be/EeHhlBqTyRw?si=dJXwI-KPHJgRVo5f", fields:[["problem","fabricProblem"],["role","fabricRole"],["scope","fabricScope"],["approach","fabricApproach"],["evidence","fabricEvidence"],["next","fabricNext"]], flow:["dataset","training","inference","evaluation"] }
+  { slug:"fabric", category:"ai", number:"04", title:"Fabric Defect Inspection", status:"prototype", tags:["PyTorch","Faster R-CNN","MobileNetV3-FPN","Object Detection","Google Colab"], summaryKey:"fabricSummary", youtubeUrl:"https://www.youtube.com/embed/EeHhlBqTyRw", fields:[["problem","fabricProblem"],["role","fabricRole"],["scope","fabricScope"],["approach","fabricApproach"],["evidence","fabricEvidence"],["next","fabricNext"]], flow:["dataset","training","inference","evaluation"] }
 ];
 
 function Icon({ name, size=18 }) {
@@ -616,7 +616,7 @@ function ContactSection({ lang }) {
       const routeIndex=parts.findIndex(part=>part==="embed"||part==="shorts");
       id=url.searchParams.get("v")||(routeIndex>=0?parts[routeIndex+1]||"":"");
     }
-    return /^[A-Za-z0-9_-]{11}$/.test(id)?`https://www.youtube-nocookie.com/embed/${id}`:"";
+    return /^[A-Za-z0-9_-]{11}$/.test(id)?`https://www.youtube.com/embed/${id}`:"";
   } catch {
     return "";
   }
@@ -626,7 +626,7 @@ function YouTubeShowcase({ url,lang }) {
   const embedUrl=getYouTubeEmbedUrl(url);
   return <section className="video-showcase" aria-label={t.videoShowcaseTitle}>
     <div className="video-showcase-heading"><span>{t.videoShowcaseLabel}</span><h2>{t.videoShowcaseTitle}</h2></div>
-    {embedUrl?<div className="video-frame"><iframe src={embedUrl} title={t.videoFrameTitle} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/></div>:<div className="video-placeholder"><span className="video-placeholder-mark">YT</span><div><strong>{t.videoPlaceholderTitle}</strong><p>{t.videoPlaceholderText}</p></div></div>}
+    {embedUrl?<div className="video-frame"><iframe src={embedUrl} title={t.videoFrameTitle} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="origin" allowFullScreen/></div>:<div className="video-placeholder"><span className="video-placeholder-mark">YT</span><div><strong>{t.videoPlaceholderTitle}</strong><p>{t.videoPlaceholderText}</p></div></div>}
   </section>;
 }
 
