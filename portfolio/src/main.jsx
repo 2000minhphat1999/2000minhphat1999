@@ -67,7 +67,7 @@ const text = {
     premoText:"Used Python to collect performance data from industrial sensors over Modbus RTU and took part in analysing assembly processes.",
     freelanceType:"Independent software projects", research:"Research & education", internship:"Engineering internship",
     degree:"B.Eng. in Mechatronics Engineering Technology",
-    publication:"Co-author of “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, pp. 193–198.",
+    publication:"First author of the conference paper “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, pp. 193–198.",
     award:"Encouragement Prize, Student Science and Technology Awards at Higher Education Institutions (2023); Second Prize, Da Nang City Student Scientific Research Competition (2022).",
     rackSummary:"A personal ERP/WMS project built around receiving stock, checking inventory, reserving items and keeping a clear history of warehouse activity.",
     cvSummary:"A Computer Vision project that detects and tracks delivery-related activity from supermarket video.",
@@ -136,7 +136,7 @@ const text = {
     projectAiNav:"Computer Vision · OCR", projectBackendNav:"Python · ERP / WMS",
     aboutWho:"WHO I AM", aboutJourney:"02 / MY JOURNEY", aboutMindset:"03 / PROFESSIONAL MINDSET", aboutBring:"04 / WHAT I BRING", aboutDirection:"05 / CAREER DIRECTION",
     areaMechatronics:"MECHATRONICS", areaIndustrialData:"INDUSTRIAL DATA", areaWmsFems:"WMS & FEMS", areaPython:"PYTHON", areaVision:"COMPUTER VISION & OCR",
-    jobKind:"EMPLOYMENT", haloviKind:"5-month contract", researchLabel:"RESEARCH", notFoundLabel:"404 / NOT FOUND", notFoundTitle:"Oops.",
+    jobKind:"EMPLOYMENT", haloviKind:"5-month contract", researchLabel:"RESEARCH & PUBLICATION", notFoundLabel:"404 / NOT FOUND", notFoundTitle:"Oops.",
     pageRenderError:"PAGE RENDER ERROR", reloadPage:"Reload page", backHome:"Back to home",
     footerStack:"PYTHON APPLICATIONS · ERP / WMS", githubLabel:"GITHUB"
   },
@@ -202,7 +202,7 @@ const text = {
     premoText:"Sử dụng Python để thu thập dữ liệu hiệu suất từ cảm biến công nghiệp qua Modbus RTU, đồng thời tham gia phân tích quy trình lắp ráp.",
     freelanceType:"Dự án phần mềm độc lập", research:"Nghiên cứu & giáo dục", internship:"Thực tập kỹ thuật",
     degree:"Kỹ sư Công nghệ Kỹ thuật Cơ điện tử",
-    publication:"Đồng tác giả bài báo “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, trang 193–198.",
+    publication:"Tác giả chính bài báo khoa học “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, trang 193–198.",
     award:"Giải Khuyến khích Giải thưởng Khoa học và Công nghệ sinh viên tại các cơ sở giáo dục đại học (2023); Giải Nhì Cuộc thi Nghiên cứu khoa học sinh viên TP. Đà Nẵng (2022).",
     rackSummary:"Dự án ERP/WMS cá nhân tập trung vào nhập kho, tra cứu tồn, giữ hàng và lưu lại lịch sử hoạt động kho.",
     cvSummary:"Ứng dụng Computer Vision phát hiện và theo dõi hoạt động giao nhận từ video tại siêu thị.",
@@ -271,7 +271,7 @@ const text = {
     projectAiNav:"Thị giác máy tính · OCR", projectBackendNav:"Python · ERP / WMS",
     aboutWho:"GIỚI THIỆU BẢN THÂN", aboutJourney:"02 / HÀNH TRÌNH CHUYÊN MÔN", aboutMindset:"03 / TƯ DUY NGHỀ NGHIỆP", aboutBring:"04 / GIÁ TRỊ TÔI MANG LẠI", aboutDirection:"05 / ĐỊNH HƯỚNG NGHỀ NGHIỆP",
     areaMechatronics:"CƠ ĐIỆN TỬ", areaIndustrialData:"DỮ LIỆU THIẾT BỊ", areaWmsFems:"WMS & FEMS", areaPython:"PYTHON", areaVision:"THỊ GIÁC MÁY TÍNH & OCR",
-    jobKind:"CÔNG VIỆC CHÍNH THỨC", haloviKind:"Hợp đồng 5 tháng", researchLabel:"NGHIÊN CỨU", notFoundLabel:"404 / KHÔNG TÌM THẤY", notFoundTitle:"Rất tiếc.",
+    jobKind:"CÔNG VIỆC CHÍNH THỨC", haloviKind:"Hợp đồng 5 tháng", researchLabel:"NGHIÊN CỨU & CÔNG BỐ", notFoundLabel:"404 / KHÔNG TÌM THẤY", notFoundTitle:"Rất tiếc.",
     pageRenderError:"LỖI HIỂN THỊ TRANG", reloadPage:"Tải lại trang", backHome:"Về trang chủ",
     footerStack:"ỨNG DỤNG PYTHON · ERP / WMS", githubLabel:"GITHUB"
   }
@@ -503,6 +503,14 @@ function ExperiencePreview({ lang }) {
         <div className="timeline-body"><h3>{entry.role}</h3><div className="timeline-company">{entry.company}</div><ul>{entry.bullets.map((line,i)=><li key={i}>{line}</li>)}</ul></div>
       </article>)}
     </div>
+    <section className="experience-publication" aria-labelledby="experience-publication-title">
+      <div className="experience-block-label">{lang==="vi"?"NGHIÊN CỨU KHOA HỌC & CÔNG BỐ":"RESEARCH & SCIENTIFIC PUBLICATIONS"}</div>
+      <article className="history-card">
+        <span className="history-type">{lang==="vi"?"TÁC GIẢ CHÍNH · BÀI BÁO HỘI NGHỊ":"FIRST AUTHOR · CONFERENCE PAPER"}</span>
+        <h3 id="experience-publication-title">Building An IoT-Based Waste Management System for Hazardous Waste</h3>
+        <p>{lang==="vi"?"Công bố tại REC-ECIT 2023, trang 193–198.":"Published in REC-ECIT 2023, pp. 193–198."}</p>
+      </article>
+    </section>
     <div className="experience-block-label earlier-label">{t.earlier}</div>
     <div className="history-grid">
       <article className="history-card"><span className="history-date">09/2022 – 12/2024</span><span className="history-type">{t.freelanceType}</span><h3>{lang==="vi"?"Các dự án phần mềm theo từng hợp đồng":"Freelance Software Projects"}</h3><p>{t.freelanceText}</p><ul><li>{lang==="vi"?"Giám sát giao nhận tại siêu thị":"Supermarket Delivery Monitoring"} — YOLOv5 và DeepSORT.</li><li>{lang==="vi"?"Trích xuất dữ liệu hồ sơ kiểm định bằng OCR":"OCR-assisted data entry"} — hồ sơ kiểm định phương tiện và trang web Cảng Đà Nẵng.</li></ul></article>
