@@ -67,7 +67,7 @@ const text = {
     premoText:"Used Python to collect performance data from industrial sensors over Modbus RTU and took part in analysing assembly processes.",
     freelanceType:"Independent software projects", research:"Research & education", internship:"Engineering internship",
     degree:"B.Eng. in Mechatronics Engineering Technology",
-    publication:"Co-author of “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, pp. 193–198.",
+    publication:"First author of the conference paper “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, pp. 193–198.",
     award:"Encouragement Prize, Student Science and Technology Awards at Higher Education Institutions (2023); Second Prize, Da Nang City Student Scientific Research Competition (2022).",
     rackSummary:"A personal ERP/WMS project built around receiving stock, checking inventory, reserving items and keeping a clear history of warehouse activity.",
     cvSummary:"A Computer Vision project that detects and tracks delivery-related activity from supermarket video.",
@@ -88,44 +88,44 @@ const text = {
     ocrEvidence:"The workflow connects document capture, text extraction, field handling and browser-based data entry.",
     ocrNext:"Add a review step for uncertain fields and evaluate field-level extraction accuracy on a labelled document set.",
     fabricProblem:"Locate visible fabric defects in an image and identify the corresponding defect category.",
-    fabricRole:"I developed the experiment from model selection and dataset preparation through training, validation and an image-inference interface.",
-    fabricScope:"Upload a fabric image and receive predicted bounding boxes, one of nine Vietnamese defect labels, a raw model score (0–1) and JSON output.",
-    fabricApproach:"Faster R-CNN with a MobileNetV3-FPN backbone, trained on Google Colab with a T4 GPU. I used repeatable validation runs with multiple random seeds.",
-    fabricEvidence:"E1 validation mAP50–95 across three seeds: 0.412, 0.412 and 0.426. The interface returns a raw model score; score calibration and evaluation on independent fabric sources are the next steps.",
-    fabricNext:"Evaluate the model on independent fabric images, review precision and recall by defect class, and assess score calibration.",
+    fabricRole:"Built the computer-vision prototype across model selection, dataset preparation, training experiments, evaluation and a Flask-based image-inference interface.",
+    fabricScope:"An operator uploads a fabric image and reviews predicted defect locations, one of nine Vietnamese labels and structured detection output. The current scope is single-image assistance, not automated production-line inspection.",
+    fabricApproach:"Faster R-CNN with a MobileNetV3-Large FPN backbone, implemented with PyTorch/Torchvision. The project includes GPU-based baseline experiments and a later CPU-only training and inference iteration for the web demo.",
+    fabricEvidence:"The latest prototype runs inference on CPU. Its post-processing separates defect-presence scoring from defect-class selection and suppresses overlapping boxes. Internal review found remaining misses on very thin and very small defects. The reviewed sample was used during development, so it is diagnostic evidence—not an independent accuracy benchmark.",
+    fabricNext:"Evaluate on a new, untouched set of close-up fabric samples, especially thin pulled-yarn marks and tiny holes or dots. Then review class-wise precision/recall, threshold behaviour and high-resolution or tiled inference.",
     fabricBlogKicker:"ENGINEERING NOTES · COMPUTER VISION",
-    fabricBlogLead:"An engineering case study of a fabric-surface detector: problem formulation, architecture, dataset composition, experiment evidence, inference interface, failure modes and the boundary between a working prototype and an operational inspection system.",
+    fabricBlogLead:"A practical case study of a fabric-defect inspection prototype: the inspection problem, detection architecture, data and evaluation approach, operator-facing interface, known failure cases and the additional validation required before production use.",
     fabricImageAlt:"Illustration of textile surfaces with different weave textures and example fabric irregularities.",
     fabricImageCaption:"A visual introduction to the fabric-inspection problem.",
     fabricBlogToc:"IN THIS ARTICLE",
     fabricBlogChallengeTitle:"Problem formulation and inspection requirements",
-    fabricBlogChallengeP1:"The target is not image-level classification. A useful inspection result must answer three questions: whether a defect is visible, where it is located, and which defect category best describes it. Object detection is therefore a better fit than assigning one label to the entire image. The output is designed to support human review, not to make an autonomous quality decision.",
-    fabricBlogChallengeP2:"The engineering objective is a complete path from a submitted fabric image to inspectable detections: validate the input, run the detector, map outputs to image coordinates and class labels, then expose them as an overlay and structured JSON. The demonstrated scope is single-image inference; continuous line inspection, camera integration and production throughput are outside the current evidence.",
+    fabricBlogChallengeP1:"For a fabric inspection workflow, identifying that an image contains a defect is not enough. The reviewer also needs to know where the defect is and which category it may belong to. This prototype therefore uses object detection to return locations and defect labels, rather than assigning one label to the whole image. Its purpose is to support an operator's review—not to make an autonomous quality decision.",
+    fabricBlogChallengeP2:"The demonstrated workflow is deliberately bounded: validate an uploaded image, run the detector, map predictions to image coordinates and defect labels, then return an annotated image and structured output. This gives a reviewer evidence to inspect. Continuous conveyor-belt inspection, industrial camera integration and production throughput have not been demonstrated.",
     fabricBlogModelTitle:"Architecture selection and design rationale",
     fabricBlogModelP1:"The detector uses Faster R-CNN with a MobileNetV3-Large FPN backbone. MobileNetV3 extracts visual features; the Feature Pyramid Network combines feature maps at multiple scales; the Region Proposal Network generates candidate regions; and the RoI heads classify proposals and refine their boxes. Multi-scale features are relevant because visible defects can occupy different areas in an image.",
-    fabricBlogModelP2:"This is a two-stage detector choice, not a claim that it is universally better than a one-stage model. The Torchvision implementation could be trained and inspected in the available Colab/T4 environment. A fair comparison with YOLO would require identical data splits, resolution, augmentation, training budget, hardware and evaluation protocol; that benchmark is not claimed here.",
+    fabricBlogModelP2:"This is a two-stage detector choice, not a claim that it is universally better than a one-stage model. The project combines a GPU-trained baseline with a later CPU-only iteration. The data pipeline uses shared defect labels across sources and targeted image augmentation; for example, a 90-degree rotation also swaps horizontal-stripe and vertical-stripe labels so annotations remain consistent. A fair comparison with another detector would require identical data splits, resolution, augmentation, training budget, hardware and evaluation protocol; that benchmark is not claimed here.",
     fabricBlogSetupTitle:"Dataset composition and experiment protocol",
     fabricBlogSetupP1:"The dataset contains 1,088 images: 726 training, 220 validation and 142 test images. Its annotations contain 1,388 bounding boxes across nine defect classes. These counts describe dataset size; they do not establish class balance, adequate support for every class, or source-level independence by fabric roll, production batch or capture session.",
-    fabricBlogSetupP2:"Training and validation were run on Google Colab with a T4 GPU. E1 was recorded across three random seeds, with validation mAP50–95 values of 0.412, 0.412 and 0.426. The narrow spread is an internal stability signal, not proof of generalization to new suppliers, factories, cameras or lighting. Full run manifests, checkpoints and environment details are not published, so independent reproduction is not asserted.",
+    fabricBlogSetupP2:"The earlier E1 GPU experiment was recorded across three random seeds, with validation mAP50–95 values of 0.412, 0.412 and 0.426. These figures belong to that E1 experiment—not the later CPU iteration—and indicate consistency across those runs only. They do not establish performance on new suppliers, factories, cameras or lighting. Full run manifests and checkpoints are not included in this public case study, so independent reproduction is not claimed.",
     fabricBlogInterfaceTitle:"Inference interface and application boundary",
-    fabricBlogInterfaceP1:"The Flask demo provides a human-inspectable wrapper around image inference. A user uploads a supported image; the application validates the file, runs the detector and returns an annotated image with predicted boxes, one of nine Vietnamese labels, raw confidence scores and JSON output. The result remains inspectable rather than being hidden behind a single pass/fail label.",
+    fabricBlogInterfaceP1:"The Flask demo provides a human-inspectable wrapper around single-image inference. A user uploads a supported image; the application validates the file, runs the detector and returns an annotated image with predicted boxes, one of nine Vietnamese labels and structured output. The latest demo runs inference on CPU. Detection post-processing estimates whether a region contains any defect before selecting its most likely defect class, helping avoid confidence being split across several defect labels. The output is intended for human review, not an autonomous quality decision.",
     fabricBlogInterfaceP2:"This demonstrates an inference path, not a complete factory integration. There is no verified evidence for concurrent-user capacity, sustained requests per minute, production-load latency, model-serving isolation, authentication/authorization, audit retention, camera ingestion or ERP/MES/QMS integration. These are separate requirements, not properties implied by a successful demo.",
     fabricBlogLimitsTitle:"Limitations, operational risks and evidence quality",
-    fabricBlogLimitsP1:"The main limitation is external validity. Validation uses the development dataset; performance on unseen suppliers, fabric structures, defect prevalence, camera optics, motion blur and illumination remains unknown. Aggregate mAP needs per-class precision/recall, confusion patterns, object-size slices and reviewed false-positive/false-negative examples.",
-    fabricBlogLimitsP2:"The E1 values are reported from the experiment record available for this project; full checkpoints, configuration snapshots and run logs are not part of the public portfolio. They should be read as reported experiment evidence, not an independently reproduced benchmark. The prototype has not completed a factory pilot, production acceptance test or measured cost/throughput study.",
+    fabricBlogLimitsP1:"The main limitation is external validity and defect scale. Very thin pulled-yarn marks and tiny holes or dots remain difficult to detect, while the public training images and close-up user images differ in capture distance, background and lighting. A small sample reviewed repeatedly during development is useful for diagnosing failure modes, but it is not an independent estimate of real-world accuracy. Performance on unseen fabric sources, cameras and lighting therefore remains unknown.",
+    fabricBlogLimitsP2:"The E1 figures are taken from the project's experiment records; full checkpoints, configuration snapshots and run logs are not part of this public case study. They should be read as reported development results, not an independently reproduced benchmark. The prototype has not completed a factory pilot, production acceptance test or measured cost/throughput study.",
     fabricBlogNextTitle:"Validation plan before operational use",
     fabricBlogNextP1:"The next experiment should freeze a dataset manifest and split policy, audit source-level leakage, publish class-wise counts and compare models under a fixed compute budget. Evaluation should include mAP at defined IoU thresholds, per-class precision/recall, recall at an agreed false-positive rate, and error review stratified by defect size and image condition.",
     fabricBlogNextP2:"An operational pilot needs its own acceptance protocol: representative images from the target line, a human-labelled reference set, a pre-agreed false-negative tolerance, latency and throughput targets, input-drift monitoring, versioned model artifacts, traceable review decisions and a rollback path. Production integration should only be considered after those gates pass.",
-    fabricBlogMetricsLabel:"DATASET & E1 VALIDATION SNAPSHOT",
+    fabricBlogMetricsLabel:"DATASET & EARLIER E1 EXPERIMENT",
     fabricBlogMetricName:"mAP50–95",
-    fabricBlogMetricNote:"Validation split · three recorded random-seed runs",
+    fabricBlogMetricNote:"Earlier GPU baseline · validation split · three recorded seeds",
     fabricBlogTechTitle:"Experiment setup",
     fabricBlogTechModel:"Detector",
     fabricBlogTechBackbone:"Backbone",
     fabricBlogTechRuntime:"Training environment",
     fabricBlogTechTask:"Task",
     fabricBlogTaskValue:"Object detection · bounding boxes",
-    fabricBlogClosing:"The current result is a bounded computer-vision prototype with a working image-inference interface and encouraging internal validation consistency. It is not evidence of production accuracy, factory readiness or measured financial return.",
+    fabricBlogClosing:"The current result is a bounded computer-vision prototype: a Flask image-inference interface, a Faster R-CNN detector and a CPU-only iteration with targeted post-processing. Thin and tiny defects remain open failure cases, and independent evaluation is still required. This is not evidence of production accuracy or factory readiness.",
     flow:"WORKFLOW MODEL · ILLUSTRATIVE", receive:"Receive stock", inventory:"Check inventory", reserve:"Reserve stock", trace:"Trace changes",
     video:"Video frames", detection:"YOLOv5 detection", tracking:"DeepSORT tracking", tracks:"Track output",
     document:"Document image", ocr:"Image processing / OCR", fields:"Extracted fields", entry:"Web entry",
@@ -136,7 +136,7 @@ const text = {
     projectAiNav:"Computer Vision · OCR", projectBackendNav:"Python · ERP / WMS",
     aboutWho:"WHO I AM", aboutJourney:"02 / MY JOURNEY", aboutMindset:"03 / PROFESSIONAL MINDSET", aboutBring:"04 / WHAT I BRING", aboutDirection:"05 / CAREER DIRECTION",
     areaMechatronics:"MECHATRONICS", areaIndustrialData:"INDUSTRIAL DATA", areaWmsFems:"WMS & FEMS", areaPython:"PYTHON", areaVision:"COMPUTER VISION & OCR",
-    jobKind:"EMPLOYMENT", haloviKind:"5-month contract", researchLabel:"RESEARCH", notFoundLabel:"404 / NOT FOUND", notFoundTitle:"Oops.",
+    jobKind:"EMPLOYMENT", haloviKind:"5-month contract", researchLabel:"RESEARCH & PUBLICATION", notFoundLabel:"404 / NOT FOUND", notFoundTitle:"Oops.",
     pageRenderError:"PAGE RENDER ERROR", reloadPage:"Reload page", backHome:"Back to home",
     footerStack:"PYTHON APPLICATIONS · ERP / WMS", githubLabel:"GITHUB"
   },
@@ -202,7 +202,7 @@ const text = {
     premoText:"Sử dụng Python để thu thập dữ liệu hiệu suất từ cảm biến công nghiệp qua Modbus RTU, đồng thời tham gia phân tích quy trình lắp ráp.",
     freelanceType:"Dự án phần mềm độc lập", research:"Nghiên cứu & giáo dục", internship:"Thực tập kỹ thuật",
     degree:"Kỹ sư Công nghệ Kỹ thuật Cơ điện tử",
-    publication:"Đồng tác giả bài báo “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, trang 193–198.",
+    publication:"Tác giả chính bài báo khoa học “Building An IoT-Based Waste Management System for Hazardous Waste,” REC-ECIT 2023, trang 193–198.",
     award:"Giải Khuyến khích Giải thưởng Khoa học và Công nghệ sinh viên tại các cơ sở giáo dục đại học (2023); Giải Nhì Cuộc thi Nghiên cứu khoa học sinh viên TP. Đà Nẵng (2022).",
     rackSummary:"Dự án ERP/WMS cá nhân tập trung vào nhập kho, tra cứu tồn, giữ hàng và lưu lại lịch sử hoạt động kho.",
     cvSummary:"Ứng dụng Computer Vision phát hiện và theo dõi hoạt động giao nhận từ video tại siêu thị.",
@@ -223,44 +223,44 @@ const text = {
     ocrEvidence:"Quy trình kết nối xử lý ảnh tài liệu, trích xuất văn bản, tách trường dữ liệu và tự động nhập liệu qua trình duyệt.",
     ocrNext:"Bổ sung bước rà soát các trường dữ liệu chưa rõ ràng và đánh giá độ chính xác trích xuất trên tập tài liệu đã gán nhãn.",
     fabricProblem:"Định vị các lỗi nhìn thấy trên bề mặt vải và xác định nhóm lỗi tương ứng từ ảnh đầu vào.",
-    fabricRole:"Tôi phát triển thử nghiệm từ lựa chọn mô hình, chuẩn bị dữ liệu, huấn luyện, validation đến giao diện suy luận ảnh.",
-    fabricScope:"Tải ảnh vải lên và nhận về bounding box dự đoán, một trong chín nhãn lỗi tiếng Việt, model score (0–1) và dữ liệu JSON.",
-    fabricApproach:"Sử dụng Faster R-CNN với backbone MobileNetV3-FPN, huấn luyện trên Google Colab với GPU T4. Thử nghiệm E1 được đánh giá qua nhiều random seed để so sánh kết quả.",
-    fabricEvidence:"mAP50–95 trên tập validation E1 qua ba seed: 0.412, 0.412 và 0.426. Giao diện trả về raw model score; các bước tiếp theo là hiệu chuẩn score và đánh giá trên nguồn ảnh vải độc lập.",
-    fabricNext:"Đánh giá mô hình trên ảnh vải độc lập, xem xét precision/recall theo từng lớp lỗi và kiểm tra hiệu chuẩn score.",
+    fabricRole:"Phát triển prototype Computer Vision từ lựa chọn mô hình, chuẩn bị dữ liệu, thực nghiệm huấn luyện, đánh giá đến xây dựng giao diện suy luận ảnh bằng Flask.",
+    fabricScope:"Người vận hành tải ảnh vải lên để xem vị trí lỗi dự đoán, một trong chín nhãn lỗi tiếng Việt và dữ liệu kết quả có cấu trúc. Phạm vi hiện tại là hỗ trợ kiểm tra từng ảnh, chưa phải hệ thống tự động kiểm tra dây chuyền.",
+    fabricApproach:"Sử dụng Faster R-CNN với backbone MobileNetV3-Large FPN trên PyTorch/Torchvision. Dự án có các thử nghiệm nền bằng GPU và một giai đoạn cải tiến sau đó huấn luyện, suy luận hoàn toàn trên CPU cho demo web.",
+    fabricEvidence:"Prototype mới nhất chạy suy luận trên CPU. Bước hậu xử lý tách điểm xác định vùng có lỗi khỏi bước chọn loại lỗi, sau đó loại bỏ các bounding box chồng lặp. Kiểm tra nội bộ vẫn ghi nhận trường hợp bỏ sót vệt sợi rất mảnh và lỗi rất nhỏ. Bộ ảnh kiểm tra đã được dùng trong quá trình phát triển nên chỉ có giá trị chẩn đoán, không phải benchmark độc lập để công bố độ chính xác tổng quát.",
+    fabricNext:"Đánh giá trên bộ ảnh vải chụp gần mới hoàn toàn chưa dùng, tập trung vào vệt sợi kéo mảnh, lỗ và chấm nhỏ. Tiếp theo là xem precision/recall từng lớp, hành vi theo ngưỡng và thử suy luận độ phân giải cao hoặc chia ảnh thành ô.",
     fabricBlogKicker:"GHI CHÚ KỸ THUẬT · COMPUTER VISION",
-    fabricBlogLead:"Hồ sơ kỹ thuật về hệ thống phát hiện lỗi bề mặt vải: xác định bài toán, lựa chọn kiến trúc, cấu trúc dữ liệu, bằng chứng thực nghiệm, giao diện suy luận, phân tích lỗi và ranh giới giữa prototype hoạt động với hệ thống kiểm tra vận hành.",
+    fabricBlogLead:"Case study về prototype phát hiện lỗi vải: bài toán kiểm tra, kiến trúc nhận diện, dữ liệu và phương pháp đánh giá, giao diện hỗ trợ người vận hành, các trường hợp còn bỏ sót và những bước cần hoàn thành trước khi triển khai thực tế.",
     fabricImageAlt:"Hình minh họa các bề mặt vải với kết cấu dệt khác nhau và một số dạng bất thường trên sợi vải.",
     fabricImageCaption:"Hình ảnh giới thiệu bối cảnh của bài toán kiểm tra bề mặt vải.",
     fabricBlogToc:"NỘI DUNG BÀI VIẾT",
     fabricBlogChallengeTitle:"Xác định bài toán và yêu cầu kiểm tra",
-    fabricBlogChallengeP1:"Mục tiêu không phải phân loại toàn bộ ảnh thành một nhãn duy nhất. Một kết quả kiểm tra có ích cần trả lời ba câu hỏi: có phát hiện được lỗi hay không, lỗi nằm ở đâu và vùng đó thuộc nhóm lỗi nào. Vì vậy, object detection phù hợp hơn image classification trong phạm vi bài toán này. Đầu ra được thiết kế để hỗ trợ con người rà soát, không tự đưa ra quyết định chất lượng.",
-    fabricBlogChallengeP2:"Mục tiêu kỹ thuật là xây dựng luồng từ ảnh vải đầu vào đến kết quả có thể kiểm tra: xác thực tệp, chạy detector, chuyển đầu ra mô hình thành tọa độ ảnh và nhãn lớp, sau đó hiển thị bằng bounding box và JSON. Phạm vi đã thể hiện là suy luận từng ảnh; kiểm tra liên tục trên dây chuyền, tích hợp camera và năng lực xử lý production chưa được chứng minh.",
+    fabricBlogChallengeP1:"Trong quy trình kiểm tra vải, chỉ biết một ảnh có lỗi là chưa đủ. Người kiểm tra còn cần biết lỗi nằm ở đâu và có thể thuộc nhóm nào. Vì vậy, prototype sử dụng object detection để trả về vị trí và nhãn lỗi, thay vì gán một nhãn duy nhất cho toàn bộ ảnh. Mục đích là hỗ trợ người vận hành rà soát, không tự động đưa ra quyết định chất lượng.",
+    fabricBlogChallengeP2:"Luồng đã thực hiện có phạm vi rõ ràng: xác thực ảnh tải lên, chạy detector, chuyển dự đoán thành tọa độ ảnh và nhãn lỗi, sau đó trả về ảnh có bounding box cùng dữ liệu có cấu trúc. Kết quả giúp người kiểm tra có cơ sở để rà soát. Việc kiểm tra liên tục trên băng chuyền, tích hợp camera công nghiệp và năng lực xử lý production chưa được chứng minh.",
     fabricBlogModelTitle:"Lựa chọn kiến trúc và cơ sở thiết kế",
     fabricBlogModelP1:"Mô hình sử dụng Faster R-CNN với backbone MobileNetV3-Large FPN. MobileNetV3 trích xuất đặc trưng; Feature Pyramid Network kết hợp feature map ở nhiều tỷ lệ; Region Proposal Network tạo vùng ứng viên; RoI heads phân loại vùng đề xuất và tinh chỉnh bounding box. Đặc trưng đa tỷ lệ có ý nghĩa vì vùng lỗi quan sát được có thể có kích thước khác nhau.",
-    fabricBlogModelP2:"Đây là lựa chọn detector hai giai đoạn, không phải khẳng định nó luôn tốt hơn mô hình một giai đoạn. Implementation của Torchvision có thể được huấn luyện và quan sát trong môi trường Colab/T4 hiện có. Muốn so sánh công bằng với YOLO hoặc detector khác phải giữ cùng data split, độ phân giải, augmentation, ngân sách huấn luyện, phần cứng và giao thức đánh giá; dự án chưa tuyên bố đã hoàn thành benchmark như vậy.",
+    fabricBlogModelP2:"Đây là lựa chọn detector hai giai đoạn, không phải khẳng định nó luôn tốt hơn mô hình một giai đoạn. Dự án kết hợp một baseline huấn luyện bằng GPU với giai đoạn cải tiến sau đó chạy hoàn toàn trên CPU. Pipeline dữ liệu hợp nhất nhãn lỗi từ nhiều nguồn và dùng augmentation có mục tiêu; ví dụ khi xoay ảnh 90 độ, nhãn Sọc ngang và Sọc dọc cũng được hoán đổi để giữ đúng annotation. Muốn so sánh công bằng với detector khác phải giữ cùng data split, độ phân giải, augmentation, ngân sách huấn luyện, phần cứng và giao thức đánh giá.",
     fabricBlogSetupTitle:"Cấu trúc dữ liệu và giao thức thực nghiệm",
     fabricBlogSetupP1:"Dataset đang sử dụng có 1.088 ảnh: 726 train, 220 validation và 142 test. Bộ annotation gồm 1.388 bounding box thuộc chín lớp lỗi. Các con số mô tả quy mô dữ liệu, nhưng chưa đủ để kết luận phân bố lớp cân bằng, mỗi lớp có đủ mẫu hay các tập độc lập theo cuộn vải, lô sản xuất hoặc phiên chụp.",
-    fabricBlogSetupP2:"Huấn luyện và validation được thực hiện trên Google Colab với GPU T4. Thử nghiệm E1 được ghi nhận qua ba random seed, với mAP50–95 lần lượt là 0.412, 0.412 và 0.426. Độ dao động hẹp là tín hiệu ổn định nội bộ, không chứng minh khả năng tổng quát hóa sang nhà cung cấp, nhà máy, camera hay điều kiện ánh sáng khác. Portfolio không công bố đầy đủ run manifest, checkpoint và chi tiết môi trường, vì vậy không tuyên bố đã tái lập độc lập kết quả.",
+    fabricBlogSetupP2:"Thử nghiệm GPU E1 trước đó được ghi nhận qua ba random seed, với mAP50–95 trên validation lần lượt là 0.412, 0.412 và 0.426. Các số liệu này thuộc thử nghiệm E1, không phải phiên bản CPU cải tiến sau đó; chúng chỉ cho thấy độ nhất quán giữa ba lần chạy. Kết quả không chứng minh khả năng tổng quát hóa sang nhà cung cấp, nhà máy, camera hay điều kiện ánh sáng khác. Case study không công bố đầy đủ run manifest và checkpoint nên không tuyên bố đã tái lập độc lập.",
     fabricBlogInterfaceTitle:"Giao diện suy luận và ranh giới ứng dụng",
-    fabricBlogInterfaceP1:"Demo Flask cung cấp lớp giao diện để con người kiểm tra kết quả suy luận ảnh. Người dùng tải ảnh thuộc định dạng hỗ trợ; ứng dụng xác thực tệp, chạy detector và trả về ảnh đã vẽ bounding box, một trong chín nhãn lỗi tiếng Việt, raw confidence score và JSON. Kết quả có thể quan sát thay vì bị che sau một nhãn đạt/không đạt.",
+    fabricBlogInterfaceP1:"Demo Flask cung cấp lớp giao diện để con người kiểm tra kết quả suy luận trên từng ảnh. Người dùng tải ảnh thuộc định dạng hỗ trợ; ứng dụng xác thực tệp, chạy detector và trả về ảnh đã vẽ bounding box, một trong chín nhãn lỗi tiếng Việt cùng dữ liệu có cấu trúc. Demo mới nhất chạy suy luận trên CPU. Bước hậu xử lý ước lượng vùng ảnh có lỗi hay không trước khi chọn loại lỗi có khả năng cao nhất, hạn chế việc điểm tin cậy bị chia nhỏ giữa nhiều nhãn lỗi. Kết quả phục vụ con người rà soát, không tự động quyết định chất lượng.",
     fabricBlogInterfaceP2:"Giao diện chứng minh luồng inference, không chứng minh đã hoàn thành tích hợp nhà máy. Chưa có bằng chứng xác minh về số người dùng đồng thời, request/phút ổn định, latency dưới tải production, cô lập model-serving, xác thực/phân quyền, lưu vết audit, tiếp nhận camera hoặc tích hợp ERP/MES/QMS. Đây là các yêu cầu kỹ thuật riêng, không tự phát sinh chỉ vì demo chạy được.",
     fabricBlogLimitsTitle:"Giới hạn, rủi ro vận hành và chất lượng bằng chứng",
-    fabricBlogLimitsP1:"Giới hạn lớn nhất là external validity — khả năng áp dụng ra ngoài dữ liệu phát triển. Dữ liệu validation hiện thuộc dataset dùng trong quá trình xây dựng; hiệu năng trên nhà cung cấp mới, cấu trúc vải khác, tỷ lệ lỗi thực tế, quang học camera, motion blur và ánh sáng chưa được xác định. mAP tổng hợp cần bổ sung precision/recall từng lớp, dạng nhầm lẫn, phân tích theo kích thước đối tượng và ví dụ false positive/false negative.",
-    fabricBlogLimitsP2:"Các giá trị E1 được ghi nhận từ kết quả thực nghiệm hiện có của dự án; checkpoint, snapshot cấu hình và run log đầy đủ không nằm trong portfolio công khai. Vì vậy, đây là bằng chứng thực nghiệm được báo cáo, không phải benchmark đã được tái lập độc lập. Prototype chưa trải qua factory pilot, production acceptance test hoặc nghiên cứu đo chi phí/năng suất.",
+    fabricBlogLimitsP1:"Giới hạn lớn nhất là external validity và kích thước lỗi. Các vệt sợi kéo rất mảnh, lỗ hoặc chấm rất nhỏ vẫn khó phát hiện; ảnh huấn luyện công khai và ảnh chụp gần do người dùng cung cấp khác nhau về khoảng cách chụp, nền và ánh sáng. Một bộ ảnh nhỏ đã được xem nhiều lần trong quá trình phát triển chỉ có giá trị chẩn đoán lỗi, không phải ước lượng độc lập về độ chính xác thực tế. Hiệu năng trên nguồn vải, camera và điều kiện ánh sáng chưa từng gặp vẫn chưa được xác định.",
+    fabricBlogLimitsP2:"Các số liệu E1 được lấy từ hồ sơ thực nghiệm của dự án; checkpoint, snapshot cấu hình và run log đầy đủ không nằm trong case study công khai. Vì vậy, đây là kết quả phát triển được báo cáo, không phải benchmark đã được tái lập độc lập. Prototype chưa trải qua factory pilot, production acceptance test hoặc nghiên cứu đo chi phí/năng suất.",
     fabricBlogNextTitle:"Kế hoạch xác nhận trước khi đưa vào vận hành",
     fabricBlogNextP1:"Thực nghiệm tiếp theo cần cố định dataset manifest và quy tắc chia tập, kiểm tra leakage theo nguồn ảnh, công bố số mẫu từng lớp và so sánh mô hình trong cùng ngân sách tính toán. Đánh giá nên gồm mAP tại các IoU threshold xác định, precision/recall từng lớp, recall tại false-positive rate đã thống nhất và phân tích lỗi theo kích thước defect cũng như điều kiện ảnh.",
     fabricBlogNextP2:"Nếu triển khai pilot, cần acceptance protocol riêng: ảnh đại diện từ dây chuyền mục tiêu, tập tham chiếu do người gán nhãn, mức false negative cho phép được thống nhất trước, mục tiêu latency/throughput, giám sát input drift, model artifact có version, quyết định rà soát có thể truy vết và phương án rollback. Chỉ sau khi vượt qua các cổng này mới nên xem xét tích hợp vào quy trình chất lượng sản xuất.",
-    fabricBlogMetricsLabel:"TỔNG QUAN DATASET & VALIDATION E1",
+    fabricBlogMetricsLabel:"DATASET & THỬ NGHIỆM E1 TRƯỚC ĐÓ",
     fabricBlogMetricName:"mAP50–95",
-    fabricBlogMetricNote:"Tập validation · ba lần chạy random seed được ghi nhận",
+    fabricBlogMetricNote:"Baseline GPU trước đó · tập validation · ba random seed",
     fabricBlogTechTitle:"Cấu hình thực nghiệm",
     fabricBlogTechModel:"Mô hình phát hiện",
     fabricBlogTechBackbone:"Backbone",
     fabricBlogTechRuntime:"Môi trường huấn luyện",
     fabricBlogTechTask:"Bài toán",
     fabricBlogTaskValue:"Phát hiện đối tượng · bounding box",
-    fabricBlogClosing:"Kết quả hiện tại là prototype Computer Vision có giao diện suy luận ảnh và độ nhất quán nội bộ đáng chú ý trên validation. Đây chưa phải bằng chứng về độ chính xác production, mức độ sẵn sàng tại nhà máy hay hiệu quả tài chính đã đo lường.",
+    fabricBlogClosing:"Kết quả hiện tại là prototype Computer Vision có giao diện suy luận ảnh bằng Flask, detector Faster R-CNN và một phiên bản cải tiến chạy hoàn toàn trên CPU với bước hậu xử lý có mục tiêu. Lỗi dạng mảnh và rất nhỏ vẫn còn bị bỏ sót; dự án cần đánh giá độc lập trước khi có thể kết luận về hiệu năng. Đây chưa phải bằng chứng về độ chính xác production hay mức độ sẵn sàng tại nhà máy.",
     flow:"MÔ HÌNH QUY TRÌNH · MINH HỌA", receive:"Nhập kho", inventory:"Kiểm tra tồn", reserve:"Giữ tồn", trace:"Truy vết",
     video:"Khung hình video", detection:"YOLOv5 phát hiện", tracking:"Theo dõi đối tượng bằng DeepSORT", tracks:"Kết quả theo dõi",
     document:"Ảnh tài liệu", ocr:"Xử lý ảnh / OCR", fields:"Trường thông tin", entry:"Nhập dữ liệu lên trang web",
@@ -271,7 +271,7 @@ const text = {
     projectAiNav:"Thị giác máy tính · OCR", projectBackendNav:"Python · ERP / WMS",
     aboutWho:"GIỚI THIỆU BẢN THÂN", aboutJourney:"02 / HÀNH TRÌNH CHUYÊN MÔN", aboutMindset:"03 / TƯ DUY NGHỀ NGHIỆP", aboutBring:"04 / GIÁ TRỊ TÔI MANG LẠI", aboutDirection:"05 / ĐỊNH HƯỚNG NGHỀ NGHIỆP",
     areaMechatronics:"CƠ ĐIỆN TỬ", areaIndustrialData:"DỮ LIỆU THIẾT BỊ", areaWmsFems:"WMS & FEMS", areaPython:"PYTHON", areaVision:"THỊ GIÁC MÁY TÍNH & OCR",
-    jobKind:"CÔNG VIỆC CHÍNH THỨC", haloviKind:"Hợp đồng 5 tháng", researchLabel:"NGHIÊN CỨU", notFoundLabel:"404 / KHÔNG TÌM THẤY", notFoundTitle:"Rất tiếc.",
+    jobKind:"CÔNG VIỆC CHÍNH THỨC", haloviKind:"Hợp đồng 5 tháng", researchLabel:"NGHIÊN CỨU & CÔNG BỐ", notFoundLabel:"404 / KHÔNG TÌM THẤY", notFoundTitle:"Rất tiếc.",
     pageRenderError:"LỖI HIỂN THỊ TRANG", reloadPage:"Tải lại trang", backHome:"Về trang chủ",
     footerStack:"ỨNG DỤNG PYTHON · ERP / WMS", githubLabel:"GITHUB"
   }
@@ -503,6 +503,14 @@ function ExperiencePreview({ lang }) {
         <div className="timeline-body"><h3>{entry.role}</h3><div className="timeline-company">{entry.company}</div><ul>{entry.bullets.map((line,i)=><li key={i}>{line}</li>)}</ul></div>
       </article>)}
     </div>
+    <section className="experience-publication" aria-labelledby="experience-publication-title">
+      <div className="experience-block-label">{lang==="vi"?"NGHIÊN CỨU KHOA HỌC & CÔNG BỐ":"RESEARCH & SCIENTIFIC PUBLICATIONS"}</div>
+      <article className="history-card">
+        <span className="history-type">{lang==="vi"?"TÁC GIẢ CHÍNH · BÀI BÁO HỘI NGHỊ":"FIRST AUTHOR · CONFERENCE PAPER"}</span>
+        <h3 id="experience-publication-title">Building An IoT-Based Waste Management System for Hazardous Waste</h3>
+        <p>{lang==="vi"?"Công bố tại REC-ECIT 2023, trang 193–198.":"Published in REC-ECIT 2023, pp. 193–198."}</p>
+      </article>
+    </section>
     <div className="experience-block-label earlier-label">{t.earlier}</div>
     <div className="history-grid">
       <article className="history-card"><span className="history-date">09/2022 – 12/2024</span><span className="history-type">{t.freelanceType}</span><h3>{lang==="vi"?"Các dự án phần mềm theo từng hợp đồng":"Freelance Software Projects"}</h3><p>{t.freelanceText}</p><ul><li>{lang==="vi"?"Giám sát giao nhận tại siêu thị":"Supermarket Delivery Monitoring"} — YOLOv5 và DeepSORT.</li><li>{lang==="vi"?"Trích xuất dữ liệu hồ sơ kiểm định bằng OCR":"OCR-assisted data entry"} — hồ sơ kiểm định phương tiện và trang web Cảng Đà Nẵng.</li></ul></article>
@@ -786,9 +794,11 @@ function FabricBlog({ project,lang }) {
       </div>
       <div className="fabric-blog-metric-foot"><strong>{t.fabricBlogMetricName}</strong><span>{t.fabricBlogMetricNote}</span></div>
     </section>
-    <div className="fabric-blog-layout">
-      <aside className="fabric-blog-toc"><span>{t.fabricBlogToc}</span><nav>{sections.map(([id,num,title])=><a key={id} href={buildPortfolioAnchorHash("project/fabric","fabric-"+id)} onClick={event=>scrollToPortfolioAnchor(event,"project/fabric","fabric-"+id)}><i>{num}</i>{title}</a>)}</nav></aside>
-      <article className="fabric-blog-article">
+    <nav className="fabric-blog-toc" aria-label={t.fabricBlogToc}>
+      <span>{t.fabricBlogToc}</span>
+      <div className="fabric-blog-toc-grid">{sections.map(([id,num,title])=><a key={id} href={buildPortfolioAnchorHash("project/fabric","fabric-"+id)} onClick={event=>scrollToPortfolioAnchor(event,"project/fabric","fabric-"+id)}><i>{num}</i><span>{title}</span></a>)}</div>
+    </nav>
+    <article className="fabric-blog-article">
         <section className="fabric-blog-section" id="fabric-challenge"><div className="fabric-blog-section-kicker">01 / {stageLabels[0]}</div><h2>{sections[0][2]}</h2>{sections[0][3].map((p,i)=><p key={i}>{p}</p>)}</section>
         <FabricPipelineDiagram lang={lang} variant="workflow"/>
         <section className="fabric-blog-section" id="fabric-model"><div className="fabric-blog-section-kicker">02 / {stageLabels[1]}</div><h2>{sections[1][2]}</h2>{sections[1][3].map((p,i)=><p key={i}>{p}</p>)}
@@ -807,8 +817,7 @@ function FabricBlog({ project,lang }) {
         <section className="fabric-blog-section fabric-blog-next" id="fabric-next"><div className="fabric-blog-section-kicker">08 / {stageLabels[7]}</div><h2>{sections[7][2]}</h2>{sections[7][3].map((p,i)=><p key={i}>{p}</p>)}</section>
         <p className="fabric-blog-closing">{t.fabricBlogClosing}</p>
         <div className="fabric-blog-footer"><div><span>{t.technologies}</span><div className="tag-list">{project.tags.map(tag=><span key={tag}>{displayTag(tag,lang)}</span>)}</div></div><a className="text-link" href="#projects/ai">{t.back}<Icon name="arrow" size={16}/></a></div>
-      </article>
-    </div>
+    </article>
   </div></main>;
 }
 
