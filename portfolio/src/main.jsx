@@ -707,7 +707,7 @@ function FabricPipelineDiagram({ lang, variant="workflow" }) {
     <text x="510" y="750" className="fab-equation-label">C · ROI CLASSIFICATION + LOCALIZATION</text>
     <text x="510" y="790" className="fab-equation-main">L_RoI = −log(p_u)</text>
     <text x="510" y="820" className="fab-equation-main">+ λ[u ≥ 1] L_loc(t^u, v)</text>
-    <text x="510" y="860" className="fab-equation-main">L_loc = Σ_{j∈{x,y,w,h}} smoothL1(t_j^u − v_j)</text>
+    <text x="510" y="860" className="fab-equation-main">L_loc = Σ_(j=x,y,w,h) smoothL1(t_j^u − v_j)</text>
     <text x="510" y="900" className="fab-equation-label">SMOOTH L1 · ROBUST BOX-REGRESSION LOSS</text>
     <text x="510" y="940" className="fab-equation-main">smoothL1(z) = ½z²,  |z| &lt; 1</text>
     <text x="510" y="970" className="fab-equation-main">                 |z| − ½, otherwise</text>
