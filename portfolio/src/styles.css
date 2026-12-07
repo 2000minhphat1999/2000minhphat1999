@@ -786,9 +786,9 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial
   color:#89958a;font-size:8px;letter-spacing:.08em
 }
 .fabric-diagram-pro .fabric-diagram-scroll{overflow-x:auto;overscroll-behavior-x:contain}
-.fabric-diagram-pro svg{display:block;width:100%;height:auto;min-width:940px;overflow:visible}
+.fabric-diagram-pro svg{display:block;width:100%;height:auto;min-width:1800px;overflow:visible}
 .fabric-diagram-pro .fab-arch-overline{
-  fill:#9a7057;font:600 10px var(--font-mono);letter-spacing:1.5px
+  fill:#9a7057;font:600 12px var(--font-mono);letter-spacing:1.8px
 }
 .fabric-diagram-pro .fab-arch-lane{
   fill:#edf0e9;stroke:#d7ded4;stroke-width:1
@@ -802,19 +802,19 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial
 .fabric-diagram-pro .fab-arch-accent rect{fill:#f4eee7;stroke:#c6a58e}
 .fabric-diagram-pro .fab-arch-output rect{fill:#e8f0eb;stroke:#6f927b}
 .fabric-diagram-pro .fab-arch-kicker{
-  fill:#8b796a;font:600 8px var(--font-mono);letter-spacing:1px
+  fill:#8b796a;font:600 10px var(--font-mono);letter-spacing:1.2px
 }
 .fabric-diagram-pro .fab-arch-head{
-  fill:#1e4032;font:600 14px Arial,sans-serif
+  fill:#1e4032;font:600 17px Arial,sans-serif
 }
 .fabric-diagram-pro .fab-arch-sub{
-  fill:#748176;font:10px Arial,sans-serif
+  fill:#748176;font:13px Arial,sans-serif
 }
 .fabric-diagram-pro .fab-arch-connector path{
-  fill:none;stroke:#718a78;stroke-width:1.7;marker-end:url(#fab-arrow)
+  fill:none;stroke:#718a78;stroke-width:2;marker-end:url(#fab-arrow)
 }
 .fabric-diagram-pro .fab-arch-edge-label{
-  fill:#8c705c;font:9px var(--font-mono)
+  fill:#8c705c;font:11px var(--font-mono)
 }
 .fabric-diagram-pro .fab-arch-bus{
   fill:none;stroke:#829687;stroke-width:1.6;stroke-dasharray:4 4
@@ -824,10 +824,10 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial
   fill:#f0f3ed;stroke:#aebcaf;stroke-width:1.2;stroke-dasharray:5 4
 }
 .fabric-diagram-pro .fab-arch-stage-label{
-  fill:#66786b;font:600 9px var(--font-mono);letter-spacing:1px
+  fill:#66786b;font:600 11px var(--font-mono);letter-spacing:1.2px
 }
 .fabric-diagram-pro .fab-arch-footnote{
-  fill:#829084;font:9px Arial,sans-serif
+  fill:#829084;font:11px Arial,sans-serif
 }
 .fabric-diagram-pro .fab-arch-output-line{
   fill:none;stroke:#6c8b75;stroke-width:1.8
@@ -845,6 +845,6 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial
 @media(max-width:760px){
  .fabric-diagram-pro{padding:17px 12px 14px}
  .fabric-diagram-pro .fabric-diagram-top{font-size:8px}
- .fabric-diagram-pro svg{min-width:920px}
+ .fabric-diagram-pro svg{min-width:1800px}
  .fabric-diagram-caption{grid-template-columns:1fr;gap:6px}
 }
