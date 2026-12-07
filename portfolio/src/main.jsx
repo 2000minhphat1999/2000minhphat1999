@@ -656,7 +656,7 @@ function FabricPipelineDiagram({ lang, variant="workflow" }) {
     <path d={d} markerEnd="url(#fab-arrow)"/>
     {label&&<text x={x} y={y} className="fab-arch-edge-label">{label}</text>}
   </g>;
-  const modelSvg=<svg viewBox="0 0 1944 878" role="img" aria-label={title} focusable="false">
+  const modelSvg=<svg viewBox="0 0 1944 1190" role="img" aria-label={title} focusable="false">
     <defs><marker id="fab-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor" strokeWidth="1.2"/></marker></defs>
     <g transform="scale(1.35)">
     <text x="34" y="34" className="fab-arch-overline">INPUT / SHARED REPRESENTATION</text>
@@ -693,6 +693,26 @@ function FabricPipelineDiagram({ lang, variant="workflow" }) {
     <text x="774" y="474" className="fab-arch-footnote">Each proposal receives a class prediction and refined bounding box</text>
     <path className="fab-arch-output-line" d="M1385 330 H1410 V586 H915 M1385 430 H1410"/>
     <Box x={525} y={548} w={390} h={76} kicker="FINAL DETECTIONS" head="Score filtering · class-wise NMS · boxes + labels" sub="Coordinates mapped back to the original image" tone="output"/>
+    <text x="34" y="690" className="fab-arch-overline">{isVi?"04 / CƠ SỞ TOÁN HỌC · HÀM MỤC TIÊU HUẤN LUYỆN":"04 / MATHEMATICAL FORMULATION · TRAINING OBJECTIVES"}</text>
+    <path className="fab-equation-rule" d="M34 710 H1406 M492 730 V1158 M950 730 V1158"/>
+    <text x="52" y="750" className="fab-equation-label">A · RPN MULTI-TASK LOSS</text>
+    <text x="52" y="785" className="fab-equation-main">L_RPN = (1/N_cls) Σ_i L_cls(p_i, p_i*)</text>
+    <text x="52" y="812" className="fab-equation-main">+ λ(1/N_reg) Σ_i p_i* L_reg(t_i, t_i*)</text>
+    <text x="52" y="854" className="fab-equation-note">{isVi?"Phân loại objectness + hồi quy hộp; chỉ anchor dương đóng góp loss hồi quy.":"Objectness classification + box regression; only positive anchors contribute to regression loss."}</text>
+    <text x="52" y="902" className="fab-equation-label">B · ANCHOR-RELATIVE BOX ENCODING</text>
+    <text x="52" y="940" className="fab-equation-main">t_x = (x − x_a)/w_a</text>
+    <text x="52" y="970" className="fab-equation-main">t_y = (y − y_a)/h_a</text>
+    <text x="52" y="1000" className="fab-equation-main">t_w = log(w/w_a),  t_h = log(h/h_a)</text>
+    <text x="52" y="1042" className="fab-equation-note">{isVi?"Mã hóa tâm và kích thước hộp dự đoán tương đối với anchor.":"Encode predicted box centre and scale relative to its anchor."}</text>
+    <text x="510" y="750" className="fab-equation-label">C · ROI CLASSIFICATION + LOCALIZATION</text>
+    <text x="510" y="790" className="fab-equation-main">L_RoI = −log(p_u)</text>
+    <text x="510" y="820" className="fab-equation-main">+ λ[u ≥ 1] L_loc(t^u, v)</text>
+    <text x="510" y="860" className="fab-equation-main">L_loc = Σ_{j∈{x,y,w,h}} smoothL1(t_j^u − v_j)</text>
+    <text x="510" y="900" className="fab-equation-label">SMOOTH L1 · ROBUST BOX-REGRESSION LOSS</text>
+    <text x="510" y="940" className="fab-equation-main">smoothL1(z) = ½z²,  |z| &lt; 1</text>
+    <text x="510" y="970" className="fab-equation-main">                 |z| − ½, otherwise</text>
+    <text x="510" y="1020" className="fab-equation-note">{isVi?"RoI nền chỉ học phân loại; không áp dụng loss định vị.":"Background RoIs contribute classification loss, not box-localization loss."}</text>
+    <text x="34" y="1150" className="fab-equation-foot">{isVi?"GHI CHÚ: Công thức mô tả mục tiêu huấn luyện chuẩn của Faster/ Fast R-CNN; sơ đồ ứng dụng phía trên mô tả luồng suy luận.":"NOTE: Equations describe canonical Faster/Fast R-CNN training objectives; the application flow above describes inference."}</text>
     </g>
   </svg>;
   const workflowSvg=<svg viewBox="0 0 1944 689" role="img" aria-label={title} focusable="false">
