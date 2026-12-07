@@ -1006,3 +1006,34 @@ body {
   .fabric-blog-section p { font-size: 16px; }
   .contact-inner { grid-template-columns: 1fr; gap: 34px; }
 }
+
+
+/* Keep Fabric architecture diagrams inside the viewport — no inner scrolling. */
+.fabric-diagram-pro {
+  margin: 28px 0 34px;
+  padding: clamp(12px, 1.5vw, 20px);
+}
+.fabric-diagram-pro .fabric-diagram-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+.fabric-diagram-pro svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  margin-inline: auto;
+}
+@media (max-width: 760px) {
+  .fabric-diagram-pro {
+    margin-block: 22px 28px;
+    padding: 10px;
+  }
+  .fabric-diagram-pro .fabric-diagram-top {
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 9px;
+  }
+}
