@@ -979,6 +979,7 @@ body {
   .hero-container { grid-template-columns: minmax(0, 1.1fr) minmax(500px, .9fr); }
 }
 @media (max-width: 900px) {
+  .main-nav { gap: 0; }
   .container,.nav-wrap { width: calc(100% - 40px); }
   .hero-container { grid-template-columns: 1fr; gap: 34px; }
   .hero-art { min-height: 460px; }
@@ -1024,6 +1025,8 @@ body {
   max-width: 100%;
   min-width: 0;
   height: auto;
+  max-height: min(70vh, 560px);
+  object-fit: contain;
   margin-inline: auto;
 }
 @media (max-width: 760px) {
