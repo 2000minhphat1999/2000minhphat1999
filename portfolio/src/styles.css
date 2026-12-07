@@ -848,3 +848,11 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",Arial
  .fabric-diagram-pro svg{min-width:1800px}
  .fabric-diagram-caption{grid-template-columns:1fr;gap:6px}
 }
+
+
+/* Mathematical annotation plate for the Fabric detector architecture */
+.fabric-diagram-pro .fab-equation-rule{fill:none;stroke:#b8c5ba;stroke-width:1}
+.fabric-diagram-pro .fab-equation-label{fill:#6e806f;font:600 12px var(--font-mono);letter-spacing:1.25px}
+.fabric-diagram-pro .fab-equation-main{fill:#203d31;font:500 17px "Cambria Math","STIX Two Math",Georgia,serif}
+.fabric-diagram-pro .fab-equation-note{fill:#748176;font:12px Arial,sans-serif}
+.fabric-diagram-pro .fab-equation-foot{fill:#8b796a;font:11px Arial,sans-serif;font-style:italic}
