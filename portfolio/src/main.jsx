@@ -656,8 +656,9 @@ function FabricPipelineDiagram({ lang, variant="workflow" }) {
     <path d={d} markerEnd="url(#fab-arrow)"/>
     {label&&<text x={x} y={y} className="fab-arch-edge-label">{label}</text>}
   </g>;
-  const modelSvg=<svg viewBox="0 0 1440 650" role="img" aria-label={title} focusable="false">
+  const modelSvg=<svg viewBox="0 0 1944 878" role="img" aria-label={title} focusable="false">
     <defs><marker id="fab-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor" strokeWidth="1.2"/></marker></defs>
+    <g transform="scale(1.35)">
     <text x="34" y="34" className="fab-arch-overline">INPUT / SHARED REPRESENTATION</text>
     <Box x={34} y={64} w={180} h={94} kicker="01 · INPUT" head="Image tensor" sub="RGB · normalized" tone="input"/>
     <Box x={270} y={64} w={245} h={94} kicker="02 · BACKBONE" head="MobileNetV3-Large" sub="Convolutional feature extraction" tone="core"/>
@@ -692,9 +693,11 @@ function FabricPipelineDiagram({ lang, variant="workflow" }) {
     <text x="774" y="474" className="fab-arch-footnote">Each proposal receives a class prediction and refined bounding box</text>
     <path className="fab-arch-output-line" d="M1385 330 H1410 V586 H915 M1385 430 H1410"/>
     <Box x={525} y={548} w={390} h={76} kicker="FINAL DETECTIONS" head="Score filtering · class-wise NMS · boxes + labels" sub="Coordinates mapped back to the original image" tone="output"/>
+    </g>
   </svg>;
-  const workflowSvg=<svg viewBox="0 0 1440 510" role="img" aria-label={title} focusable="false">
+  const workflowSvg=<svg viewBox="0 0 1944 689" role="img" aria-label={title} focusable="false">
     <defs><marker id="fab-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor" strokeWidth="1.2"/></marker></defs>
+    <g transform="scale(1.35)">
     <text x="34" y="35" className="fab-arch-overline">01 / REQUEST</text>
     <rect x="34" y="56" width="1372" height="108" rx="4" className="fab-arch-lane"/>
     <Box x={58} y={75} w={220} h={72} kicker="CLIENT INPUT" head="Fabric image upload" sub="JPG · JPEG · PNG · WebP" tone="input"/>
@@ -720,6 +723,7 @@ function FabricPipelineDiagram({ lang, variant="workflow" }) {
     <Box x={480} y={416} w={350} h={68} kicker="APPLICATION RESPONSE" head="Annotated image + JSON" sub="Bounding boxes · defect class · raw score" tone="output"/>
     <Path d="M830 450 H942"/>
     <Box x={942} y={416} w={428} h={68} kicker="HUMAN REVIEW" head="Inspect · confirm · reject" sub="Decision remains with the quality operator" tone="input"/>
+    </g>
   </svg>;
   return <figure className={"fabric-diagram fabric-diagram-pro "+(isModel?"is-model":"is-workflow")}>
     <div className="fabric-diagram-top"><span>{title}</span><span>{isVi?"ENGINEERING VIEW · NOT TO SCALE":"ENGINEERING VIEW · NOT TO SCALE"}</span></div>
